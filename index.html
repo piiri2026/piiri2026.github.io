@@ -1057,7 +1057,7 @@ function naytaTekemistaKohde(avain) {
       galleriat[k.galleria].map((item, i) => `
         <figure class="kuva-kortti" onclick="avaaLightbox('${k.galleria}',${i})">
           <img src="pieni_${item.tiedosto}" alt="${item.teksti}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">
-          <figcaption>${item.teksti}</figcaption>
+          <figcaption style="padding:10px;font-size:.9rem;color:#e2e8f0;text-align:center">${item.teksti}</figcaption>
         </figure>
       `).join('') + `</div>`;
   } else if (k.kuva) {
