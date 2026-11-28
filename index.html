@@ -524,7 +524,8 @@ const galleriat = {
     { tiedosto: 'piirintie9.jpg', teksti: 'Verstaan terassia' },
     { tiedosto: 'piirintie10.jpg', teksti: 'Verstas menu' },
     { tiedosto: 'piirintie11.JPG', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
-    { tiedosto: 'piirintie12.JPG', teksti: 'Opastekyltti' }
+    { tiedosto: 'piirintie12.JPG', teksti: 'Opastekyltti' },
+    { tiedosto: 'piirintie13.JPG', teksti: 'Sisäpiha talvella ja portaikko kolmas tasanteelle' }
 
   ],
       piirintieIlta: [
@@ -537,8 +538,9 @@ const galleriat = {
     { tiedosto: 'ilta7.JPG', teksti: 'Seurala' },
     { tiedosto: 'ilta8.jpg', teksti: 'Piirin kirkko vuodelta 1950' },
     { tiedosto: 'ilta9.JPG', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
-    { tiedosto: 'ilta10.JPG', teksti: 'Kartanoalueen huolto- tai varastorakennus' },
-    { tiedosto: 'ilta11.JPG', teksti: 'Verstaan terassia' }
+    { tiedosto: 'ilta10.JPG?v=3', teksti: 'Kartanoalueen huolto- tai varastorakennus' },
+    { tiedosto: 'ilta11.JPG', teksti: 'Verstaan terassia' },
+    { tiedosto: 'ilta12.JPG', teksti: 'Valaistu huvimaja talvi-iltana' }
   ],
 
   sairaalamuseo: [
@@ -1219,19 +1221,19 @@ function alustaPiiriKartta() {
       teksti: 'Apteekki ja ruokakauppa, Ruukintie 81 (kävelymatka n. 1,7 km).',
       kuva: 'apteekki_kivisto.jpg'
     },
-        {
-      nimi: 'Keskussairaala (pääsisäänkäynti)',
-      lat: 62.772139, lon: 22.820944,
-      teksti: 'Seinäjoen keskussairaalan sisäänkäynti (kävelymatka n. 0,4 km).',
-      kuva: 'keskus_sairaala.jpg'
+            {
+      nimi: 'Seinäjoen keskussairaala',
+      lat: 62.771529, lon: 22.822291,
+      teksti: 'Etelä-Pohjanmaan hyvinvointialueen keskussairaala.',
+      kuva: 'keskus_sairaala.jpg', yksittainen: true
+    },
+    {
+      nimi: 'Y-talo',
+      lat: 62.771662, lon: 22.818107,
+      teksti: 'Seinäjoen keskussairaalan Y-talo ja terveyspalvelut.',
+      kuva: 'sairaala_ytalo.jpg', yksittainen: true
     },
 
-    {
-      nimi: 'Y-talo (sisäänkäynti)',
-      lat: 62.771338, lon: 22.817506,
-      teksti: 'Terveyspalvelut ja apteekkipiste, Y-talo (kävelymatka n. 0,6 km).',
-      kuva: 'sairaala_ytalo.jpg'
-    },
     {
       nimi: 'Kyrkösjärven uimaranta',
       lat: 62.769676, lon: 22.813467,
@@ -1259,11 +1261,13 @@ function alustaPiiriKartta() {
   const listaEl = document.getElementById('piiri-kohdelista');
   if (listaEl) listaEl.innerHTML = '';
 
-    kohteet.forEach(k => {
+      kohteet.forEach(k => {
     const pieniKuva = k.kuva ? ('pieni_' + k.kuva.replace(/\.JPG$/i, '.jpg')) : '';
+    const klikkaus = k.yksittainen ? `avaaYksittainenKuva('${k.kuva}','${k.nimi}')` : `avaaLightbox('${k.gal}',${k.idx})`;
     const kuvaHtml = k.kuva
-      ? `<img src="${pieniKuva}" alt="${k.nimi}" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${k.kuva}'" onclick="avaaLightbox('${k.gal}',${k.idx})" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
+      ? `<img src="${pieniKuva}" alt="${k.nimi}" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${k.kuva}'" onclick="${klikkaus}" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
       : '';
+
     L.marker([k.lat, k.lon]).addTo(window.piiriKohteetLayer)
       .bindPopup(`<div style="max-width:215px"><b>${k.nimi}</b><br><span style="font-size:13px">${k.teksti}</span>${kuvaHtml}<button type="button" onclick="avaaKavelyreitti('${k.nimi}','${k.lat},${k.lon}')" style="margin-top:8px;width:100%;padding:6px 8px;background:#b49b82;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🚶 Kävelyreitti kohteeseen</button></div>`);
 
