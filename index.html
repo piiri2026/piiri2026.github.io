@@ -306,7 +306,8 @@ textarea{min-height:95px;resize:vertical}
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0 12px">
         <button type="button" id="btn-tek-kyrkosjarvi" class="nappi nappi-toinen" onclick="naytaTekemistaValikko('kyrkosjarvi')">🏖️ Kyrkösjärvi ▾</button>
         <button type="button" id="btn-tek-sairaalamuseo" class="nappi nappi-toinen" onclick="naytaTekemistaKohde('sairaalamuseo')">🏛️ Sairaalamuseo</button>
-      </div>
+        <button type="button" id="btn-tek-verstas" class="nappi nappi-toinen" onclick="naytaTekemistaKohde('verstas')">🍽️ Ravintola Verstas</button>
+        </div>
 
       <div id="kyrkosjarvi-alavalikko" style="display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 20px;padding:12px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(180,155,130,0.3)">
         <button type="button" id="btn-tek-kalastus" class="nappi nappi-toinen" style="padding:8px 12px;font-size:.8rem" onclick="naytaTekemistaKohde('kalastus')">🎣 Kalastus</button>
@@ -401,11 +402,13 @@ textarea{min-height:95px;resize:vertical}
     </div>
   </div>
 
-
-<div class="modal" id="lightboxModal" onclick="if(event.target===this)this.classList.remove('avoin')">
+  <div class="modal" id="lightboxModal" onclick="if(event.target===this)this.classList.remove('avoin')">
   <button class="sulje" aria-label="Sulje" onclick="document.getElementById('lightboxModal').classList.remove('avoin')">&times;</button>
   <button class="lb-nuoli" aria-label="Edellinen kuva" style="left:10px" onclick="vaihdaKuva(-1)">❮</button>
-  <div class="lb-sisalto"><img id="lbKuva" alt="Suurennettu valokuva"><p class="lb-teksti" id="lbTeksti"></p><p class="lb-laskuri" id="lbLaskuri"></p></div>
+  <div class="lb-sisalto"><img id="lbKuva" alt="Suurennettu valokuva"><p class="lb-teksti" id="lbTeksti"></p><p class="lb-laskuri" id="lbLaskuri"></p><button type="button" id="lbVerstasNappi" class="nappi" style="display:none;margin-top:12px;padding:8px 16px;font-size:.82rem" onclick="siirryVerstaalle()">🍽️ Lisää tietoa Verstaasta? →</button></div>
+  <button class="lb-nuoli" aria-label="Seuraava kuva" style="right:10px" onclick="vaihdaKuva(1)">❯</button>
+</div>
+
   <button class="lb-nuoli" aria-label="Seuraava kuva" style="right:10px" onclick="vaihdaKuva(1)">❯</button>
 </div>
 
@@ -546,6 +549,18 @@ const galleriat = {
     { tiedosto: 'sairaalamuseo5.JPG', teksti: 'Sairaalamuseo 5' }
   ],
 
+  verstas: [
+    { tiedosto: 'piirintie7.jpg', teksti: 'Teatteri Hysteria ja Ravintola Verstas' },
+    { tiedosto: 'piirintie9.jpg', teksti: 'Verstaan terassia' },
+    { tiedosto: 'piirintie10.jpg', teksti: 'Verstas menu' },
+    { tiedosto: 'ilta11.JPG', teksti: 'Verstaan terassia iltavalaistuksessa' },
+    { tiedosto: 'verstas1.JPG', teksti: 'Ravintola Verstas 1' },
+    { tiedosto: 'verstas2.JPG', teksti: 'Ravintola Verstas 2' },
+    { tiedosto: 'verstas3.JPG', teksti: 'Ravintola Verstas 3' },
+    { tiedosto: 'verstas4.JPG', teksti: 'Ravintola Verstas 4' },
+    { tiedosto: 'verstas5.JPG', teksti: 'Ravintola Verstas 5' }
+  ],
+
     tekoaly: [
     { tiedosto: 'paras1.jpg', teksti: 'Vanha vesitorni sodan keskellä' },
     { tiedosto: 'paras2.jpg', teksti: 'Uudenvuoden juhlintaa Piirintie 11 -taloyhtiössä' },
@@ -587,6 +602,12 @@ function avaaYksittainenKuva(tiedosto, teksti) {
   document.getElementById('lightboxModal').classList.add('avoin');
 }
 
+function siirryVerstaalle() {
+  document.getElementById('lightboxModal').classList.remove('avoin');
+  avaaSivu('tekemista');
+  naytaTekemistaKohde('verstas');
+}
+
 function avaaLightbox(gal, idx) {
   nykyinenGalleria = gal; nykyinenIndeksi = idx;
   const lista = galleriat[gal];
@@ -598,8 +619,16 @@ function avaaLightbox(gal, idx) {
   lbImg.alt = k.teksti || 'Valokuva Seinäjoen Piirin alueelta';
   document.getElementById('lbTeksti').textContent = k.teksti || '';
   document.getElementById('lbLaskuri').textContent = `${idx + 1} / ${lista.length}`;
+
+  const verstasKuvat = ['piirintie7.jpg', 'piirintie9.jpg', 'piirintie10.jpg', 'ilta11.JPG'];
+  const vNappi = document.getElementById('lbVerstasNappi');
+  if (vNappi) {
+    vNappi.style.display = (gal !== 'verstas' && verstasKuvat.includes(k.tiedosto)) ? 'inline-block' : 'none';
+  }
+
   document.getElementById('lightboxModal').classList.add('avoin');
 }
+
 
 function vaihdaKuva(suunta) {
   const lista = galleriat[nykyinenGalleria];
@@ -768,7 +797,7 @@ const tekemistaKohteet = {
     kuva: '', // Lisää tähän kesällä oman kuvan nimi, esim. 'kyrkos_frisbee.jpg'
     kuvateksti: 'Frisbeegolfia lähimaastossa'
   },
-      sairaalamuseo: {
+    sairaalamuseo: {
     otsikko: '🏛️ Sairaalamuseo (Piirin alueella)',
     teksti: 'Aivan Piirin historiallisen puistoalueen sydämessä sijaitseva Sairaalamuseo esittelee eteläpohjalaisen terveydenhuollon ja psykiatrisen sairaanhoidon historiaa. Museon kokoelmissa on tuhansia esineitä, valokuvia ja tarinoita entisen Törnävän sairaalan vuosikymmeniltä. Kesäkaudella museo on avoinna yleisölle ja alueella järjestetään myös opastettuja kierroksia.',
     koordinaatit: '62.768706,22.831108',
@@ -776,9 +805,17 @@ const tekemistaKohteet = {
     kuva: '',
     kuvateksti: 'Sairaalamuseo Piirin alueella',
     lisalinkki: 'https://seinajoki.fi'
+  },
+  verstas: {
+    otsikko: '🍽️ Ravintola Verstas (Seuralantie 25)',
+    teksti: 'Historiallisessa Piirin miljöössä, aivan Teatteri Hysterian yhteydessä toimiva Ravintola Verstas palvelee ympärivuotisesti arkipäivisin lounasravintolana (ma–pe klo 10.30–14.00) sekä teatterinäytösten yhteydessä väliaika- ja illallisravintolana. Kesäisin ravintolalla on myös suosittu aurinkoinen kesäterassi.',
+    koordinaatit: '62.771184,22.829299',
+    galleria: 'verstas',
+    kuva: '',
+    kuvateksti: 'Ravintola Verstas Piirin alueella',
+    lisalinkki: 'https://ravintolaverstas.fi'
   }
 };
-
 
 const reittiTiedot = {
 
@@ -969,7 +1006,7 @@ function nollaaTekemistaNakyma() {
   if (alavalikko) alavalikko.style.display = 'none';
   if (kortti) kortti.style.display = 'none';
   if (yht) yht.style.display = 'block';
-  ['kyrkosjarvi', 'sairaalamuseo', 'kalastus', 'patikointi', 'uimaranta', 'frisbeegolf'].forEach(id => {
+  ['kyrkosjarvi', 'sairaalamuseo', 'verstas', 'kalastus', 'patikointi', 'uimaranta', 'frisbeegolf'].forEach(id => {
     const b = document.getElementById('btn-tek-' + id);
     if (b) b.classList.add('nappi-toinen');
   });
@@ -997,15 +1034,16 @@ function naytaTekemistaKohde(avain) {
   const yht = document.getElementById('tekemista-yhteenveto');
   if (yht) yht.style.display = 'none';
 
-  ['kyrkosjarvi', 'sairaalamuseo', 'kalastus', 'patikointi', 'uimaranta', 'frisbeegolf'].forEach(id => {
+  ['kyrkosjarvi', 'sairaalamuseo', 'verstas', 'kalastus', 'patikointi', 'uimaranta', 'frisbeegolf'].forEach(id => {
     const b = document.getElementById('btn-tek-' + id);
     if (b) b.classList.add('nappi-toinen');
   });
 
-  if (avain === 'sairaalamuseo') {
+    if (avain === 'sairaalamuseo' || avain === 'verstas') {
     document.getElementById('kyrkosjarvi-alavalikko').style.display = 'none';
-    document.getElementById('btn-tek-sairaalamuseo').classList.remove('nappi-toinen');
+    document.getElementById('btn-tek-' + avain).classList.remove('nappi-toinen');
   } else {
+
     document.getElementById('kyrkosjarvi-alavalikko').style.display = 'flex';
     document.getElementById('btn-tek-kyrkosjarvi').classList.remove('nappi-toinen');
     const alaNappi = document.getElementById('btn-tek-' + avain);
