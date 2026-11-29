@@ -347,7 +347,8 @@ textarea{min-height:95px;resize:vertical}
   <section id="sivu-seurala" class="alasivu">
     <div class="alasivu-sisalto">
       <div style="text-align:left;margin-bottom:16px">
-        <button type="button" class="nappi nappi-toinen" style="padding:8px 14px;font-size:.82rem" onclick="palaaJoulunavaukseen()">← Takaisin Piirin joulunavaus 2026</button>
+        <button type="button" class="nappi nappi-toinen" style="padding:8px 14px;font-size:.82rem;white-space:normal;line-height:1.3;text-align:left" onclick="palaaJoulunavaukseen()">← Takaisin Piirin joulunavaus 2026</button>
+
       </div>
       <h2>Seurala – Piirin joulunavaus 2026</h2>
       <p class="alasivu-kuvaus">Tunnelmia ja kuvia historialliselta Seuralalta Piirin joulunavauksesta.</p>
@@ -359,7 +360,8 @@ textarea{min-height:95px;resize:vertical}
   <section id="sivu-nukketeatteri" class="alasivu">
     <div class="alasivu-sisalto">
       <div style="text-align:left;margin-bottom:16px">
-        <button type="button" class="nappi nappi-toinen" style="padding:8px 14px;font-size:.82rem" onclick="palaaJoulunavaukseen()">← Takaisin Piirin joulunavaus 2026</button>
+        <button type="button" class="nappi nappi-toinen" style="padding:8px 14px;font-size:.82rem;white-space:normal;line-height:1.3;text-align:left" onclick="palaaJoulunavaukseen()">← Takaisin Piirin joulunavaus 2026</button>
+
       </div>
       <h2>Nukketeatteri & Teatteri Hysteria</h2>
       <p class="alasivu-kuvaus">Kuvia ja videoita nukketeatteriesityksestä Piirin joulunavauksessa.</p>
@@ -375,7 +377,8 @@ textarea{min-height:95px;resize:vertical}
   <section id="sivu-piirikehittyy" class="alasivu">
     <div class="alasivu-sisalto">
       <div style="text-align:left;margin-bottom:16px">
-        <button type="button" class="nappi nappi-toinen" style="padding:8px 14px;font-size:.82rem" onclick="palaaJoulunavaukseen()">← Takaisin Piirin joulunavaus 2026</button>
+        <button type="button" class="nappi nappi-toinen" style="padding:8px 14px;font-size:.82rem;white-space:normal;line-height:1.3;text-align:left" onclick="palaaJoulunavaukseen()">← Takaisin Piirin joulunavaus 2026</button>
+
       </div>
       <h2>Piiri kehittyy</h2>
       <p class="alasivu-kuvaus">Kuvia ja video Piirin alueen kehityksestä ja tunnelmista joulunavauksessa.</p>
@@ -648,8 +651,10 @@ const galleriat = {
     { tiedosto: 'verstas2.JPG', teksti: 'Ravintola Verstas 2' },
     { tiedosto: 'verstas3.JPG', teksti: 'Ravintola Verstas 3' },
     { tiedosto: 'verstas4.JPG', teksti: 'Ravintola Verstas 4' },
-    { tiedosto: 'verstas5.JPG', teksti: 'Ravintola Verstas 5' }
-  ],
+    { tiedosto: 'verstas5.JPG', teksti: 'Ravintola Verstas 5' },
+    { tiedosto: 'joulu2026_6.JPG', teksti: 'Ravintola Verstas – Piirin joulunavaus 2026' },
+    { tiedosto: 'joulu2026_7.JPG', teksti: 'Ravintola Verstas – Piirin joulunavaus 2026' }
+],
 
     tekoaly: [
     { tiedosto: 'paras1.jpg', teksti: 'Vanha vesitorni sodan keskellä' },
@@ -1219,7 +1224,8 @@ function naytaTekemistaKohde(avain) {
     ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">${kavelyNappiHtml}${lisaNappi}</div>`
     : '';
   const paluuJouluNappi = (tultuJoulunavauksesta && (avain === 'sairaalamuseo' || avain === 'verstas'))
-    ? `<div style="margin-bottom:12px"><button type="button" class="nappi nappi-toinen" style="padding:7px 12px;font-size:.8rem" onclick="palaaJoulunavaukseen()">← Takaisin Piirin joulunavaus 2026</button></div>`
+    ? `<div style="margin-bottom:12px"><button type="button" class="nappi nappi-toinen" style="padding:7px 12px;font-size:.8rem;white-space:normal;line-height:1.3;text-align:left" onclick="palaaJoulunavaukseen()">← Takaisin Piirin joulunavaus 2026</button></div>`
+
     : '';
 
   kortti.innerHTML = `
