@@ -281,9 +281,10 @@ textarea{min-height:95px;resize:vertical}
           <section id="sivu-piirintie11" class="alasivu">
     <img id="piirintieHeroKuva" src="piirintie11_paa.jpg.JPG" alt="Sevas Kodit Oy:n vuokra-asunnot ja kerrostalo osoitteessa Piirintie 11, Seinäjoki" class="alasivu-hero" loading="lazy">
 
-    <div class="alasivu-sisalto">
-      <h2>Piirintie 11</h2>
-      <p class="alasivu-kuvaus" style="line-height:1.7;text-align:left;margin-top:12px">Piirintie 11 (60220 Seinäjoki) on <a id="sevasLinkki" href="#" target="_blank" rel="noopener" style="color:#b49b82;font-weight:700;text-decoration:underline">Sevas Kodit Oy:n</a> kerrostalovuokrakohde Huhtalan kaupunginosassa, Törnävän ja Piirin alueen kupeessa. Kohteessa on yhteensä 73 asuntoa kerroksissa 1–6, ja se on valmistunut vuoden 2025 lopussa.</p>
+        <div class="alasivu-sisalto">
+      <h2 id="piirintieOtsikko">Piirintie 11</h2>
+      <p id="piirintieKuvaus" class="alasivu-kuvaus" style="line-height:1.7;text-align:left;margin-top:12px">Piirintie 11 (60220 Seinäjoki) on <a id="sevasLinkki" href="#" target="_blank" rel="noopener" style="color:#b49b82;font-weight:700;text-decoration:underline">Sevas Kodit Oy:n</a> kerrostalovuokrakohde Huhtalan kaupunginosassa, Törnävän ja Piirin alueen kupeessa. Kohteessa on yhteensä 73 asuntoa kerroksissa 1–6, ja se on valmistunut vuoden 2025 lopussa.</p>
+
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0">
         <button type="button" class="nappi" onclick="vaihdaPiirintieKansio('piirintie11')">Pihapiiriä</button>
         <button type="button" class="nappi" onclick="vaihdaPiirintieKansio('piirintieIlta')">Iltaloisteessa</button>
@@ -692,6 +693,7 @@ function avaaYksittainenKuva(tiedosto, teksti) {
 }
 
 let lbKohdeToiminto = null;
+let tultuJoulunavauksesta = false;
 
 function siirryVerstaalle() {
   document.getElementById('lightboxModal').classList.remove('avoin');
@@ -699,11 +701,13 @@ function siirryVerstaalle() {
     lbKohdeToiminto();
     return;
   }
+  tultuJoulunavauksesta = false;
   avaaSivu('tekemista');
   naytaTekemistaKohde('verstas');
 }
 
 function palaaJoulunavaukseen() {
+  tultuJoulunavauksesta = false;
   document.querySelectorAll('#sivu-nukketeatteri video, #sivu-piirikehittyy video').forEach(v => v.pause());
   avaaSivu('piirintie11');
   vaihdaPiirintieKansio('joulunavaus2026', true);
@@ -728,11 +732,15 @@ function avaaLightbox(gal, idx) {
     if (gal !== 'verstas' && verstasKuvat.includes(k.tiedosto)) {
       vNappi.textContent = '🍽️ Lisää tietoa Verstaasta? →';
       vNappi.style.display = 'inline-block';
-      lbKohdeToiminto = () => { avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); };
+      lbKohdeToiminto = () => { tultuJoulunavauksesta = false; avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); };
+    } else if (gal === 'joulunavaus2026' && (k.tiedosto === 'joulu2026_6.JPG' || k.tiedosto === 'joulu2026_7.JPG')) {
+      vNappi.textContent = '🍽️ Lisää kuvia ja tietoa Verstaasta →';
+      vNappi.style.display = 'inline-block';
+      lbKohdeToiminto = () => { tultuJoulunavauksesta = true; avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); };
     } else if (gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_8.JPG') {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Sairaalamuseosta →';
       vNappi.style.display = 'inline-block';
-      lbKohdeToiminto = () => { avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); };
+      lbKohdeToiminto = () => { tultuJoulunavauksesta = true; avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); };
     } else if (gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_11.JPG') {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Seuralasta →';
       vNappi.style.display = 'inline-block';
@@ -752,6 +760,7 @@ function avaaLightbox(gal, idx) {
 
   document.getElementById('lightboxModal').classList.add('avoin');
 }
+
 
 
 
@@ -846,13 +855,18 @@ function avaaSivu(id, ohitaHistoria) {
   if (!ohitaHistoria && window.location.hash !== '#' + id) {
       history.pushState({ sivu: id }, '', '#' + id);
   }
-  if (id === 'piirintie11') {
+    if (id === 'piirintie11') {
     const hero = document.getElementById('piirintieHeroKuva');
-    if (hero) hero.src = 'piirintie11_paa.jpg.JPG';
+    const ots = document.getElementById('piirintieOtsikko');
+    const kuv = document.getElementById('piirintieKuvaus');
+    if (hero) { delete hero.dataset.kokeiltu; hero.className = 'alasivu-hero'; hero.src = 'piirintie11_paa.jpg.JPG'; hero.alt = 'Piirintie 11, Seinäjoki'; }
+    if (ots) ots.textContent = 'Piirintie 11';
+    if (kuv) kuv.style.display = '';
     document.getElementById('ruudukko-piirintie11').style.display = 'none';
     document.getElementById('ruudukko-piirintieIlta').style.display = 'none';
     document.getElementById('ruudukko-joulunavaus2026').style.display = 'none';
   }
+
   if (id === 'kartat') {
     vaihdaKarttaTab('kohteet');
     setTimeout(alustaPiiriKartta, 100);
@@ -1195,7 +1209,7 @@ function naytaTekemistaKohde(avain) {
     kuvaHtml = `<div style="background:rgba(255,255,255,0.04);border:1px dashed rgba(180,155,130,0.4);border-radius:10px;padding:18px;text-align:center;color:#94a3b8;font-size:.88rem;margin:14px 0">📷 Valokuva tulossa myöhemmin</div>`;
   }
 
-  const lisaNappi = k.lisalinkki
+    const lisaNappi = k.lisalinkki
     ? `<a href="${k.lisalinkki}" target="_blank" rel="noopener" class="nappi nappi-toinen" style="padding:9px 14px;font-size:.82rem">ℹ️ Aukioloajat ja lisätiedot ↗</a>`
     : '';
   const kavelyNappiHtml = k.piilotaKavelyNappi
@@ -1204,8 +1218,12 @@ function naytaTekemistaKohde(avain) {
   const napitHtml = (kavelyNappiHtml || lisaNappi)
     ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">${kavelyNappiHtml}${lisaNappi}</div>`
     : '';
+  const paluuJouluNappi = (tultuJoulunavauksesta && (avain === 'sairaalamuseo' || avain === 'verstas'))
+    ? `<div style="margin-bottom:12px"><button type="button" class="nappi nappi-toinen" style="padding:7px 12px;font-size:.8rem" onclick="palaaJoulunavaukseen()">← Takaisin Piirin joulunavaus 2026</button></div>`
+    : '';
 
   kortti.innerHTML = `
+    ${paluuJouluNappi}
     <h3 style="margin:0 0 10px;color:#b49b82;font-size:1.2rem">${k.otsikko}</h3>
     <p style="margin:0 0 12px;color:#e2e8f0;line-height:1.65;font-size:.96rem">${k.teksti}</p>
     ${kuvaHtml}
@@ -1214,6 +1232,7 @@ function naytaTekemistaKohde(avain) {
   kortti.style.display = 'block';
   kortti.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+
 
 
 function vaihdaPiirintieKansio(id, pakotaAuki) {
