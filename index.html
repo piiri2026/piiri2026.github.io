@@ -790,12 +790,10 @@ function paivitaRuudukot(vainKansio) {
       el.dataset.ladattu = '1';
       el.innerHTML = galleriat[k].map((x, i) => {
         const puhdasNimi = x.tiedosto.split('?')[0];
-                const suoraPieni = 'pieni_' + puhdasNimi;
+        const suoraPieni = 'pieni_' + puhdasNimi;
         const pieniPieni = 'pieni_' + puhdasNimi.replace(/\.JPG$/i, '.jpg');
-                const pieniIso = (suoraPieni === pieniPieni)
-          ? 'pieni_' + puhdasNimi.replace(/\.jpg$/i, '.JPG')
-          : pieniPieni;
-        const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : suoraPieni;
+        const pieniIso = 'pieni_' + puhdasNimi.replace(/\.jpg$/i, '.JPG');
+        const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : pieniPieni;
         const varalla = (pieniPieni !== pieniIso)
           ? `if(!this.dataset.p1){this.dataset.p1='1';this.src='${pieniIso}';}else{this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';}`
           : `this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';`;
