@@ -790,16 +790,17 @@ function paivitaRuudukot(vainKansio) {
       el.dataset.ladattu = '1';
       el.innerHTML = galleriat[k].map((x, i) => {
         const puhdasNimi = x.tiedosto.split('?')[0];
-        const pieniJpg = 'pieni_' + puhdasNimi.replace(/\.(jpg|jpeg|png)$/i, '.jpg');
-        const pieniIsoJpg = 'pieni_' + puhdasNimi.replace(/\.(jpg|jpeg|png)$/i, '.JPG');
-        const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : pieniJpg;
-        const varalla = `if(!this.dataset.p1){this.dataset.p1='1';this.src='${pieniIsoJpg}';}else{this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';}`;
+        const suoraPieni = 'pieni_' + puhdasNimi;
+        const vaihtoPieni = 'pieni_' + (puhdasNimi.endsWith('.JPG') ? puhdasNimi.replace(/\.JPG$/, '.jpg') : puhdasNimi.replace(/\.jpg$/i, '.JPG'));
+        const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : suoraPieni;
+        const varalla = `if(!this.dataset.p1){this.dataset.p1='1';this.src='${vaihtoPieni}';}else{this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';}`;
         const kuvaus = x.teksti || 'Valokuva galleriasta';
         return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="${varalla}"><p>${x.teksti||''}</p></div>`;
       }).join('');
     }
   });
 }
+
 
 function paivitaMusa() {
   const el = document.getElementById('lista-musa');
