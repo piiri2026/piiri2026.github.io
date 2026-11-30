@@ -569,32 +569,32 @@ const SALATTU_MUSA4 = {"s": "47bHYyz+Bui8eTel2mSLGg==", "i": "kNOHFo5E0PVHwvSR",
 
 const galleriat = {
 
-  piirintie11: [
-    { tiedosto: 'piirintie1.jpg', teksti: 'Sevas Kodit Oy:n vuokra-asunnot ja kerrostalo osoitteessa Piirintie 11, Seinäjoki' },
-    { tiedosto: 'piirintie2.jpg', teksti: 'Julkisivu' },
-    { tiedosto: 'piirintie3.jpg', teksti: 'Leikkipuisto1' },
-    { tiedosto: 'piirintie4.jpg', teksti: 'Leikkipuisto2' },
-    { tiedosto: 'piirintie5.jpg', teksti: 'Sisäpiha1' },
-    { tiedosto: 'piirintie6.jpg', teksti: 'Sisäpiha2' },
-    { tiedosto: 'piirintie7.jpg', teksti: 'Teatteri Hysteria ja Ravintola Verstas' },
-    { tiedosto: 'piirintie8.jpg', teksti: 'Seinäjoen Piirin ja entisen Törnävän piirimielisairaalan oma vanha vesitorni vuodelta 1928' },
+        piirintie11: [
+    { tiedosto: 'piirintie1.JPG', teksti: 'Pihapiirin istutuksia ja valaistusta' },
+    { tiedosto: 'piirintie2.JPG', teksti: 'Piirintie 11 julkisivu pihalta' },
+    { tiedosto: 'piirintie3.JPG', teksti: 'Pihapiiriä ja kulkuväyliä' },
+    { tiedosto: 'piirintie4.JPG', teksti: 'Yhteiset piha-alueet' },
+    { tiedosto: 'piirintie5.jpg', teksti: 'Autokatos ja pihavalot' },
+    { tiedosto: 'piirintie6.jpg', teksti: 'Pyöräkatos ja ulkoilureitit' },
+    { tiedosto: 'piirintie7.JPG', teksti: 'Teatteri Hysteria ja Ravintola Verstas' },
+    { tiedosto: 'piirintie8.JPG', teksti: 'Piirin vanha vesitorni' },
     { tiedosto: 'piirintie9.jpg', teksti: 'Verstaan terassia' },
     { tiedosto: 'piirintie10.jpg', teksti: 'Verstas menu' },
-    { tiedosto: 'piirintie11.JPG', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
+    { tiedosto: 'piirintie11.JPG', teksti: 'Piha-aluetta' },
     { tiedosto: 'piirintie12.JPG', teksti: 'Opastekyltti' },
-    { tiedosto: 'piirintie13.JPG', teksti: 'Sisäpiha talvella ja portaikko kolmas tasanteelle' }
-
+    { tiedosto: 'piirintie13.JPG', teksti: 'Pihapiiriä' }
   ],
-      piirintieIlta: [
-    { tiedosto: 'ilta1.jpg', teksti: 'Pyöräkatos' },
-    { tiedosto: 'ilta2.jpg', teksti: 'Sisäpiha' },
-    { tiedosto: 'ilta3.jpg', teksti: 'Piirintie 11 pimeällä' },
-    { tiedosto: 'ilta4.jpg', teksti: 'Piirintie edestä' },
-    { tiedosto: 'ilta5.jpg', teksti: 'Vesitorni' },
-    { tiedosto: 'ilta6.JPG', teksti: 'Ikäihmisten Palvelukoti Kallio' },
+
+  piirintieIlta: [
+    { tiedosto: 'ilta1.JPG', teksti: 'Piirintie 11 iltavalaistuksessa' },
+    { tiedosto: 'ilta2.JPG', teksti: 'Iltatunnelmaa pihapiirissä' },
+    { tiedosto: 'ilta3.JPG', teksti: 'Valaistu julkisivu hämärässä' },
+    { tiedosto: 'ilta4.JPG', teksti: 'Pihapolku ja iltavalot' },
+    { tiedosto: 'ilta5.jpg', teksti: 'Tunnelmallinen iltanäkymä' },
+    { tiedosto: 'ilta6.JPG', teksti: 'Punatiilirakennus iltavalaistuksessa' },
     { tiedosto: 'ilta7.JPG', teksti: 'Seurala' },
-    { tiedosto: 'ilta8.jpg', teksti: 'Piirin kirkko vuodelta 1950' },
-    { tiedosto: 'ilta9.JPG', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
+    { tiedosto: 'ilta8.jpg', teksti: 'Piirin kirkko' },
+    { tiedosto: 'ilta9.JPG?v=2', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
     { tiedosto: 'ilta10.JPG?v=3', teksti: 'Kartanoalueen huolto- tai varastorakennus' },
     { tiedosto: 'ilta11.JPG', teksti: 'Verstaan terassia' },
     { tiedosto: 'ilta12.JPG', teksti: 'Valaistu huvimaja talvi-iltana' }
@@ -641,7 +641,7 @@ const galleriat = {
 
 
   verstas: [
-    { tiedosto: 'piirintie7.jpg', teksti: 'Teatteri Hysteria ja Ravintola Verstas' },
+    { tiedosto: 'piirintie7.JPG', teksti: 'Teatteri Hysteria ja Ravintola Verstas' },
     { tiedosto: 'piirintie9.jpg', teksti: 'Verstaan terassia' },
     { tiedosto: 'piirintie10.jpg', teksti: 'Verstas menu' },
     { tiedosto: 'ilta11.JPG', teksti: 'Verstaan terassia iltavalaistuksessa' },
@@ -733,7 +733,7 @@ function avaaLightbox(gal, idx) {
   const vNappi = document.getElementById('lbVerstasNappi');
   lbKohdeToiminto = null;
   if (vNappi) {
-    const verstasKuvat = ['piirintie7.jpg', 'piirintie9.jpg', 'piirintie10.jpg', 'ilta11.JPG'];
+    const verstasKuvat = ['piirintie7.JPG', 'piirintie9.jpg', 'piirintie10.jpg', 'ilta11.JPG'];
     if (gal !== 'verstas' && verstasKuvat.includes(k.tiedosto)) {
       vNappi.textContent = '🍽️ Lisää tietoa Verstaasta? →';
       vNappi.style.display = 'inline-block';
@@ -1371,7 +1371,7 @@ function alustaPiiriKartta() {
       nimi: 'Ravintola Verstas & Teatteri Hysteria',
       lat: 62.771184, lon: 22.829299,
       teksti: 'Tunnelmallinen lounas- ja illallisravintola sekä ammattiteatteri.',
-      kuva: 'piirintie7.jpg', gal: 'piirintie11', idx: 6
+      kuva: 'piirintie7.JPG', gal: 'piirintie11', idx: 6
     },
     {
       nimi: 'Piirin tori',
