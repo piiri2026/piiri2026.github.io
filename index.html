@@ -796,7 +796,7 @@ function paivitaRuudukot(vainKansio) {
     if (el && !el.dataset.ladattu) {
       el.dataset.ladattu = '1';
       el.innerHTML = galleriat[k].map((x, i) => {
-        const puhdasNimi = x.tiedosto.split('?')[0];
+      const puhdasNimi = x.tiedosto.split('?')[0];
         let kuvaSrc;
         if (k === 'tekoaly' || ilmanPienta.includes(puhdasNimi)) {
           kuvaSrc = x.tiedosto;
