@@ -790,17 +790,18 @@ function paivitaRuudukot(vainKansio) {
       el.dataset.ladattu = '1';
       el.innerHTML = galleriat[k].map((x, i) => {
         const puhdasNimi = x.tiedosto.split('?')[0];
-        const suoraPieni = 'pieni_' + puhdasNimi;
-        const vaihtoPieni = 'pieni_' + (puhdasNimi.endsWith('.JPG') ? puhdasNimi.replace(/\.JPG$/, '.jpg') : puhdasNimi.replace(/\.jpg$/i, '.JPG'));
-        const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : suoraPieni;
-        const varalla = `if(!this.dataset.p1){this.dataset.p1='1';this.src='${vaihtoPieni}';}else{this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';}`;
+        const pieniPieni = 'pieni_' + puhdasNimi.replace(/\.JPG$/i, '.jpg');
+        const pieniIso = 'pieni_' + puhdasNimi.replace(/\.jpg$/i, '.JPG');
+        const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : pieniPieni;
+        const varalla = (pieniPieni !== pieniIso)
+          ? `if(!this.dataset.p1){this.dataset.p1='1';this.src='${pieniIso}';}else{this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';}`
+          : `this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';`;
         const kuvaus = x.teksti || 'Valokuva galleriasta';
         return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="${varalla}"><p>${x.teksti||''}</p></div>`;
       }).join('');
     }
   });
 }
-
 
 function paivitaMusa() {
   const el = document.getElementById('lista-musa');
@@ -1464,11 +1465,10 @@ function alustaPiiriKartta() {
   const listaEl = document.getElementById('piiri-kohdelista');
   if (listaEl) listaEl.innerHTML = '';
 
-      kohteet.forEach(k => {
-    const pieniKuva = k.kuva ? ('pieni_' + k.kuva.replace(/\.JPG$/i, '.jpg')) : '';
+        kohteet.forEach(k => {
     const klikkaus = k.yksittainen ? `avaaYksittainenKuva('${k.kuva}','${k.nimi}')` : `avaaLightbox('${k.gal}',${k.idx})`;
     const kuvaHtml = k.kuva
-      ? `<img src="${pieniKuva}" alt="${k.nimi}" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${k.kuva}'" onclick="${klikkaus}" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
+      ? `<img src="${k.kuva}" alt="${k.nimi}" loading="lazy" onerror="kokeilePaate(this)" onclick="${klikkaus}" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
       : '';
 
     L.marker([k.lat, k.lon]).addTo(window.piiriKohteetLayer)
