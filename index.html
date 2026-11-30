@@ -285,10 +285,10 @@ textarea{min-height:95px;resize:vertical}
       <h2 id="piirintieOtsikko">Piirintie 11</h2>
       <p id="piirintieKuvaus" class="alasivu-kuvaus" style="line-height:1.7;text-align:left;margin-top:12px">Piirintie 11 (60220 Seinäjoki) on <a id="sevasLinkki" href="#" target="_blank" rel="noopener" style="color:#b49b82;font-weight:700;text-decoration:underline">Sevas Kodit Oy:n</a> kerrostalovuokrakohde Huhtalan kaupunginosassa, Törnävän ja Piirin alueen kupeessa. Kohteessa on yhteensä 73 asuntoa kerroksissa 1–6, ja se on valmistunut vuoden 2025 lopussa.</p>
 
-            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0">
-        <button type="button" class="nappi" onclick="vaihdaPiirintieKansio('piirintie11')">Pihapiiriä</button>
-        <button type="button" class="nappi" onclick="vaihdaPiirintieKansio('piirintieIlta')">Iltaloisteessa</button>
-        <button type="button" class="nappi" onclick="vaihdaPiirintieKansio('joulunavaus2026')">🎄 Piirin joulunavaus 2026</button>
+                  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0">
+        <button type="button" id="btn-p11-piirintie11" class="nappi nappi-toinen" onclick="vaihdaPiirintieKansio('piirintie11')">Pihapiiriä</button>
+        <button type="button" id="btn-p11-piirintieIlta" class="nappi nappi-toinen" onclick="vaihdaPiirintieKansio('piirintieIlta')">Iltaloisteessa</button>
+        <button type="button" id="btn-p11-joulunavaus2026" class="nappi nappi-toinen" onclick="vaihdaPiirintieKansio('joulunavaus2026')">🎄 Piirin joulunavaus 2026</button>
       </div>
 
       <div class="kuva-ruudukko" id="ruudukko-piirintie11" style="display:none"></div>
@@ -678,7 +678,8 @@ async function puraAES(paketti, salasana) {
 
 function kokeilePaate(img) {
   if (!img.dataset.kokeiltu) { img.dataset.kokeiltu = '1'; img.src = img.src.replace(/\.jpg$/i, '.JPG'); }
-  else if (img.dataset.kokeiltu === '1') { img.dataset.kokeiltu = '2'; img.src = img.src.replace(/\.jpg$/i, '.jpeg'); }
+  else if (img.dataset.kokeiltu === '1') { img.dataset.kokeiltu = '2'; img.src = img.src.replace(/\.JPG$/i, '.jpg.JPG'); }
+  else if (img.dataset.kokeiltu === '2') { img.dataset.kokeiltu = '3'; img.src = img.src.replace(/\.jpg\.JPG$/i, '.jpeg'); }
 }
 
 let nykyinenGalleria = 'vili', nykyinenIndeksi = 0;
@@ -871,6 +872,11 @@ function avaaSivu(id, ohitaHistoria) {
     document.getElementById('ruudukko-piirintie11').style.display = 'none';
     document.getElementById('ruudukko-piirintieIlta').style.display = 'none';
     document.getElementById('ruudukko-joulunavaus2026').style.display = 'none';
+    ['piirintie11', 'piirintieIlta', 'joulunavaus2026'].forEach(k => {
+      const b = document.getElementById('btn-p11-' + k);
+      if (b) b.classList.add('nappi-toinen');
+    });
+
   }
 
   if (id === 'kartat') {
@@ -1256,10 +1262,16 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
 
   const auki = !pakotaAuki && kohde.style.display === 'grid';
   [piha, ilta, joulu].forEach(el => { if (el) el.style.display = 'none'; });
+  ['piirintie11', 'piirintieIlta', 'joulunavaus2026'].forEach(k => {
+    const b = document.getElementById('btn-p11-' + k);
+    if (b) b.classList.add('nappi-toinen');
+  });
 
   if (!auki) {
     paivitaRuudukot(id);
     kohde.style.display = 'grid';
+    const aktBtn = document.getElementById('btn-p11-' + id);
+    if (aktBtn) aktBtn.classList.remove('nappi-toinen');
     if (id === 'joulunavaus2026') {
       if (hero) {
         delete hero.dataset.kokeiltu;
