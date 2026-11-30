@@ -783,6 +783,13 @@ document.addEventListener('keydown', e => {
 });
 
 function paivitaRuudukot(vainKansio) {
+  const vanhatPienet = [
+    'piirintie1.JPG','piirintie2.JPG','piirintie3.JPG','piirintie4.JPG','piirintie5.jpg',
+    'piirintie6.jpg','piirintie8.JPG','piirintie9.jpg','piirintie10.jpg',
+    'ilta1.JPG','ilta2.JPG','ilta3.JPG','ilta4.JPG','ilta5.jpg','ilta8.jpg'
+  ];
+  const ilmanPienta = ['piirintie7.JPG', 'sairaalamuseo15.JPG'];
+
   const avaimet = vainKansio ? [vainKansio] : Object.keys(galleriat).filter(k => k !== 'piirintie11' && k !== 'piirintieIlta' && k !== 'joulunavaus2026' && k !== 'tekoaly');
   avaimet.forEach(k => {
     const el = document.getElementById('ruudukko-' + k);
@@ -790,15 +797,16 @@ function paivitaRuudukot(vainKansio) {
       el.dataset.ladattu = '1';
       el.innerHTML = galleriat[k].map((x, i) => {
         const puhdasNimi = x.tiedosto.split('?')[0];
-        const suoraPieni = 'pieni_' + puhdasNimi;
-        const pieniPieni = 'pieni_' + puhdasNimi.replace(/\.JPG$/i, '.jpg');
-        const pieniIso = 'pieni_' + puhdasNimi.replace(/\.jpg$/i, '.JPG');
-        const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : pieniPieni;
-        const varalla = (pieniPieni !== pieniIso)
-          ? `if(!this.dataset.p1){this.dataset.p1='1';this.src='${pieniIso}';}else{this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';}`
-          : `this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';`;
+        let kuvaSrc;
+        if (k === 'tekoaly' || ilmanPienta.includes(puhdasNimi)) {
+          kuvaSrc = x.tiedosto;
+        } else if (vanhatPienet.includes(puhdasNimi)) {
+          kuvaSrc = 'pieni_' + puhdasNimi.replace(/\.JPG$/i, '.jpg');
+        } else {
+          kuvaSrc = 'pieni_' + puhdasNimi;
+        }
         const kuvaus = x.teksti || 'Valokuva galleriasta';
-        return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="${varalla}"><p>${x.teksti||''}</p></div>`;
+        return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}'"><p>${x.teksti||''}</p></div>`;
       }).join('');
     }
   });
