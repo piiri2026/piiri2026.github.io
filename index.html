@@ -367,8 +367,8 @@ textarea{min-height:95px;resize:vertical}
       <p class="alasivu-kuvaus">Kuvia ja videoita nukketeatteriesityksestä Piirin joulunavauksessa.</p>
       <div class="kuva-ruudukko" id="ruudukko-nukketeatteri"></div>
       <div style="display:flex;flex-direction:column;gap:16px;margin:18px 0 24px">
-        <video controls playsinline preload="metadata" style="width:100%;max-height:480px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.15)" src="nukketeatteri1.mp4"></video>
-        <video controls playsinline preload="metadata" style="width:100%;max-height:480px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.15)" src="nukketeatteri2.mp4"></video>
+        <video controls playsinline preload="none" style="width:100%;max-height:480px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.15)" src="nukketeatteri1.mp4"></video>
+        <video controls playsinline preload="none" style="width:100%;max-height:480px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.15)" src="nukketeatteri2.mp4"></video>
       </div>
       <button type="button" class="nappi" onclick="palaaEtusivulle()">← Takaisin etusivulle</button>
     </div>
@@ -384,7 +384,7 @@ textarea{min-height:95px;resize:vertical}
       <p class="alasivu-kuvaus">Kuvia ja video Piirin alueen kehityksestä ja tunnelmista joulunavauksessa.</p>
       <div class="kuva-ruudukko" id="ruudukko-piirikehittyy"></div>
       <div style="margin:18px 0 24px">
-        <video controls playsinline preload="metadata" style="width:100%;max-height:480px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.15)" src="piirikehittyy1.mp4"></video>
+        <video controls playsinline preload="none" style="width:100%;max-height:480px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.15)" src="piirikehittyy1.mp4"></video>
       </div>
       <button type="button" class="nappi" onclick="palaaEtusivulle()">← Takaisin etusivulle</button>
     </div>
@@ -465,10 +465,7 @@ textarea{min-height:95px;resize:vertical}
   <div class="modal" id="lightboxModal" onclick="if(event.target===this)this.classList.remove('avoin')">
   <button class="sulje" aria-label="Sulje" onclick="document.getElementById('lightboxModal').classList.remove('avoin')">&times;</button>
   <button class="lb-nuoli" aria-label="Edellinen kuva" style="left:10px" onclick="vaihdaKuva(-1)">❮</button>
-  <div class="lb-sisalto"><img id="lbKuva" alt="Suurennettu valokuva"><p class="lb-teksti" id="lbTeksti"></p><p class="lb-laskuri" id="lbLaskuri"></p><button type="button" id="lbVerstasNappi" class="nappi" style="display:none;margin-top:12px;padding:8px 16px;font-size:.82rem" onclick="siirryVerstaalle()">🍽️ Lisää tietoa Verstaasta? →</button></div>
-  <button class="lb-nuoli" aria-label="Seuraava kuva" style="right:10px" onclick="vaihdaKuva(1)">❯</button>
-</div>
-
+  <div class="lb-sisalto"><img id="lbKuva" alt="Suurennettu valokuva"><p class="lb-teksti" id="lbTeksti"></p><p class="lb-laskuri" id="lbLaskuri"></p><button type="button" id="lbVerstasNappi" class="nappi" style="display:none;margin-top:12px;padding:8px 16px;font-size:.82rem;white-space:normal;line-height:1.3;max-width:90vw" onclick="siirryVerstaalle()">🍽️ Lisää tietoa Verstaasta? →</button></div>
   <button class="lb-nuoli" aria-label="Seuraava kuva" style="right:10px" onclick="vaihdaKuva(1)">❯</button>
 </div>
 
@@ -785,15 +782,17 @@ document.addEventListener('keydown', e => {
 });
 
 function paivitaRuudukot(vainKansio) {
-        const avaimet = vainKansio ? [vainKansio] : Object.keys(galleriat).filter(k => k !== 'piirintie11' && k !== 'piirintieIlta' && k !== 'joulunavaus2026' && k !== 'tekoaly');
-
+  const avaimet = vainKansio ? [vainKansio] : Object.keys(galleriat).filter(k => k !== 'piirintie11' && k !== 'piirintieIlta' && k !== 'joulunavaus2026' && k !== 'tekoaly');
   avaimet.forEach(k => {
     const el = document.getElementById('ruudukko-' + k);
     if (el && !el.dataset.ladattu) {
       el.dataset.ladattu = '1';
-            el.innerHTML = galleriat[k].map((x, i) => {
-        const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : ('pieni_' + x.tiedosto.replace(/\.(jpg|jpeg|png)$/i, '.jpg'));
-        const varalla = `this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}'`;
+      el.innerHTML = galleriat[k].map((x, i) => {
+        const puhdasNimi = x.tiedosto.split('?')[0];
+        const pieniJpg = 'pieni_' + puhdasNimi.replace(/\.(jpg|jpeg|png)$/i, '.jpg');
+        const pieniIsoJpg = 'pieni_' + puhdasNimi.replace(/\.(jpg|jpeg|png)$/i, '.JPG');
+        const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : pieniJpg;
+        const varalla = `if(!this.dataset.p1){this.dataset.p1='1';this.src='${pieniIsoJpg}';}else{this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';}`;
         const kuvaus = x.teksti || 'Valokuva galleriasta';
         return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="${varalla}"><p>${x.teksti||''}</p></div>`;
       }).join('');
