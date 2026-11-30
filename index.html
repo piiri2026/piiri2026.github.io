@@ -783,11 +783,12 @@ document.addEventListener('keydown', e => {
 });
 
 function paivitaRuudukot(vainKansio) {
-  const vanhatPienet = [
+    const vanhatPienet = [
     'piirintie1.JPG','piirintie2.JPG','piirintie3.JPG','piirintie4.JPG','piirintie5.jpg',
-    'piirintie6.jpg','piirintie8.JPG','piirintie9.jpg','piirintie10.jpg',
+    'piirintie6.jpg','piirintie7.JPG','piirintie8.JPG','piirintie9.jpg','piirintie10.jpg',
     'ilta1.JPG','ilta2.JPG','ilta3.JPG','ilta4.JPG','ilta5.jpg','ilta8.jpg'
   ];
+
   const ilmanPienta = ['piirintie7.JPG', 'sairaalamuseo15.JPG'];
 
   const avaimet = vainKansio ? [vainKansio] : Object.keys(galleriat).filter(k => k !== 'piirintie11' && k !== 'piirintieIlta' && k !== 'joulunavaus2026' && k !== 'tekoaly');
@@ -798,9 +799,12 @@ function paivitaRuudukot(vainKansio) {
       el.innerHTML = galleriat[k].map((x, i) => {
       const puhdasNimi = x.tiedosto.replace(/\?.*$/, '');
         let kuvaSrc;
-        if (k === 'tekoaly' || ilmanPienta.includes(puhdasNimi)) {
+                if (puhdasNimi === 'sairaalamuseo15.JPG') {
+          kuvaSrc = 'peini_sairaalamuseo15.JPG';
+        } else if (k === 'tekoaly' || ilmanPienta.includes(puhdasNimi)) {
           kuvaSrc = x.tiedosto;
         } else if (vanhatPienet.includes(puhdasNimi)) {
+
           kuvaSrc = 'pieni_' + puhdasNimi.replace(/\.JPG$/i, '.jpg');
         } else {
           kuvaSrc = 'pieni_' + puhdasNimi;
