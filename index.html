@@ -792,9 +792,9 @@ function paivitaRuudukot(vainKansio) {
         const puhdasNimi = x.tiedosto.split('?')[0];
                 const suoraPieni = 'pieni_' + puhdasNimi;
         const pieniPieni = 'pieni_' + puhdasNimi.replace(/\.JPG$/i, '.jpg');
-        const pieniIso = (suoraPieni === pieniPieni)
+                const pieniIso = (suoraPieni === pieniPieni)
           ? 'pieni_' + puhdasNimi.replace(/\.jpg$/i, '.JPG')
-          : suoraPieni;
+          : pieniPieni;
         const kuvaSrc = (k === 'tekoaly') ? x.tiedosto : suoraPieni;
         const varalla = (pieniPieni !== pieniIso)
           ? `if(!this.dataset.p1){this.dataset.p1='1';this.src='${pieniIso}';}else{this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}';}`
@@ -1351,13 +1351,13 @@ function alustaPiiriKartta() {
       nimi: 'Piirintie 11',
       lat: 62.771398, lon: 22.826077,
       teksti: 'Sevas Kodit Oy:n kerrostalo (valmistunut 2025, 73 asuntoa).',
-      kuva: 'piirintie1.jpg', gal: 'piirintie11', idx: 0
+      kuva: 'piirintie1.JPG', gal: 'piirintie11', idx: 0
     },
     {
       nimi: 'Vanha vesitorni (1928)',
       lat: 62.770193, lon: 22.828992,
       teksti: 'Entisen Törnävän piirimielisairaalan historiallinen vesitorni.',
-      kuva: 'piirintie8.jpg', gal: 'piirintie11', idx: 7
+      kuva: 'piirintie8.JPG', gal: 'piirintie11', idx: 7
     },
     {
       nimi: 'Seurala',
