@@ -545,9 +545,10 @@ async function tarkistaSalasana() {
     const m4 = SALATTU_MUSA4 ? JSON.parse(await puraAES(SALATTU_MUSA4, syote)) : null;
     const musa = [m1, m2, m3, m4].filter(Boolean);
 
-            const osa3 = JSON.parse(await puraAES(SALATTU_3, syote));
+    const osa3 = JSON.parse(await puraAES(SALATTU_3, syote));
     const osaMina = JSON.parse(await puraAES(SALATTU_MINA, syote));
-    Object.assign(galleriat, osa1, osa2, osaMina, { musa });
+    const minaKuvat = Array.isArray(osaMina) ? osaMina : (osaMina.mina || osaMina['minä'] || Object.values(osaMina)[0] || []);
+    Object.assign(galleriat, osa1, osa2, { mina: minaKuvat, musa });
     if (Array.isArray(osa3) && Array.isArray(galleriat.muksut)) {
       galleriat.muksut = galleriat.muksut.concat(osa3);
     }
