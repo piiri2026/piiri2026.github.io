@@ -605,19 +605,20 @@ const galleriat = {
     { tiedosto: 'piirintie12.JPG', teksti: 'Opastekyltti' }
   ],
 
-  piirintieIlta: [
+    piirintieIlta: [
     { tiedosto: 'ilta1.JPG', teksti: 'Pyöräkatos ja sallittu tupakointipaikka' },
     { tiedosto: 'ilta2.JPG', teksti: 'Iltatunnelmaa pihapiirissä' },
-    { tiedosto: 'piirintie13.JPG', teksti: 'Sisäpihaa, pyöräkatos ja portaat kolmannelle tasanteelle' },
+    { tiedosto: 'ilta13.JPG', teksti: 'Sisäpihaa, pyöräkatos ja portaat kolmannelle tasanteelle' },
     { tiedosto: 'ilta3.JPG', teksti: 'Valaistu pääovi hämärässä' },
-    { tiedosto: 'ilta4.JPG', teksti: 'Etupihan parkkialueatta' },
-    { tiedosto: 'ilta5.jpg', teksti: 'Vesitornin valaistus' },
+    { tiedosto: 'ilta4.JPG', teksti: 'Etupihan parkkialuetta' },
+    { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
     { tiedosto: 'ilta6.JPG', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' },
     { tiedosto: 'ilta7.JPG', teksti: 'Seurala on historiallinen juhla- ja tapahtumarakennus' },
     { tiedosto: 'ilta8.jpg', teksti: 'Piirin kirkko on vuonna 1964 kirkoksi vihitty suojeltu kirkkorakennus' },
     { tiedosto: 'ilta9.JPG?v=2', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
     { tiedosto: 'ilta10.JPG?v=3', teksti: 'Kartanoalueen huolto- tai varastorakennus' },
-    { tiedosto: 'ilta11.JPG', teksti: 'Verstaan terassia' },
+    { tiedosto: 'ilta14.JPG', teksti: 'Ravintola Verstas iltaloisteessa' },
+    { tiedosto: 'ilta11.JPG?v=2', teksti: 'Verstaan terassia' },
     { tiedosto: 'ilta12.JPG', teksti: 'Valaistu huvimaja talvi-iltana' }
   ],
 
@@ -702,11 +703,12 @@ const galleriat = {
     { tiedosto: 'piirikehittyy6.JPG', teksti: 'Mitäköhän tähän tulee? Suihkulähde? Vai jotain ihan muuta?' }
   ],
 
-    verstas: [
+        verstas: [
     { tiedosto: 'piirintie7.JPG', teksti: 'Ravintola Verstas ulkoa' },
     { tiedosto: 'piirintie9.jpg', teksti: 'Verstaan terassi' },
     { tiedosto: 'piirintie10.jpg', teksti: 'Verstas menu' },
-    { tiedosto: 'ilta11.JPG', teksti: 'Verstaan terassi iltavalaistuksessa' },
+    { tiedosto: 'ilta14.JPG', teksti: 'Ravintola Verstas iltaloisteessa' },
+    { tiedosto: 'ilta11.JPG?v=2', teksti: 'Verstaan terassi iltavalaistuksessa' },
     { tiedosto: 'verstas1.JPG', teksti: 'Ravintola Verstas on Seinäjoen kehutuimpia lounaspaikkoja' },
     { tiedosto: 'verstas2.JPG', teksti: 'Ravintola Verstas on Seinäjoen kehutuimpia lounaspaikkoja' },
     { tiedosto: 'verstas3.JPG', teksti: 'Ravintola Verstaalla on huomioitu esteetön kulkeminen' },
@@ -794,7 +796,7 @@ function avaaLightbox(gal, idx) {
   const vNappi = document.getElementById('lbVerstasNappi');
   lbKohdeToiminto = null;
   if (vNappi) {
-    const verstasKuvat = ['piirintie7.JPG', 'piirintie9.jpg', 'piirintie10.jpg', 'ilta11.JPG'];
+        const verstasKuvat = ['piirintie7.JPG', 'piirintie9.jpg', 'piirintie10.jpg', 'ilta11.JPG', 'ilta11.JPG?v=2', 'ilta14.JPG'];
     if (gal !== 'verstas' && verstasKuvat.includes(k.tiedosto)) {
       vNappi.textContent = '🍽️ Lisää tietoa Verstaasta? →';
       vNappi.style.display = 'inline-block';
