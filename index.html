@@ -1480,6 +1480,12 @@ function alustaPiiriKartta() {
       teksti: 'Seinäjoen keskussairaalan Y-talo ja terveyspalvelut.',
       kuva: 'sairaala_ytalo.jpg', yksittainen: true
     },
+    {
+      nimi: 'M-talo',
+      lat: 62.768126, lon: 22.819309,
+      teksti: 'Seinäjoen keskussairaalan M-talo (mielenterveys- ja päihdepalvelut).',
+      kuva: 'm-talo.JPG', yksittainen: true
+    },
 
     {
       nimi: 'Kyrkösjärven uimarannan leikkipaikka',
@@ -1547,14 +1553,16 @@ function alustaPiiriKartta() {
   const listaEl = document.getElementById('piiri-kohdelista');
   if (listaEl) listaEl.innerHTML = '';
 
-          const karttaPikkukuvat = {
+  const karttaPikkukuvat = {
     'piirintie1.JPG': 'pieni_piirintie1.jpg',
     'piirintie8.JPG': 'pieni_piirintie8.jpg',
     'ilta7.JPG': 'pieni_ilta7.JPG',
     'ilta8.jpg': 'pieni_ilta8.jpg',
     'sairaalamuseo1.JPG': 'pieni_sairaalamuseo1.JPG',
-    'verstas1.JPG': 'pieni_verstas1.JPG'
+    'verstas1.JPG': 'pieni_verstas1.JPG',
+    'm-talo.JPG': 'pieni_m-talo.JPG'
   };
+
 
   kohteet.forEach(k => {
     const klikkaus = k.yksittainen ? `avaaYksittainenKuva('${k.kuva}','${k.nimi}')` : `avaaLightbox('${k.gal}',${k.idx})`;
