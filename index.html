@@ -751,6 +751,9 @@ let nykyinenGalleria = 'vili', nykyinenIndeksi = 0;
 function avaaYksittainenKuva(tiedosto, teksti) {
   nykyinenGalleria = '';
   nykyinenIndeksi = 0;
+  document.querySelectorAll('.lb-nuoli').forEach(n => n.style.display = 'none');
+  const vNappi = document.getElementById('lbVerstasNappi');
+  if (vNappi) vNappi.style.display = 'none';
   const lbImg = document.getElementById('lbKuva');
   delete lbImg.dataset.kokeiltu;
   lbImg.onerror = () => kokeilePaate(lbImg);
@@ -782,8 +785,9 @@ function palaaJoulunavaukseen() {
   vaihdaPiirintieKansio('joulunavaus2026', true);
 }
 
-function avaaLightbox(gal, idx) {
-  nykyinenGalleria = gal; nykyinenIndeksi = idx;
+function avaaLightbox(gal, idx, kartalta) {
+  nykyinenGalleria = kartalta ? '' : gal; nykyinenIndeksi = idx;
+  document.querySelectorAll('.lb-nuoli').forEach(n => n.style.display = kartalta ? 'none' : '');
   const lista = galleriat[gal];
   const k = lista[idx];
   const lbImg = document.getElementById('lbKuva');
