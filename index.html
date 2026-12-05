@@ -618,7 +618,7 @@ const galleriat = {
     { tiedosto: 'ilta9.JPG?v=2', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
     { tiedosto: 'kaarisilta2.JPG', teksti: 'Puinen kaarisilta' },
     { tiedosto: 'ilta10.JPG?v=3', teksti: 'Kartanoalueen huolto- tai varastorakennus' },
-    { tiedosto: 'ilta14.JPG', teksti: 'Ravintola Verstas iltaloisteessa' },
+    { tiedosto: 'verstas5_uusi.jpg', teksti: 'Ravintola Verstas on Seinäjoen kehutuimpia lounaspaikkoja' },
     { tiedosto: 'ilta11.JPG?v=2', teksti: 'Verstaan terassia' },
     { tiedosto: 'ilta12.JPG', teksti: 'Valaistu huvimaja talvi-iltana' }
   ],
@@ -708,7 +708,6 @@ const galleriat = {
     { tiedosto: 'piirintie7.JPG', teksti: 'Ravintola Verstas' },
     { tiedosto: 'verstas5_uusi.jpg', teksti: 'Ravintola Verstas on Seinäjoen kehutuimpia lounaspaikkoja' },
     { tiedosto: 'piirintie9.jpg', teksti: 'Verstaan terassi' },
-    { tiedosto: 'ilta14.JPG', teksti: 'Ravintola Verstas iltaloisteessa' },
     { tiedosto: 'ilta11.JPG?v=2', teksti: 'Verstaan terassi iltavalaistuksessa' },
     { tiedosto: 'verstas3.JPG', teksti: 'Ravintola Verstaalla on huomioitu esteetön kulkeminen' },
     { tiedosto: 'verstas4.JPG', teksti: 'Verstaan terassia iltavalaistuksessa' },
@@ -797,8 +796,8 @@ function avaaLightbox(gal, idx) {
   const vNappi = document.getElementById('lbVerstasNappi');
   lbKohdeToiminto = null;
   if (vNappi) {
-        const verstasKuvat = ['piirintie7.JPG', 'piirintie9.jpg', 'piirintie10.jpg', 'ilta11.JPG', 'ilta11.JPG?v=2', 'ilta14.JPG'];
-    if (gal !== 'verstas' && verstasKuvat.includes(k.tiedosto)) {
+       const verstasKuvat = ['piirintie7.JPG', 'piirintie9.jpg', 'piirintie10.jpg', 'ilta11.JPG', 'ilta11.JPG?v=2', 'verstas5_uusi.jpg'];
+  if (gal !== 'verstas' && verstasKuvat.includes(k.tiedosto)) {
       vNappi.textContent = '🍽️ Lisää tietoa Verstaasta? →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = false; avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); };
