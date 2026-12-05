@@ -796,7 +796,8 @@ function avaaLightbox(gal, idx, kartalta) {
   lbImg.src = k.tiedosto;
   lbImg.alt = k.teksti || 'Valokuva Seinäjoen Piirin alueelta';
   document.getElementById('lbTeksti').textContent = k.teksti || '';
-  document.getElementById('lbLaskuri').textContent = `${idx + 1} / ${lista.length}`;
+  document.getElementById('lbLaskuri').textContent = kartalta ? '' : `${idx + 1} / ${lista.length}`;
+
 
   const vNappi = document.getElementById('lbVerstasNappi');
   lbKohdeToiminto = null;
@@ -1570,7 +1571,7 @@ function alustaPiiriKartta() {
 
 
   kohteet.forEach(k => {
-    const klikkaus = k.yksittainen ? `avaaYksittainenKuva('${k.kuva}','${k.nimi}')` : `avaaLightbox('${k.gal}',${k.idx})`;
+    const klikkaus = k.yksittainen ? `avaaYksittainenKuva('${k.kuva}','${k.nimi}')` : `avaaLightbox('${k.gal}',${k.idx},true)`;
     const esiKuva = k.kuva ? (karttaPikkukuvat[k.kuva] || k.kuva) : '';
     const kuvaHtml = k.kuva
       ? `<img src="${esiKuva}" alt="${k.nimi}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${k.kuva}'" onclick="${klikkaus}" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
