@@ -1464,12 +1464,13 @@ function alustaPiiriKartta() {
   const el = document.getElementById('piiri-oma-kartta');
   if (!el) return;
 
-    const onMobiili = window.innerWidth < 768;
-  if (onMobiili) el.style.height = '300px';
+  const onMobiili = window.innerWidth <= 900;
   piiriKartta = L.map('piiri-oma-kartta', {
     dragging: !onMobiili,
-    tap: !onMobiili
+    tap: !onMobiili,
+    zoomControl: !onMobiili
   }).setView([62.7704, 22.8255], 15);
+
 
   L.tileLayer('https://{s}.tile.openstreetmap.' + 'org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap'
