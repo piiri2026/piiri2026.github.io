@@ -507,7 +507,7 @@ textarea{min-height:95px;resize:vertical}
       <p id="reittiModalTeksti" style="margin:0 0 12px;color:#e2e8f0;font-size:0.9rem;line-height:1.55"></p>
             <div id="reittiModalKartta" style="width:100%;height:240px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(180,155,130,0.4);overflow:hidden"></div>
       <div id="reittiModalKartta" style="width:100%;height:240px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(180,155,130,0.4);overflow:hidden"></div>
-      <div id="reittiModalKuvat" class="kuva-ruudukko" style="display:none;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px"></div>
+            <div id="reittiModalKuvat" style="display:none;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px"></div>
             <div class="reitti-napit-wrap" style="display:flex;flex-direction:column;gap:6px">
         <button type="button" id="reittiSeurantaNappi" class="nappi nappi-toinen" onclick="vaihdaReittiSeuranta()" style="width:100%;padding:8px 12px;font-size:0.84rem;white-space:normal;line-height:1.25">📍 Seuraa sijaintiani reitillä</button>
         <p id="reittiSeurantaInfo" style="margin:0;color:#94a3b8;font-size:0.75rem;text-align:center">Näyttää sijaintisi sinisenä pisteenä kartalla reaaliajassa (ei ääniopastusta).</p>
@@ -1420,12 +1420,11 @@ function avaaReittiInfo(avain) {
     const lista = galleriat[avain];
     if (Array.isArray(lista) && lista.length) {
       kuvatEl.style.display = 'grid';
-      kuvatEl.innerHTML = lista.map((item, i) => `
-        <div class="kuva-kortti" onclick="avaaLightbox('${avain}',${i})">
-          <img src="pieni_${item.tiedosto}" alt="${item.teksti}" loading="lazy" style="height:105px" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">
-          <p style="padding:6px;font-size:.78rem">${item.teksti}</p>
-        </div>
-      `).join('');
+            kuvatEl.innerHTML = lista.map((item, i) =>
+        `<div class="kuva-kortti" style="margin:0" onclick="avaaLightbox('${avain}',${i})">` +
+        `<img src="pieni_${item.tiedosto}" alt="${item.teksti}" loading="lazy" style="width:100%;height:95px;object-fit:contain;background:#0b0f14" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">` +
+        `<p style="padding:6px;font-size:.78rem;margin:0">${item.teksti}</p></div>`
+      ).join('');
     } else {
       kuvatEl.style.display = 'none';
       kuvatEl.innerHTML = '';
@@ -1515,15 +1514,16 @@ function naytaTekemistaKohde(avain) {
 
   const kortti = document.getElementById('tekemista-kortti');
         let kuvaHtml = '';
-  if (k.reittiKuvat && k.reittiKuvat.length) {
-    kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
+    if (k.reittiKuvat && k.reittiKuvat.length) {
+    kuvaHtml = `<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0">` +
       k.reittiKuvat.map(item => `
-        <figure class="kuva-kortti" onclick="avaaReittiInfo('${item.reitti}')">
-          <img src="${item.kuva}" alt="${item.teksti}" loading="lazy" onerror="this.onerror=null;this.src='${item.isoKuva}'">
+        <figure class="kuva-kortti" style="max-width:340px;width:100%" onclick="avaaReittiInfo('${item.reitti}')">
+          <img src="${item.kuva}" alt="${item.teksti}" loading="lazy" style="width:100%;height:auto;max-height:220px;object-fit:contain;background:#0b0f14" onerror="this.onerror=null;this.src='${item.isoKuva}'">
           <figcaption style="padding:10px;font-size:.9rem;color:#e2e8f0;text-align:center">${item.teksti}</figcaption>
         </figure>
       `).join('') + `</div>`;
-  } else if (k.galleria && galleriat[k.galleria]) {
+  }
+ else if (k.galleria && galleriat[k.galleria]) {
 
     kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
       galleriat[k.galleria].map((item, i) => `
