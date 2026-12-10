@@ -460,7 +460,8 @@ textarea{min-height:95px;resize:vertical}
   </div>
 </div>
 
-<div class="modal" id="salasanaModal" onclick="if(event.target===this)this.classList.remove('avoin')">
+<div class="modal" id="salasanaModal" onclick="if(event.target===this){this.classList.remove('avoin');avaaUuttaSalasananJalkeen=false;}">
+
   <div class="ikkuna">
     <button class="sulje" aria-label="Sulje" onclick="document.getElementById('salasanaModal').classList.remove('avoin')">&times;</button>
     <h2 style="margin-bottom:8px">🔒 Salattu galleria</h2>
@@ -533,6 +534,8 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 let henkAvattu = false;
+let avaaUuttaSalasananJalkeen = false;
+
 function avaaHenkValikko() {
   if (henkAvattu) {
     document.getElementById('henkValikko').classList.toggle('auki');
@@ -569,6 +572,11 @@ async function tarkistaSalasana() {
     henkAvattu = true;
     paivitaUuttaNapit();
     tarkistaSalattuMuistutus();
+    if (avaaUuttaSalasananJalkeen) {
+      avaaUuttaSalasananJalkeen = false;
+      avaaUuttaModal('salattu');
+    }
+
 
     document.getElementById('salasanaModal').classList.remove('avoin');
 
@@ -1861,8 +1869,26 @@ function avaaUuttaModal(tyyppi) {
     listaEl.appendChild(btn);
   });
 
+  if (!onSalattu && haeVoimassaOlevatUudet(true).length > 0) {
+    const salattuBtn = document.createElement('button');
+    salattuBtn.type = 'button';
+    salattuBtn.style.cssText = 'text-align:left;padding:11px 13px;background:rgba(180,155,130,.16);border:1px dashed #b49b82;border-radius:10px;color:#e2c9af;cursor:pointer;font-size:.9rem;font-weight:600;margin-top:4px';
+    salattuBtn.innerHTML = '🔒🆕 Uutta myös henk.koht. kuvissa (vaatii salasanan) →';
+    salattuBtn.onclick = () => {
+      document.getElementById('uuttaModal').classList.remove('avoin');
+      if (henkAvattu) {
+        avaaUuttaModal('salattu');
+      } else {
+        avaaUuttaSalasananJalkeen = true;
+        avaaHenkValikko();
+      }
+    };
+    listaEl.appendChild(salattuBtn);
+  }
+
   document.getElementById('uuttaModal').classList.add('avoin');
 }
+
 
 paivitaUuttaNapit();
 
