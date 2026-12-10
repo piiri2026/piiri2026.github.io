@@ -486,13 +486,18 @@ textarea{min-height:95px;resize:vertical}
   </div>
 </div>
 
-   <div id="reittiModal" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:2000;align-items:center;justify-content:center;padding:16px">
+      <div id="reittiModal" onclick="if(event.target===this){this.style.display='none';lopetaReittiSeuranta();}" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:2000;align-items:center;justify-content:center;padding:16px">
     <div style="background:#131b26;border:1px solid rgba(180,155,130,0.55);border-radius:14px;max-width:440px;width:100%;padding:20px;position:relative;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,0.6)">
-      <button type="button" onclick="document.getElementById('reittiModal').style.display='none'" aria-label="Sulje" style="position:absolute;top:12px;right:14px;background:none;border:none;color:#94a3b8;font-size:1.5rem;cursor:pointer;line-height:1">×</button>
+      <button type="button" onclick="document.getElementById('reittiModal').style.display='none';lopetaReittiSeuranta();" aria-label="Sulje" style="position:absolute;top:12px;right:14px;background:none;border:none;color:#94a3b8;font-size:1.5rem;cursor:pointer;line-height:1">×</button>
+
       <h3 id="reittiModalOtsikko" style="margin:0 24px 10px 0;color:#b49b82;font-size:1.1rem"></h3>
       <p id="reittiModalTeksti" style="margin:0 0 12px;color:#e2e8f0;font-size:0.9rem;line-height:1.55"></p>
-      <div id="reittiModalKartta" style="width:100%;height:240px;border-radius:10px;margin-bottom:14px;border:1px solid rgba(180,155,130,0.4);overflow:hidden"></div>
-      <button type="button" id="reittiModalNappi" class="nappi" style="width:100%;padding:10px 14px;font-size:0.88rem">🚶 Kävelyreitti lähtöpisteeseen (Kyrkösvuorentie 26)</button>
+            <div id="reittiModalKartta" style="width:100%;height:240px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(180,155,130,0.4);overflow:hidden"></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button type="button" id="reittiSeurantaNappi" class="nappi nappi-toinen" onclick="vaihdaReittiSeuranta()" style="width:100%;padding:10px 14px;font-size:0.88rem;white-space:normal;line-height:1.3">📍 Seuraa sijaintiani reitillä</button>
+        <p id="reittiSeurantaInfo" style="margin:0;color:#94a3b8;font-size:0.78rem;text-align:center">Näyttää sijaintisi sinisenä pisteenä kartalla reaaliajassa (ei ääniopastusta).</p>
+        <button type="button" id="reittiModalNappi" class="nappi" style="width:100%;padding:10px 14px;font-size:0.88rem;white-space:normal;line-height:1.3">🚶 Reitti lähtöpisteeseen</button>
+      </div>
     </div>
   </div>
 
@@ -1101,7 +1106,7 @@ const reittiTiedot = {
   luontopolku: {
     otsikko: '🥾 Kyrkösjärven luontopolku (3,8 / 6 km)',
     teksti: 'Oranssein merkein merkitty rengasreitti Kyrkösvuoren ja tekojärven rantametsien halki (vihreä = 3,8 km, oranssi = 6 km lisälenkki). Varrella on näkötorni, lintutorni, pitkospuita ja laavuja. Lähtö: Kyrkösvuorentie 26.',
-    nimi: 'Kyrkösjärven luontopolun lähtöpiste (Kyrkösvuorentie 26)',
+    nimi: 'Kyrkösjärven luontopolku',
     koordinaatit: '62.758795,22.799318',
     osat: [
       {
@@ -1181,7 +1186,7 @@ const reittiTiedot = {
   esteeton: {
     otsikko: '♿ Esteetön luontopolku (2,2 km / suunta)',
     teksti: 'Leveä ja tasainen kivituhka- ja lankkupolkureitti Kattilavuoren luonnonsuojelualueen tuntumassa. Perillä on esteetön Järvilaavu, nuotiopaikka ja esteetön käymälä. Lähtö: Kyrkösvuorentie 26.',
-    nimi: 'Esteettömän luontopolun lähtöpiste (Kyrkösvuorentie 26)',
+    nimi: 'Esteetön luontopolku',
     koordinaatit: '62.758795,22.799318',
     osat: [
       {
@@ -1212,7 +1217,7 @@ const reittiTiedot = {
   talvireitti: {
     otsikko: '❄️ Talvireitti Järvilaavulle (n. 1 km / suunta)',
     teksti: 'Lumiseen aikaan tampattu ja talvihuollettu reitti kulkee talvisen metsän halki suoraan Kyrkösjärven rannassa olevalle esteettömälle Järvilaavulle. Lähtö: Kyrkösvuorentie 26.',
-    nimi: 'Talvireitin lähtöpiste (Kyrkösvuorentie 26)',
+    nimi: 'Talvireitti Järvilaavulle',
     koordinaatit: '62.758795,22.799318',
     osat: [
       
@@ -1231,7 +1236,7 @@ const reittiTiedot = {
   oravapolku: {
     otsikko: '🐿️ Lastenreitti Oravapolku (n. 600–650 m)',
     teksti: 'Kyrkösjärven Oravapolku on noin 600–650 metrin pituinen, esteetön lasten luonto- ja elämyspolku Seinäjoella. Reitti lähtee Kyrkösjärven uimarannan pysäköintialueen tuntumasta.',
-    nimi: 'Oravapolun lähtöpiste (Kyrkösjärven uimaranta)',
+    nimi: 'Lastenreitti Oravapolku',
     koordinaatit: '62.769632,22.813706',
     osat: [
       {
@@ -1258,6 +1263,77 @@ const reittiTiedot = {
 
 let reittiKartta = null;
 let reittiViiva = null;
+let gpsSeurantaId = null;
+let omaSijaintiPiste = null;
+
+function lopetaReittiSeuranta() {
+  if (gpsSeurantaId !== null && navigator.geolocation) {
+    navigator.geolocation.clearWatch(gpsSeurantaId);
+    gpsSeurantaId = null;
+  }
+  if (omaSijaintiPiste && reittiKartta) {
+    reittiKartta.removeLayer(omaSijaintiPiste);
+    omaSijaintiPiste = null;
+  }
+  const nappi = document.getElementById('reittiSeurantaNappi');
+  const info = document.getElementById('reittiSeurantaInfo');
+  if (nappi) {
+    nappi.textContent = '📍 Seuraa sijaintiani reitillä';
+    nappi.classList.add('nappi-toinen');
+  }
+  if (info) {
+    info.textContent = 'Näyttää sijaintisi sinisenä pisteenä kartalla reaaliajassa (ei ääniopastusta).';
+    info.style.color = '#94a3b8';
+  }
+}
+
+function vaihdaReittiSeuranta() {
+  if (gpsSeurantaId !== null) {
+    lopetaReittiSeuranta();
+    return;
+  }
+  if (!navigator.geolocation) {
+    alert('Selaimesi tai laitteesi ei tue GPS-paikannusta.');
+    return;
+  }
+  const nappi = document.getElementById('reittiSeurantaNappi');
+  const info = document.getElementById('reittiSeurantaInfo');
+  nappi.textContent = '⏹️ Lopeta sijainnin seuranta';
+  nappi.classList.remove('nappi-toinen');
+  info.textContent = 'Haetaan sijaintia... (ei ääniopastusta)';
+  info.style.color = '#e2c9af';
+
+  let ekaKerta = true;
+  gpsSeurantaId = navigator.geolocation.watchPosition(
+    pos => {
+      if (!reittiKartta) return;
+      const latlng = L.latLng(pos.coords.latitude, pos.coords.longitude);
+      if (!omaSijaintiPiste) {
+        omaSijaintiPiste = L.circleMarker(latlng, {
+          radius: 8,
+          fillColor: '#3b82f6',
+          color: '#ffffff',
+          weight: 3,
+          fillOpacity: 1
+        }).addTo(reittiKartta).bindPopup('Olet tässä');
+      } else {
+        omaSijaintiPiste.setLatLng(latlng);
+      }
+      info.textContent = 'Sijainti aktiivinen — sininen piste liikkuu mukanasi (ei ääniopastusta).';
+      if (ekaKerta) {
+        reittiKartta.setView(latlng, 16);
+        ekaKerta = false;
+      }
+    },
+    err => {
+      lopetaReittiSeuranta();
+      info.textContent = 'Sijaintia ei saatu (salli sijainti selaimen asetuksista).';
+      info.style.color = '#f87171';
+    },
+    { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+  );
+}
+
 
 function piirraReittiKartta(r) {
   if (!reittiKartta) {
@@ -1280,10 +1356,11 @@ function piirraReittiKartta(r) {
 function avaaReittiInfo(avain) {
   const r = reittiTiedot[avain];
   if (!r) return;
+  lopetaReittiSeuranta();
   document.getElementById('reittiModalOtsikko').textContent = r.otsikko;
   document.getElementById('reittiModalTeksti').textContent = r.teksti;
   document.getElementById('reittiModalNappi').onclick = () => avaaKavelyreitti(r.nimi, r.koordinaatit);
-  document.getElementById('reittiModalNappi').textContent = '🚶 Kävelyreitti: ' + r.nimi;
+  document.getElementById('reittiModalNappi').textContent = '🚶 Reitti lähtöpisteeseen: ' + r.nimi;
   document.getElementById('reittiModal').style.display = 'flex';
 
   setTimeout(() => {
@@ -1796,6 +1873,12 @@ haeSaa();
 const uudetTiedot = [
   {
     pvm: '2026-12-10',
+    teksti: '🐿️ Uusi reitti: Lastenreitti Oravapolku (Kyrkösjärvi)',
+    salattu: false,
+    toiminto: () => { avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); setTimeout(() => avaaReittiInfo('oravapolku'), 120); }
+  },
+  {
+    pvm: '2026-12-10',
     teksti: '🎄 Uusi osio: Piirin joulunavaus 2026',
     salattu: false,
     toiminto: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('joulunavaus2026', true); }
@@ -1807,6 +1890,7 @@ const uudetTiedot = [
     toiminto: () => avaaSivu('vili')
   }
 ];
+
 
 // Ylläpitäjän muistutusluku (laita tähän nykyinen salattujen kuvien + biisien yhteismäärä, esim. 45)
 const SALATTU_MAARA_TARKISTUS = 0;
