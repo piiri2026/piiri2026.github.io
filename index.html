@@ -1868,17 +1868,22 @@ paivitaUuttaNapit();
 
 function lisaaHenkPaluuNappi(id) {
   const sivu = document.getElementById('sivu-' + id);
-  const sisalto = sivu ? sivu.querySelector('.alasivu-sisalto') : null;
+  if (!sivu) return;
+  if (window.innerWidth <= 900) {
+    sivu.style.paddingTop = '62px';
+  }
+  const sisalto = sivu.querySelector('.alasivu-sisalto');
   if (!sisalto || sisalto.querySelector('.henk-paluu-rivi')) return;
 
   const rivi = document.createElement('div');
   rivi.className = 'henk-paluu-rivi';
-  rivi.style.cssText = 'text-align:left;margin-bottom:10px';
-  rivi.innerHTML = `<button type="button" class="nappi nappi-toinen" style="padding:6px 12px;font-size:.78rem" onclick="avaaHenkValikkoSuoraan()">☰ Henk.koht. kuvat</button>`;
+  rivi.style.cssText = 'text-align:left;margin-bottom:8px';
+  rivi.innerHTML = `<button type="button" class="nappi nappi-toinen" style="padding:6px 12px;font-size:.78rem" onclick="avaaHenkValikkoSuoraan(event)">☰ Henk.koht. kuvat</button>`;
   sisalto.insertBefore(rivi, sisalto.firstChild);
 }
 
-function avaaHenkValikkoSuoraan() {
+function avaaHenkValikkoSuoraan(e) {
+  if (e) e.stopPropagation();
   const yla = document.getElementById('ylaPalkki');
   if (yla) yla.classList.remove('piilossa');
 
@@ -1891,6 +1896,7 @@ function avaaHenkValikkoSuoraan() {
     henk.classList.add('auki');
   }
 }
+
 
 document.getElementById('lomake').addEventListener('submit', async function(e) {
 
