@@ -153,7 +153,7 @@ textarea{min-height:95px;resize:vertical}
 }
 #reittiModal.kokonaytto{padding:0 !important}
 #reittiModal.kokonaytto > div{max-width:100% !important;width:100vw !important;height:100dvh !important;max-height:100dvh !important;border-radius:0 !important;border:none !important;padding:0 !important;display:flex;flex-direction:column}
-#reittiModal.kokonaytto #reittiModalOtsikko,#reittiModal.kokonaytto #reittiModalTeksti,#reittiModal.kokonaytto #reittiModalNappi,#reittiModal.kokonaytto > div > .sulje{display:none !important}
+#reittiModal.kokonaytto #reittiModalOtsikko,#reittiModal.kokonaytto #reittiModalTeksti,#reittiModal.kokonaytto #reittiModalKuvat,#reittiModal.kokonaytto #reittiModalNappi,#reittiModal.kokonaytto > div > .sulje{display:none !important}
 #reittiModal.kokonaytto #reittiModalKartta{flex:1 !important;height:auto !important;border-radius:0 !important;border:none !important;margin:0 !important}
 #reittiModal.kokonaytto .reitti-napit-wrap{position:fixed;bottom:16px;left:16px;right:16px;z-index:2100;background:rgba(15,20,28,.92);padding:10px 12px;border-radius:14px;border:1px solid rgba(180,155,130,.5);box-shadow:0 8px 24px rgba(0,0,0,.7)}
 
@@ -506,6 +506,8 @@ textarea{min-height:95px;resize:vertical}
       <h3 id="reittiModalOtsikko" style="margin:0 24px 10px 0;color:#b49b82;font-size:1.1rem"></h3>
       <p id="reittiModalTeksti" style="margin:0 0 12px;color:#e2e8f0;font-size:0.9rem;line-height:1.55"></p>
             <div id="reittiModalKartta" style="width:100%;height:240px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(180,155,130,0.4);overflow:hidden"></div>
+      <div id="reittiModalKartta" style="width:100%;height:240px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(180,155,130,0.4);overflow:hidden"></div>
+      <div id="reittiModalKuvat" class="kuva-ruudukko" style="display:none;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px"></div>
             <div class="reitti-napit-wrap" style="display:flex;flex-direction:column;gap:6px">
         <button type="button" id="reittiSeurantaNappi" class="nappi nappi-toinen" onclick="vaihdaReittiSeuranta()" style="width:100%;padding:8px 12px;font-size:0.84rem;white-space:normal;line-height:1.25">📍 Seuraa sijaintiani reitillä</button>
         <p id="reittiSeurantaInfo" style="margin:0;color:#94a3b8;font-size:0.75rem;text-align:center">Näyttää sijaintisi sinisenä pisteenä kartalla reaaliajassa (ei ääniopastusta).</p>
@@ -515,7 +517,7 @@ textarea{min-height:95px;resize:vertical}
     </div>
   </div>
 
-  <div class="modal" id="lightboxModal" onclick="if(event.target===this)this.classList.remove('avoin')">
+    <div class="modal" id="lightboxModal" style="z-index:2500" onclick="if(event.target===this)this.classList.remove('avoin')">
   <button class="sulje" aria-label="Sulje" onclick="document.getElementById('lightboxModal').classList.remove('avoin')">&times;</button>
   <button class="lb-nuoli" aria-label="Edellinen kuva" style="left:10px" onclick="vaihdaKuva(-1)">❮</button>
   <div class="lb-sisalto"><img id="lbKuva" alt="Suurennettu valokuva"><p class="lb-teksti" id="lbTeksti"></p><p class="lb-laskuri" id="lbLaskuri"></p><button type="button" id="lbVerstasNappi" class="nappi" style="display:none;margin-top:12px;padding:8px 16px;font-size:.82rem;white-space:normal;line-height:1.3;max-width:90vw" onclick="siirryVerstaalle()">🍽️ Lisää tietoa Verstaasta? →</button></div>
@@ -784,6 +786,12 @@ const galleriat = {
 kapalikko: [
     { tiedosto: 'kapalikko1_2026-12-10.JPG', teksti: 'Luontotalo Käpälikkö sijaitsee Kyrkösjärven uimarannan ja Oravapolun tuntumassa' },
     { tiedosto: 'kapalikko2_2026-12-10.JPG', teksti: 'Sirius-kota (Kyrkösvuorentie 26) varattavissa oleva tunnelmallinen noin 30 hengen kota ' }
+  ],
+ oravapolku: [
+    { tiedosto: 'oravapolku1_2026-12-11.JPG', teksti: 'Tästä alkaa Nyyrikki-oravan suuri seikkailu' },
+    { tiedosto: 'oravapolku2_2026-12-11.JPG', teksti: 'Oravapolun jouluseimi' },
+    { tiedosto: 'oravapolku3_2026-12-11.JPG', teksti: 'Oravapolun museo' },
+    { tiedosto: 'oravapolku4_2026-12-11.JPG', teksti: 'Oravapolun Satulato' }
   ]
 };
 
@@ -1078,11 +1086,15 @@ const tekemistaKohteet = {
     otsikko: '🥾 Patikointi- ja ulkoilureitit',
         teksti: 'Kyrkösjärven ja Jouppilanvuoren maastossa kulkee metsäpolkuja ja pitkospuita laavuineen ja näkötornineen. Valitse alta reitti — avautuvasta ikkunasta saat <strong style="color:#e2e8f0">reittikartan, opastuksen lähtöpisteeseen sekä GPS-seurannan polulle</strong>: <button type="button" onclick="avaaReittiInfo(\'luontopolku\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">🗺️ Kyrkösjärven luontopolku</button>, <button type="button" onclick="avaaReittiInfo(\'esteeton\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">🗺️ Esteetön luontopolku</button>, <button type="button" onclick="avaaReittiInfo(\'talvireitti\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">🗺️ Talvireitti Järvilaavulle</button> sekä <button type="button" onclick="avaaReittiInfo(\'oravapolku\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">🗺️ Lastenreitti Oravapolku</button>.',
 
-    koordinaatit: '62.758795,22.799318',
+        koordinaatit: '62.758795,22.799318',
     piilotaKavelyNappi: true,
+    reittiKuvat: [
+      { reitti: 'oravapolku', kuva: 'pieni_oravapolku1_2026-12-11.JPG', isoKuva: 'oravapolku1_2026-12-11.JPG', teksti: '🐿️ Lastenreitti Oravapolku – katso reittikartta ja kuvat (4)' }
+    ],
     kuva: '',
     kuvateksti: 'Ulkoilureittejä Kyrkösjärven maastossa'
   },
+
 
 
   uimaranta: {
@@ -1403,6 +1415,23 @@ function avaaReittiInfo(avain) {
   lopetaReittiSeuranta();
   document.getElementById('reittiModalOtsikko').textContent = r.otsikko;
   document.getElementById('reittiModalTeksti').textContent = r.teksti;
+  const kuvatEl = document.getElementById('reittiModalKuvat');
+  if (kuvatEl) {
+    const lista = galleriat[avain];
+    if (Array.isArray(lista) && lista.length) {
+      kuvatEl.style.display = 'grid';
+      kuvatEl.innerHTML = lista.map((item, i) => `
+        <div class="kuva-kortti" onclick="avaaLightbox('${avain}',${i})">
+          <img src="pieni_${item.tiedosto}" alt="${item.teksti}" loading="lazy" style="height:105px" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">
+          <p style="padding:6px;font-size:.78rem">${item.teksti}</p>
+        </div>
+      `).join('');
+    } else {
+      kuvatEl.style.display = 'none';
+      kuvatEl.innerHTML = '';
+    }
+  }
+
   document.getElementById('reittiModalNappi').onclick = () => avaaKavelyreitti(r.nimi, r.koordinaatit);
   document.getElementById('reittiModalNappi').textContent = '🚶 Reitti lähtöpisteeseen: ' + r.nimi;
   document.getElementById('reittiModal').style.display = 'flex';
@@ -1485,8 +1514,17 @@ function naytaTekemistaKohde(avain) {
   }
 
   const kortti = document.getElementById('tekemista-kortti');
-    let kuvaHtml = '';
-  if (k.galleria && galleriat[k.galleria]) {
+        let kuvaHtml = '';
+  if (k.reittiKuvat && k.reittiKuvat.length) {
+    kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
+      k.reittiKuvat.map(item => `
+        <figure class="kuva-kortti" onclick="avaaReittiInfo('${item.reitti}')">
+          <img src="${item.kuva}" alt="${item.teksti}" loading="lazy" onerror="this.onerror=null;this.src='${item.isoKuva}'">
+          <figcaption style="padding:10px;font-size:.9rem;color:#e2e8f0;text-align:center">${item.teksti}</figcaption>
+        </figure>
+      `).join('') + `</div>`;
+  } else if (k.galleria && galleriat[k.galleria]) {
+
     kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
       galleriat[k.galleria].map((item, i) => `
         <figure class="kuva-kortti" onclick="avaaLightbox('${k.galleria}',${i})">
@@ -1958,6 +1996,8 @@ function haeAutomaattisetJulkiset() {
     sairaalamuseo: { nimi: 'Sairaalamuseo', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); } },
     verstas: { nimi: 'Ravintola Verstas', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); } },
     kapalikko: { nimi: 'Luontotalo Käpälikkö', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('kapalikko'); } },
+    kapalikko: { nimi: 'Luontotalo Käpälikkö', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('kapalikko'); } },
+    oravapolku: { nimi: 'Lastenreitti Oravapolku', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); setTimeout(() => avaaReittiInfo('oravapolku'), 120); } },
     tekoaly: { nimi: 'Tekoälykuvia', avaa: () => { avaaSivu('tekoaly'); } },
     seurala: { nimi: 'Seurala', avaa: () => { avaaSivu('seurala'); } },
     nukketeatteri: { nimi: 'Nukketeatteri', avaa: () => { avaaSivu('nukketeatteri'); } },
