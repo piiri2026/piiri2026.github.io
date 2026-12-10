@@ -1327,7 +1327,7 @@ function vaihdaReittiSeuranta() {
       info.textContent = 'Sijainti aktiivinen — sininen piste liikkuu mukanasi (ei ääniopastusta).';
             if (ekaKerta) {
         const rajat = L.featureGroup([reittiViiva, omaSijaintiPiste]).getBounds();
-        reittiKartta.fitBounds(rajat, { padding:, maxZoom: 16 });
+                reittiKartta.fitBounds(rajat, { padding: L.point(25, 25), maxZoom: 16 });
         ekaKerta = false;
       }
 
