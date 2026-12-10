@@ -105,6 +105,10 @@ textarea{min-height:95px;resize:vertical}
   .alasivu h2{font-size:1.5rem;margin-bottom:6px}
   .kartta-mobiili-piilo{display:none}
   #piiri-oma-kartta{height:240px !important;margin-top:6px}
+  #piiri-oma-kartta .leaflet-popup-content{margin:8px 10px !important;line-height:1.25 !important}
+  #piiri-oma-kartta .leaflet-popup-content img{height:68px !important;margin-top:4px !important}
+  #piiri-oma-kartta .leaflet-popup-content button{margin-top:5px !important;padding:5px 6px !important;font-size:11px !important}
+
   #sivu-kartat button[id^="tabNappi"]{padding:8px 8px !important;font-size:.82rem !important}
 
   #piirintieKuvaus{font-size:.88rem;line-height:1.5 !important;margin-top:8px !important;margin-bottom:14px}
@@ -993,10 +997,12 @@ function avaaSivu(id, ohitaHistoria) {
 
   }
 
-  if (id === 'kartat') {
+    if (id === 'kartat') {
+    if (piiriKartta) piiriKartta.closePopup();
     vaihdaKarttaTab('kohteet');
     setTimeout(alustaPiiriKartta, 100);
   }
+
   if (id === 'tekemista' && typeof nollaaTekemistaNakyma === 'function') {
     nollaaTekemistaNakyma();
   }
