@@ -151,6 +151,12 @@ textarea{min-height:95px;resize:vertical}
 @media(min-width:901px){
   #etusivuNakyma{min-height:calc(100vh - 220px);display:flex;flex-direction:column;justify-content:center;align-items:center}
 }
+#reittiModal.kokonaytto{padding:0 !important}
+#reittiModal.kokonaytto > div{max-width:100% !important;width:100vw !important;height:100dvh !important;max-height:100dvh !important;border-radius:0 !important;border:none !important;padding:0 !important;display:flex;flex-direction:column}
+#reittiModal.kokonaytto #reittiModalOtsikko,#reittiModal.kokonaytto #reittiModalTeksti,#reittiModal.kokonaytto #reittiModalNappi,#reittiModal.kokonaytto > div > .sulje{display:none !important}
+#reittiModal.kokonaytto #reittiModalKartta{flex:1 !important;height:auto !important;border-radius:0 !important;border:none !important;margin:0 !important}
+#reittiModal.kokonaytto .reitti-napit-wrap{position:fixed;bottom:16px;left:16px;right:16px;z-index:2100;background:rgba(15,20,28,.92);padding:10px 12px;border-radius:14px;border:1px solid rgba(180,155,130,.5);box-shadow:0 8px 24px rgba(0,0,0,.7)}
+
 </style>
 </head>
 
@@ -498,11 +504,12 @@ textarea{min-height:95px;resize:vertical}
       <h3 id="reittiModalOtsikko" style="margin:0 24px 10px 0;color:#b49b82;font-size:1.1rem"></h3>
       <p id="reittiModalTeksti" style="margin:0 0 12px;color:#e2e8f0;font-size:0.9rem;line-height:1.55"></p>
             <div id="reittiModalKartta" style="width:100%;height:240px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(180,155,130,0.4);overflow:hidden"></div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <button type="button" id="reittiSeurantaNappi" class="nappi nappi-toinen" onclick="vaihdaReittiSeuranta()" style="width:100%;padding:10px 14px;font-size:0.88rem;white-space:normal;line-height:1.3">📍 Seuraa sijaintiani reitillä</button>
-        <p id="reittiSeurantaInfo" style="margin:0;color:#94a3b8;font-size:0.78rem;text-align:center">Näyttää sijaintisi sinisenä pisteenä kartalla reaaliajassa (ei ääniopastusta).</p>
-        <button type="button" id="reittiModalNappi" class="nappi" style="width:100%;padding:10px 14px;font-size:0.88rem;white-space:normal;line-height:1.3">🚶 Reitti lähtöpisteeseen</button>
+            <div class="reitti-napit-wrap" style="display:flex;flex-direction:column;gap:6px">
+        <button type="button" id="reittiSeurantaNappi" class="nappi nappi-toinen" onclick="vaihdaReittiSeuranta()" style="width:100%;padding:8px 12px;font-size:0.84rem;white-space:normal;line-height:1.25">📍 Seuraa sijaintiani reitillä</button>
+        <p id="reittiSeurantaInfo" style="margin:0;color:#94a3b8;font-size:0.75rem;text-align:center">Näyttää sijaintisi sinisenä pisteenä kartalla reaaliajassa (ei ääniopastusta).</p>
+        <button type="button" id="reittiModalNappi" class="nappi" style="width:100%;padding:8px 12px;font-size:0.84rem;white-space:normal;line-height:1.25">🚶 Reitti lähtöpisteeseen</button>
       </div>
+
     </div>
   </div>
 
@@ -1280,6 +1287,11 @@ function lopetaReittiSeuranta() {
     reittiKartta.removeLayer(omaSijaintiPiste);
     omaSijaintiPiste = null;
   }
+  const modal = document.getElementById('reittiModal');
+  if (modal && modal.classList.contains('kokonaytto')) {
+    modal.classList.remove('kokonaytto');
+    if (reittiKartta) setTimeout(() => reittiKartta.invalidateSize(), 60);
+  }
   const nappi = document.getElementById('reittiSeurantaNappi');
   const info = document.getElementById('reittiSeurantaInfo');
   if (nappi) {
@@ -1301,11 +1313,16 @@ function vaihdaReittiSeuranta() {
     alert('Selaimesi tai laitteesi ei tue GPS-paikannusta.');
     return;
   }
+  const modal = document.getElementById('reittiModal');
+  if (modal) {
+    modal.classList.add('kokonaytto');
+    if (reittiKartta) setTimeout(() => reittiKartta.invalidateSize(), 60);
+  }
   const nappi = document.getElementById('reittiSeurantaNappi');
   const info = document.getElementById('reittiSeurantaInfo');
-  nappi.textContent = '⏹️ Lopeta sijainnin seuranta';
+  nappi.textContent = '⏹️ Lopeta seuranta';
   nappi.classList.remove('nappi-toinen');
-  info.textContent = 'Haetaan sijaintia... (ei ääniopastusta)';
+  info.textContent = 'Haetaan GPS-sijaintia... (ei ääniopastusta)';
   info.style.color = '#e2c9af';
 
   let ekaKerta = true;
@@ -1313,33 +1330,37 @@ function vaihdaReittiSeuranta() {
     pos => {
       if (!reittiKartta) return;
       const latlng = L.latLng(pos.coords.latitude, pos.coords.longitude);
+      const tarkkuus = Math.round(pos.coords.accuracy || 0);
       if (!omaSijaintiPiste) {
         omaSijaintiPiste = L.circleMarker(latlng, {
-          radius: 8,
+          radius: 9,
           fillColor: '#3b82f6',
           color: '#ffffff',
           weight: 3,
           fillOpacity: 1
-        }).addTo(reittiKartta).bindPopup('Olet tässä');
+        }).addTo(reittiKartta).bindPopup('Olet tässä (±' + tarkkuus + ' m)');
       } else {
         omaSijaintiPiste.setLatLng(latlng);
       }
-      info.textContent = 'Sijainti aktiivinen — sininen piste liikkuu mukanasi (ei ääniopastusta).';
-            if (ekaKerta) {
+      info.textContent = 'GPS aktiivinen (±' + tarkkuus + ' m) — sininen pallo liikkuu mukanasi (ei ääniopastusta).';
+      if (ekaKerta) {
+        reittiKartta.invalidateSize();
         const rajat = L.featureGroup([reittiViiva, omaSijaintiPiste]).getBounds();
-                reittiKartta.fitBounds(rajat, { padding: L.point(25, 25), maxZoom: 16 });
+        reittiKartta.fitBounds(rajat, { padding: L.point(35, 35), maxZoom: 16 });
         ekaKerta = false;
       }
-
     },
     err => {
       lopetaReittiSeuranta();
-      info.textContent = 'Sijaintia ei saatu (salli sijainti selaimen asetuksista).';
+      info.textContent = 'GPS-sijaintia ei saatu (tarkista puhelimen sijaintilupa).';
       info.style.color = '#f87171';
     },
-    { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+    { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 }
   );
 }
+window.addEventListener('resize', () => { if (reittiKartta) setTimeout(() => reittiKartta.invalidateSize(), 100); });
+
+
 
 
 function piirraReittiKartta(r) {
