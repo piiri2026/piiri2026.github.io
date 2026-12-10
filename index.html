@@ -7,12 +7,12 @@
 <meta name="google-site-verification" content="JBMT5L6hNFE4xIOPgS5WIb88w_Ohgie5TWHw8W2ShVU" />
 <meta name="description" content="Valokuvia ja karttoja Seinäjoen Piirin alueelta (Piirintie 11, vanha vesitorni, Seurala, Sairaalamuseo) sekä Kyrkösjärven luontopolut, esteetön luontopolku ja ulkoilureitit.">
 <meta name="keywords" content="seinäjoen piiri, piiri kartta, piirintie 11, kyrkösjärvi, kyrkösjärven luontopolku, kyrkösjärven esteetön luontopolku, sairaalamuseo seinäjoki, piiri2026">
-<link rel="canonical" href="https://piiri2026.github.io/">
+<link rel="canonical" href="https://piiri2026.github.io">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📷</text></svg>">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://piiri2026.github.io/">
+<meta property="og:url" content="https://piiri2026.github.io">
 <meta property="og:title" content="Seinäjoen Piiri & Kyrkösjärvi – Valokuvia, kartat ja reitit">
 <meta property="og:description" content="Valokuvia ja karttoja Seinäjoen Piirin alueelta, Piirintie 11 -kotikorttelista sekä Kyrkösjärven luontopoluista ja ulkoilukohteista.">
 <meta property="og:image" content="https://piiri2026.github.io/piirintie11_paa.jpg.JPG">
@@ -160,9 +160,10 @@ textarea{min-height:95px;resize:vertical}
     </div>
 
 
-    <div class="pudotus" id="henkValikko">
-      <button type="button" class="nav-nappi" onclick="avaaHenkValikko()">HENK.KOHT. KUVAT ▾</button>
+        <div class="pudotus" id="henkValikko">
+      <button type="button" class="nav-nappi" id="henkValikkoNappi" onclick="avaaHenkValikko()">HENK.KOHT. KUVAT ▾</button>
       <div class="alavalikko">
+        <button type="button" id="uuttaSalattuNappi" style="display:none;background:rgba(0,0,0,.22)" onclick="avaaUuttaModal('salattu')">🆕 Uutta</button>
         <button type="button" onclick="avaaSivu('vili')">🔒 VILI-KISSA</button>
         <button type="button" onclick="avaaSivu('omatupa')">🔒 OMA TUPA</button>
         <button type="button" onclick="avaaSivu('vieraat')">🔒 VIERAAT</button>
@@ -186,6 +187,8 @@ textarea{min-height:95px;resize:vertical}
         <span id="saaLampo">--°</span>
       </a>
       <span class="paiva" id="paivaNaytto" style="background:rgba(15,20,28,.6);padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12)"></span>
+      <button type="button" id="uuttaJulkinenNappi" onclick="avaaUuttaModal('julkinen')" class="saa" style="display:none;cursor:pointer;border:1px solid #b49b82;background:rgba(180,155,130,.28)">🆕 Uutta</button>
+
     </div>
 
     <h1>Seinäjoen Piiri</h1>
@@ -448,6 +451,14 @@ textarea{min-height:95px;resize:vertical}
 <footer class="alatunniste">
   Piiri – Valokuvia Seinäjoelta · Sivusto ei käytä evästeitä
 </footer>
+<div class="modal" id="uuttaModal" onclick="if(event.target===this)this.classList.remove('avoin')">
+  <div class="ikkuna">
+    <button class="sulje" aria-label="Sulje" onclick="document.getElementById('uuttaModal').classList.remove('avoin')">&times;</button>
+    <h2 id="uuttaModalOtsikko" style="margin-bottom:6px">🆕 Uutta sivustolla</h2>
+    <p style="font-size:.86rem;color:#cbd5e1;margin-bottom:14px">Viimeisimmät lisäykset (alle 60 pv). Napauta riviä siirtyäksesi kohteeseen:</p>
+    <div id="uuttaLista" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
 
 <div class="modal" id="salasanaModal" onclick="if(event.target===this)this.classList.remove('avoin')">
   <div class="ikkuna">
@@ -556,6 +567,9 @@ async function tarkistaSalasana() {
 
     paivitaMusa();
     henkAvattu = true;
+    paivitaUuttaNapit();
+    tarkistaSalattuMuistutus();
+
     document.getElementById('salasanaModal').classList.remove('avoin');
 
     if (window.innerWidth <= 900) {
@@ -1707,6 +1721,146 @@ async function haeSaa() {
   } catch (e) {}
 }
 haeSaa();
+// 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
+const uudetTiedot = [
+  {
+    pvm: '2026-12-10',
+    teksti: '🎄 Uusi osio: Piirin joulunavaus 2026',
+    salattu: false,
+    toiminto: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('joulunavaus2026', true); }
+  },
+  {
+    pvm: '2026-12-08',
+    teksti: '🐱 Uusia kuvia Vili-kissasta',
+    salattu: true,
+    toiminto: () => avaaSivu('vili')
+  }
+];
+
+// Ylläpitäjän muistutusluku (laita tähän nykyinen salattujen kuvien + biisien yhteismäärä, esim. 45)
+const SALATTU_MAARA_TARKISTUS = 0;
+
+function tarkistaSalattuMuistutus() {
+  const salatutAvaimet = ['vili', 'omatupa', 'vieraat', 'muksut', 'mina', 'musa'];
+  let yhteensa = 0;
+  salatutAvaimet.forEach(k => { if (Array.isArray(galleriat[k])) yhteensa += galleriat[k].length; });
+  if (SALATTU_MAARA_TARKISTUS > 0 && yhteensa !== SALATTU_MAARA_TARKISTUS) {
+    alert(`⚠️ Huomio ylläpitäjälle: Salattujen tiedostojen määrä on nyt ${yhteensa} (oli ${SALATTU_MAARA_TARKISTUS}). Muistithan päivittää uudetTiedot-listan ja SALATTU_MAARA_TARKISTUS-luvun!`);
+  }
+}
+
+// 2. AUTOMAATTINEN HAKU JULKISISTA GALLERIOISTA (tiedostonimen _VVVV-KK-PP perusteella)
+function haeAutomaattisetJulkiset() {
+  const kansioNimet = {
+    piirintie11: { nimi: 'Piirintie 11 (Pihapiiriä)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('piirintie11', true); } },
+    piirintieIlta: { nimi: 'Piirintie 11 (Iltaloisteessa)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('piirintieIlta', true); } },
+    joulunavaus2026: { nimi: 'Piirin joulunavaus 2026', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('joulunavaus2026', true); } },
+    sairaalamuseo: { nimi: 'Sairaalamuseo', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); } },
+    verstas: { nimi: 'Ravintola Verstas', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); } },
+    tekoaly: { nimi: 'Tekoälykuvia', avaa: () => { avaaSivu('tekoaly'); } },
+    seurala: { nimi: 'Seurala', avaa: () => { avaaSivu('seurala'); } },
+    nukketeatteri: { nimi: 'Nukketeatteri', avaa: () => { avaaSivu('nukketeatteri'); } },
+    piirikehittyy: { nimi: 'Piiri kehittyy', avaa: () => { avaaSivu('piirikehittyy'); } }
+  };
+
+  const nytMs = Date.now();
+  const rajaMs = 60 * 24 * 60 * 60 * 1000;
+  const loydetyt = [];
+
+  Object.keys(kansioNimet).forEach(gal => {
+    const lista = galleriat[gal] || [];
+    const uudetKuvat = [];
+    lista.forEach((kuva, idx) => {
+      const osuma = kuva.tiedosto.match(/(\d{4}-\d{2}-\d{2})/);
+      if (osuma) {
+        const pvm = osuma[1];
+        const ms = new Date(pvm + 'T00:00:00').getTime();
+        if (!isNaN(ms) && (nytMs - ms) <= rajaMs && (nytMs - ms) >= -86400000) {
+          uudetKuvat.push({ pvm, kuva, idx });
+        }
+      }
+    });
+
+    if (uudetKuvat.length > 0 && uudetKuvat.length <= 3) {
+      uudetKuvat.forEach(u => {
+        loydetyt.push({
+          pvm: u.pvm,
+          teksti: `📷 ${kansioNimet[gal].nimi}: ${u.kuva.teksti || 'Uusi kuva'}`,
+          salattu: false,
+          toiminto: () => { kansioNimet[gal].avaa(); setTimeout(() => avaaLightbox(gal, u.idx), 80); }
+        });
+      });
+    } else if (uudetKuvat.length > 3) {
+      const uusinPvm = uudetKuvat.map(u => u.pvm).sort().reverse()[0];
+      loydetyt.push({
+        pvm: uusinPvm,
+        teksti: `📷 ${kansioNimet[gal].nimi} (${uudetKuvat.length} uutta kuvaa)`,
+        salattu: false,
+        toiminto: () => kansioNimet[gal].avaa()
+      });
+    }
+  });
+  return loydetyt;
+}
+
+function haeVoimassaOlevatUudet(onSalattu) {
+  const nytMs = Date.now();
+  const rajaMs = 60 * 24 * 60 * 60 * 1000;
+  const manuaaliset = uudetTiedot
+    .filter(u => Boolean(u.salattu) === onSalattu)
+    .filter(u => {
+      const ms = new Date(u.pvm + 'T00:00:00').getTime();
+      return !isNaN(ms) && (nytMs - ms) <= rajaMs && (nytMs - ms) >= -86400000;
+    });
+
+  const kaikki = onSalattu ? manuaaliset : [...manuaaliset, ...haeAutomaattisetJulkiset()];
+  return kaikki.sort((a, b) => b.pvm.localeCompare(a.pvm)).slice(0, 6);
+}
+
+function paivitaUuttaNapit() {
+  const julkiset = haeVoimassaOlevatUudet(false);
+  const salatut = haeVoimassaOlevatUudet(true);
+
+  const jNappi = document.getElementById('uuttaJulkinenNappi');
+  if (jNappi) jNappi.style.display = julkiset.length > 0 ? 'inline-flex' : 'none';
+
+  const hNappi = document.getElementById('henkValikkoNappi');
+  if (hNappi) hNappi.textContent = salatut.length > 0 ? 'HENK.KOHT. KUVAT 🆕 ▾' : 'HENK.KOHT. KUVAT ▾';
+
+  const sNappi = document.getElementById('uuttaSalattuNappi');
+  if (sNappi) sNappi.style.display = (henkAvattu && salatut.length > 0) ? 'block' : 'none';
+}
+
+function avaaUuttaModal(tyyppi) {
+  const onSalattu = tyyppi === 'salattu';
+  if (onSalattu && !henkAvattu) return;
+  suljeValikot();
+
+  const lista = haeVoimassaOlevatUudet(onSalattu);
+  document.getElementById('uuttaModalOtsikko').textContent = onSalattu ? '🔒🆕 Uutta henk.koht. kuvissa' : '🆕 Uutta sivustolla';
+
+  const listaEl = document.getElementById('uuttaLista');
+  listaEl.innerHTML = '';
+
+  lista.forEach(item => {
+    const osat = item.pvm.split('-');
+    const muotoiltuPvm = `${parseInt(osat[2], 10)}.${parseInt(osat[1], 10)}.${osat[0]}`;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.style.cssText = 'text-align:left;padding:11px 13px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.4);border-radius:10px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:3px';
+    btn.innerHTML = `<span style="font-size:.76rem;color:#b49b82;font-weight:700">${muotoiltuPvm}</span><span style="font-size:.92rem;font-weight:600">${item.teksti} →</span>`;
+    btn.onclick = () => {
+      document.getElementById('uuttaModal').classList.remove('avoin');
+      item.toiminto();
+    };
+    listaEl.appendChild(btn);
+  });
+
+  document.getElementById('uuttaModal').classList.add('avoin');
+}
+
+paivitaUuttaNapit();
 
 document.getElementById('lomake').addEventListener('submit', async function(e) {
   e.preventDefault();
