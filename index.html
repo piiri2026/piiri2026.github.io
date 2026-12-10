@@ -352,7 +352,7 @@ textarea{min-height:95px;resize:vertical}
 
             <div id="tekemista-yhteenveto" style="text-align:left;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin:18px 0 22px;font-size:0.88rem;line-height:1.6;color:#cbd5e1">
         <h3 style="margin:0 0 8px;color:#b49b82;font-size:1rem">📍 Alueen kohteet ja reitit yhdellä silmäyksellä</h3>
-        <p style="margin:0 0 8px"><strong>Kyrkösjärvi (Seinäjoki):</strong> Suosittu ulkoilu- ja virkistysalue aivan Piirin ja Piirintie 11:n kupeessa. Alueelta löytyvät <strong style="color:#e2e8f0">Kyrkösjärven luontopolku (3,8 km ja 6 km)</strong>, <strong style="color:#e2e8f0">Kyrkösjärven esteetön luontopolku (2,2 km)</strong> sekä <strong style="color:#e2e8f0">Talvireitti Järvilaavulle</strong> (lähtöpaikka Kyrkösvuorentie 26). Lisäksi järvellä voi harrastaa kalastusta, frisbeegolfia ja vierailla Kyrkösjärven uimarannalla.</p>
+                <p style="margin:0 0 8px"><strong>Kyrkösjärvi (Seinäjoki):</strong> Suosittu ulkoilu- ja virkistysalue aivan Piirin ja Piirintie 11:n kupeessa. Alueelta löytyvät <strong style="color:#e2e8f0">Kyrkösjärven luontopolku (3,8 km ja 6 km)</strong>, <strong style="color:#e2e8f0">Kyrkösjärven esteetön luontopolku (2,2 km)</strong>, <strong style="color:#e2e8f0">Talvireitti Järvilaavulle</strong> sekä lasten esteetön luonto- ja elämyspolku <strong style="color:#e2e8f0">Oravapolku (n. 600–650 m)</strong>. Lisäksi järvellä voi harrastaa kalastusta, frisbeegolfia ja vierailla Kyrkösjärven uimarannalla.</p>
         <p style="margin:0"><strong>Piirin alue:</strong> Historiallisella Törnävän sairaala-alueella sijaitseva <strong style="color:#e2e8f0">Sairaalamuseo</strong> esittelee eteläpohjalaisen terveydenhuollon historiaa vehreän puistoalueen keskellä.</p>
       </div>
 
@@ -1054,7 +1054,8 @@ const tekemistaKohteet = {
   },
       patikointi: {
     otsikko: '🥾 Patikointi- ja ulkoilureitit',
-    teksti: 'Kyrkösjärven ja Jouppilanvuoren maastossa kulkee monipuolisia metsäpolkuja ja pitkospuita, joiden varrella on laavuja sekä näkötorni. Tutustu reitteihin tarkemmin: <button type="button" onclick="avaaReittiInfo(\'luontopolku\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">Kyrkösjärven luontopolku</button>, <button type="button" onclick="avaaReittiInfo(\'esteeton\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">Esteetön luontopolku</button> ja <button type="button" onclick="avaaReittiInfo(\'talvireitti\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">Talvireitti Järvilaavulle</button>.',
+teksti: 'Kyrkösjärven ja Jouppilanvuoren maastossa kulkee monipuolisia metsäpolkuja ja pitkospuita, joiden varrella on laavuja sekä näkötorni. Tutustu reitteihin tarkemmin: <button type="button" onclick="avaaReittiInfo(\'luontopolku\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">Kyrkösjärven luontopolku</button>, <button type="button" onclick="avaaReittiInfo(\'esteeton\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">Esteetön luontopolku</button>, <button type="button" onclick="avaaReittiInfo(\'talvireitti\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">Talvireitti Järvilaavulle</button> sekä <button type="button" onclick="avaaReittiInfo(\'oravapolku\')" style="background:none;border:none;padding:0;color:#d6bfa8;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer">Lastenreitti Oravapolku</button>.',
+
     koordinaatit: '62.758795,22.799318',
     piilotaKavelyNappi: true,
     kuva: '',
@@ -1227,7 +1228,46 @@ const reittiTiedot = {
       }
     ]
   }
+},
+      {
+        vari: '#38bdf8',
+        pisteet: [
+          [62.758493,22.799189],[62.758403,22.799107],[62.758270,22.798295],
+          [62.758168,22.797788],[62.758066,22.796925],[62.757666,22.796293],
+          [62.757089,22.795545],[62.755808,22.794518],[62.754424,22.791536],
+          [62.753804,22.790462],[62.753753,22.789852],[62.753342,22.789911],
+          [62.752432,22.789685]
+        ]
+      }
+    ]
+  },
+  oravapolku: {
+    otsikko: '🐿️ Lastenreitti Oravapolku (n. 600–650 m)',
+    teksti: 'Kyrkösjärven Oravapolku on noin 600–650 metrin pituinen, esteetön lasten luonto- ja elämyspolku Seinäjoella. Reitti lähtee Kyrkösjärven uimarannan pysäköintialueen tuntumasta.',
+    nimi: 'Oravapolun lähtöpiste (Kyrkösjärven uimaranta)',
+    koordinaatit: '62.769632,22.813706',
+    osat: [
+      {
+        vari: '#a855f7',
+        pisteet: [
+          [62.769632,22.813706],[62.769750,22.813520],[62.769881,22.813193],[62.770019,22.812801],
+          [62.770170,22.812343],[62.770223,22.812138],[62.770300,22.812045],[62.770417,22.812035],
+          [62.770448,22.811983],[62.770446,22.811821],[62.770496,22.811738],[62.770611,22.811658],
+          [62.770670,22.811568],[62.770706,22.811336],[62.770715,22.811201],[62.770699,22.811022],
+          [62.770529,22.810517],[62.770502,22.810404],[62.770500,22.810265],[62.770492,22.810167],
+          [62.770450,22.810092],[62.770416,22.810032],[62.770386,22.809856],[62.770355,22.809714],
+          [62.770310,22.809573],[62.770326,22.809409],[62.770356,22.809287],[62.770351,22.809145],
+          [62.770367,22.809050],[62.770327,22.809016],[62.770267,22.809089],[62.770220,22.809198],
+          [62.770160,22.809290],[62.770078,22.809390],[62.769992,22.809530],[62.769935,22.809651],
+          [62.769883,22.809722],[62.769834,22.809798],[62.769812,22.809967],[62.769814,22.810119],
+          [62.769811,22.810301],[62.769785,22.810511],[62.769740,22.810654],[62.769705,22.810753],
+          [62.769869,22.811038],[62.770001,22.811412],[62.770210,22.811775],[62.770400,22.811983]
+        ]
+      }
+    ]
+  }
 };
+
 
 let reittiKartta = null;
 let reittiViiva = null;
@@ -1244,7 +1284,8 @@ function piirraReittiKartta(r) {
     const viiva = L.polyline(osa.pisteet, { color: osa.vari, weight: 5 }).addTo(reittiViiva);
     ryhma.addLayer(viiva);
   });
-  L.marker(L.latLng(62.758795, 22.799318)).addTo(reittiViiva).bindPopup('Lähtöpiste (Kyrkösvuorentie 26)');
+  const lahto = r.koordinaatit.split(',').map(Number);
+  L.marker(L.latLng(lahto[0], lahto[1])).addTo(reittiViiva).bindPopup(r.nimi);
   reittiKartta.invalidateSize();
   reittiKartta.fitBounds(ryhma.getBounds(), { padding: L.point(20, 20) });
 }
@@ -1255,6 +1296,7 @@ function avaaReittiInfo(avain) {
   document.getElementById('reittiModalOtsikko').textContent = r.otsikko;
   document.getElementById('reittiModalTeksti').textContent = r.teksti;
   document.getElementById('reittiModalNappi').onclick = () => avaaKavelyreitti(r.nimi, r.koordinaatit);
+  document.getElementById('reittiModalNappi').textContent = '🚶 Kävelyreitti: ' + r.nimi;
   document.getElementById('reittiModal').style.display = 'flex';
 
   setTimeout(() => {
