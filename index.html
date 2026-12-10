@@ -350,12 +350,14 @@ textarea{min-height:95px;resize:vertical}
         <button type="button" id="btn-tek-verstas" class="nappi nappi-toinen" onclick="naytaTekemistaKohde('verstas')">🍽️ Ravintola Verstas</button>
         </div>
 
-      <div id="kyrkosjarvi-alavalikko" style="display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 20px;padding:12px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(180,155,130,0.3)">
+            <div id="kyrkosjarvi-alavalikko" style="display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 20px;padding:12px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(180,155,130,0.3)">
         <button type="button" id="btn-tek-kalastus" class="nappi nappi-toinen" style="padding:8px 12px;font-size:.8rem" onclick="naytaTekemistaKohde('kalastus')">🎣 Kalastus</button>
         <button type="button" id="btn-tek-patikointi" class="nappi nappi-toinen" style="padding:8px 12px;font-size:.8rem" onclick="naytaTekemistaKohde('patikointi')">🥾 Patikointi- ja ulkoilureitit</button>
         <button type="button" id="btn-tek-uimaranta" class="nappi nappi-toinen" style="padding:8px 12px;font-size:.8rem" onclick="naytaTekemistaKohde('uimaranta')">🏊 Uimaranta</button>
         <button type="button" id="btn-tek-frisbeegolf" class="nappi nappi-toinen" style="padding:8px 12px;font-size:.8rem" onclick="naytaTekemistaKohde('frisbeegolf')">🥏 Frisbeegolf</button>
+        <button type="button" id="btn-tek-kapalikko" class="nappi nappi-toinen" style="padding:8px 12px;font-size:.8rem" onclick="naytaTekemistaKohde('kapalikko')">🏡 Luontotalo Käpälikkö</button>
       </div>
+
 
 
             <div id="tekemista-kortti" style="display:none;text-align:left;background:rgba(15,20,28,0.85);border:1px solid rgba(180,155,130,0.45);border-radius:14px;padding:20px;margin:16px 0 24px;scroll-margin-top:95px"></div>
@@ -778,8 +780,11 @@ const galleriat = {
     { tiedosto: 'paras4.jpg', teksti: 'Piirintie 11 -taloyhtiössä lemmikit ovat sallittuja ja huomioitu' },
     { tiedosto: 'paras5.jpg', teksti: 'Kunnon talvipakkanen – lämpökeskus tuottaa kaukolämpöä' },
     { tiedosto: 'paras6.jpg', teksti: 'Piirillä voit nauttia Verstaan antimista ja Teatteri Hysterian näytelmistä' }
+  ],
+kapalikko: [
+    { tiedosto: 'kapalikko1_2026-12-10.JPG', teksti: 'Luontotalo Käpälikkö sijaitsee Kyrkösjärven uimarannan ja Oravapolun tuntumassa' },
+    { tiedosto: 'kapalikko2_2026-12-10.JPG', teksti: 'Sirius-kota (Kyrkösvuorentie 26) varattavissa oleva tunnelmallinen noin 30 hengen kota ' }
   ]
-
 };
 
 
@@ -1094,6 +1099,16 @@ const tekemistaKohteet = {
     kuva: '', // Lisää tähän kesällä oman kuvan nimi, esim. 'kyrkos_frisbee.jpg'
     kuvateksti: 'Frisbeegolfia lähimaastossa'
   },
+  kapalikko: {
+    otsikko: '🏡 Luontotalo Käpälikkö (Kyrkösvuorentie 26)',
+    teksti: 'Kyrkösjärven uimarannan ja Oravapolun lähtöpisteen tuntumassa sijaitseva esteetön Luontotalo Käpälikkö on avoin kaikille ja tarjoaa luontoelämyksiä sekä tietoa ympäri vuoden. Lakeuden Elämysliikunta ry:n ylläpitämästä hirsirakenteisesta luontotalosta saa reittikarttoja ja kalastuslupia, ja tilat (jopa 65 hengelle) sekä viereinen Sirius-kota ovat myös vuokrattavissa juhliin ja kokouksiin.',
+    koordinaatit: '62.769711,22.813703',
+    galleria: 'kapalikko',
+    kuva: '',
+    kuvateksti: 'Luontotalo Käpälikkö Kyrkösjärvellä',
+    lisalinkki: 'https://elamysliikunta.fi'
+  },
+
     sairaalamuseo: {
     otsikko: '🏛️ Sairaalamuseo (Piirin alueella)',
     teksti: 'Piirin historiallisessa Y-talossa toimiva Sairaalamuseo esittelee suomalaisen mielenterveystyön ja eteläpohjalaisen terveydenhuollon historiaa. Museossa on noin 40 näyttelyhuonetta ja yli 15 000 esineen kokoelma aina sairaanhoidosta, kätilöiden työstä ja sairaala-alueen arjesta vanhoihin työvälineisiin.',
@@ -1248,7 +1263,7 @@ const reittiTiedot = {
   },
   oravapolku: {
     otsikko: '🐿️ Lastenreitti Oravapolku (n. 600–650 m)',
-    teksti: 'Kyrkösjärven Oravapolku on noin 600–650 metrin pituinen, esteetön lasten luonto- ja elämyspolku Seinäjoella. Reitti lähtee Kyrkösjärven uimarannan pysäköintialueen tuntumasta.',
+        teksti: 'Kyrkösjärven Oravapolku on noin 600–650 metrin pituinen, esteetön lasten luonto- ja elämyspolku Seinäjoella. Reitti lähtee Kyrkösjärven uimarannan ja esteettömän Luontotalo Käpälikön (Kyrkösvuorentie 26) tuntumasta.',
     nimi: 'Lastenreitti Oravapolku',
     koordinaatit: '62.769632,22.813706',
     osat: [
@@ -1420,7 +1435,8 @@ function nollaaTekemistaNakyma() {
   if (alavalikko) alavalikko.style.display = 'none';
   if (kortti) kortti.style.display = 'none';
   if (yht) yht.style.display = 'block';
-  ['kyrkosjarvi', 'sairaalamuseo', 'verstas', 'kalastus', 'patikointi', 'uimaranta', 'frisbeegolf'].forEach(id => {
+  ['kyrkosjarvi', 'sairaalamuseo', 'verstas', 'kalastus', 'patikointi', 'uimaranta', 'frisbeegolf', 'kapalikko'].forEach(id => {
+
     const b = document.getElementById('btn-tek-' + id);
     if (b) b.classList.add('nappi-toinen');
   });
@@ -1452,7 +1468,7 @@ function naytaTekemistaKohde(avain) {
   const yht = document.getElementById('tekemista-yhteenveto');
   if (yht) yht.style.display = 'none';
 
-  ['kyrkosjarvi', 'sairaalamuseo', 'verstas', 'kalastus', 'patikointi', 'uimaranta', 'frisbeegolf'].forEach(id => {
+  ['kyrkosjarvi', 'sairaalamuseo', 'verstas', 'kalastus', 'patikointi', 'uimaranta', 'frisbeegolf', 'kapalikko'].forEach(id => {
     const b = document.getElementById('btn-tek-' + id);
     if (b) b.classList.add('nappi-toinen');
   });
@@ -1941,6 +1957,7 @@ function haeAutomaattisetJulkiset() {
     joulunavaus2026: { nimi: 'Piirin joulunavaus 2026', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('joulunavaus2026', true); } },
     sairaalamuseo: { nimi: 'Sairaalamuseo', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); } },
     verstas: { nimi: 'Ravintola Verstas', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); } },
+    kapalikko: { nimi: 'Luontotalo Käpälikkö', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('kapalikko'); } },
     tekoaly: { nimi: 'Tekoälykuvia', avaa: () => { avaaSivu('tekoaly'); } },
     seurala: { nimi: 'Seurala', avaa: () => { avaaSivu('seurala'); } },
     nukketeatteri: { nimi: 'Nukketeatteri', avaa: () => { avaaSivu('nukketeatteri'); } },
