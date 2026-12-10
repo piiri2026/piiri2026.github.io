@@ -103,6 +103,10 @@ textarea{min-height:95px;resize:vertical}
   .alasivu{padding-top:58px}
   .alasivu-hero{max-height:210px;margin-bottom:14px}
   .alasivu h2{font-size:1.5rem;margin-bottom:6px}
+  .kartta-mobiili-piilo{display:none}
+  #piiri-oma-kartta{height:240px !important;margin-top:6px}
+  #sivu-kartat button[id^="tabNappi"]{padding:8px 8px !important;font-size:.82rem !important}
+
   #piirintieKuvaus{font-size:.88rem;line-height:1.5 !important;margin-top:8px !important;margin-bottom:14px}
 
   .ylapalkki{flex-wrap:nowrap;padding:8px 10px;gap:6px;min-height:56px}
@@ -207,14 +211,14 @@ textarea{min-height:95px;resize:vertical}
   <section id="sivu-kartat" class="alasivu">
     <div class="alasivu-sisalto">
       <h2>Kartat – Seinäjoen Piirin alue</h2>
-      <p class="alasivu-kuvaus" style="line-height:1.7;text-align:left;margin-top:12px">
+      <p class="alasivu-kuvaus kartta-mobiili-piilo" style="line-height:1.7;text-align:left;margin-top:12px">
         Tutustu Piirin historiallisiin rakennuksiin ja kuvauskohteisiin alla olevalla interaktiivisella kartalla, tai avaa reittiohjeet Google Mapsissa.
       </p>
-
-      <h3 style="margin:22px 0 8px;color:#b49b82;text-align:left">📍 Piirin rakennukset ja kuvauskohteet</h3>
-      <p style="margin:0 0 12px;color:#94a3b8;font-size:0.95rem;text-align:left">
+      <h3 class="kartta-mobiili-piilo" style="margin:22px 0 8px;color:#b49b82;text-align:left">📍 Piirin rakennukset ja kuvauskohteet</h3>
+      <p class="kartta-mobiili-piilo" style="margin:0 0 12px;color:#94a3b8;font-size:0.95rem;text-align:left">
         Klikkaa kartan merkkejä nähdäksesi lisätietoja kohteista.
       </p>
+
       <div id="piiri-oma-kartta" style="width:100%;height:420px;border-radius:12px;border:1px solid rgba(255,255,255,0.18);z-index:1"></div>
                                               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
         <button type="button" id="tabNappiKohteet" onclick="vaihdaKarttaTab('kohteet')" style="padding:11px 10px;border-radius:10px;border:1px solid #b49b82;background:#b49b82;color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer">
@@ -1463,6 +1467,10 @@ function alustaPiiriKartta() {
   L.tileLayer('https://{s}.tile.openstreetmap.' + 'org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap'
   }).addTo(piiriKartta);
+  piiriKartta.on('popupclose', () => {
+    const onPalvelut = document.getElementById('tabSisaltoPalvelut')?.style.display === 'block';
+    piiriKartta.setView(onPalvelut ? [62.7705, 22.8315] : [62.7704, 22.8255], onPalvelut ? 13 : 15);
+  });
 
     const kohteet = [
     {
