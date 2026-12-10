@@ -101,6 +101,10 @@ textarea{min-height:95px;resize:vertical}
 @media(max-width:900px){
   body{background-size:cover;background-position:35% top;background-attachment:scroll;padding-top:68px}
   .alasivu{padding-top:58px}
+  .alasivu-hero{max-height:210px;margin-bottom:14px}
+  .alasivu h2{font-size:1.5rem;margin-bottom:6px}
+  #piirintieKuvaus{font-size:.88rem;line-height:1.5 !important;margin-top:8px !important;margin-bottom:14px}
+
   .ylapalkki{flex-wrap:nowrap;padding:8px 10px;gap:6px;min-height:56px}
   .koti-nappi{font-size:.9rem;padding:6px 6px;letter-spacing:1px}
     .hampurilainen{display:block;padding:6px 10px;font-size:.95rem;white-space:nowrap}
@@ -1286,6 +1290,10 @@ function naytaTekemistaValikko(ryhma) {
       if (yht) yht.style.display = 'none';
       const btn = document.getElementById('btn-tek-kyrkosjarvi');
       if (btn) btn.classList.remove('nappi-toinen');
+      if (window.innerWidth <= 900) {
+        setTimeout(() => alavalikko.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+      }
+
     }
   }
 }
@@ -1380,6 +1388,12 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
     kohde.style.display = 'grid';
     const aktBtn = document.getElementById('btn-p11-' + id);
     if (aktBtn) aktBtn.classList.remove('nappi-toinen');
+    if (window.innerWidth <= 900 && aktBtn) {
+      setTimeout(() => {
+        aktBtn.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
     if (id === 'joulunavaus2026') {
       if (hero) {
         delete hero.dataset.kokeiltu;
