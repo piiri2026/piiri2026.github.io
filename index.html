@@ -756,14 +756,15 @@ const galleriat = {
     { tiedosto: 'nukketeatteri3.JPG', teksti: 'Lopussa oli mahdollisuus päästä yhteiskuvaan' }
   ],
 
-    piirikehittyy: [
+        piirikehittyy: [
     { tiedosto: 'piirikehittyy1.JPG', teksti: 'Iina Åman avasi puheenvuorollaan Piiri kehittyy -keskustelutilaisuuden' },
     { tiedosto: 'piirikehittyy2.JPG', teksti: 'Sami Asumus (Rakennus K. Karhu) esitteli puolestaan yksityiskohtaisemmin tulevaa Paviljonki-rakennusta' },
     { tiedosto: 'piirikehittyy3.JPG', teksti: 'Rakennustyömaita ympäri Piirin aluetta löytyy' },
     { tiedosto: 'piirikehittyy4_uusi.JPG', teksti: 'Rakennustyömaita ympäri Piirin aluetta löytyy' },
     { tiedosto: 'piirikehittyy5.JPG', teksti: 'Rakennus K. Karhun työmaa ja parakit' },
     { tiedosto: 'piirikehittyy7.JPG', teksti: 'Myös parakeissa on hyvä valaistus' },
-    { tiedosto: 'piirikehittyy6.JPG', teksti: 'Mitäköhän tähän tulee? Suihkulähde? Vai jotain ihan muuta?' }
+    { tiedosto: 'piirikehittyy6.JPG', teksti: 'Mitäköhän tähän tulee? Suihkulähde? Vai jotain ihan muuta?' },
+    { tiedosto: 'piirikehittyy8_2026-12-11.jpg', teksti: 'Nosturit laskemassa kattoa paikalleen' }
   ],
 
     verstas: [
@@ -1117,13 +1118,14 @@ const tekemistaKohteet = {
 
 
 
-  uimaranta: {
+    uimaranta: {
     otsikko: '🏊 Kyrkösjärven uimaranta',
     teksti: 'Kyrkösjärven uimaranta sijaitsee vain noin kilometrin päässä Piirin alueelta. Rannalla on hiekkaranta, laituri, pukukopit, wc-tilat sekä lapsille oma leikkialue keinuineen. Kesäisin ranta on vilkas ja viihtyisä ajanviettopaikka, jossa voi yhdistää uimisen, auringonoton ja eväsretken.',
     koordinaatit: '62.769280,22.813517',
-    kuva: '', // Lisää tähän kesällä oman kuvan nimi, esim. 'kyrkos_ranta.jpg'
-    kuvateksti: 'Kyrkösjärven uimaranta'
+    kuva: 'kyrkos_uimaranta_2026-12-11.jpg',
+    kuvateksti: 'Kyrkösjärven uimaranta ja lasten leikkipaikka'
   },
+
   frisbeegolf: {
     otsikko: '🥏 Frisbeegolf',
     teksti: 'Kyrkösjärven ja Jouppilanvuoren läheisyydestä löytyy monipuolisia frisbeegolfratoja niin aloittelijoille kuin kokeneemmillekin heittäjille. Metsä- ja puistoväylät tarjoavat mukavaa liikuntaa ulkoilmassa, ja kierroksen jälkeen on helppo poiketa uimarannan tai laavun kautta takaisin Piirille.',
@@ -1758,11 +1760,13 @@ function alustaPiiriKartta() {
       kuva: 'm-talo.JPG', yksittainen: true
     },
 
-    {
+        {
       nimi: 'Kyrkösjärven uimarannan leikkipaikka',
       lat: 62.769280, lon: 22.813517,
-      teksti: 'Kyrkösjärven uimaranta, leikkialue ja ulkoilureitit.'
+      teksti: 'Kyrkösjärven uimaranta, leikkialue ja ulkoilureitit.',
+      kuva: 'kyrkos_uimaranta_2026-12-11.jpg', yksittainen: true
     },
+
   {
       nimi: 'Luontotalo Käpälikkö',
       lat: 62.769711, lon: 22.813703,
@@ -1842,6 +1846,7 @@ function alustaPiiriKartta() {
     'verstas1.JPG': 'pieni_verstas1.JPG',
     'm-talo.JPG': 'pieni_m-talo.JPG',
     'kapalikko1_2026-12-10.JPG': 'pieni_kapalikko1_2026-12-10.JPG'
+    'kyrkos_uimaranta_2026-12-11.jpg': 'pieni_kyrkos_uimaranta_2026-12-11.jpg'
   };
 
 
