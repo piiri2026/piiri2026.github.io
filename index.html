@@ -2097,7 +2097,7 @@ function haeVoimassaOlevatUudet(onSalattu) {
     });
 
   const kaikki = onSalattu ? manuaaliset : [...manuaaliset, ...haeAutomaattisetJulkiset()];
-  return kaikki.sort((a, b) => b.pvm.localeCompare(a.pvm)).slice(0, 6);
+  return kaikki.sort((a, b) => b.pvm.localeCompare(a.pvm)).slice(0, 10);
 }
 
 function paivitaUuttaNapit() {
