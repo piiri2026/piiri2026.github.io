@@ -505,13 +505,14 @@ textarea{min-height:95px;resize:vertical}
 
       <h3 id="reittiModalOtsikko" style="margin:0 24px 10px 0;color:#b49b82;font-size:1.1rem"></h3>
       <p id="reittiModalTeksti" style="margin:0 0 12px;color:#e2e8f0;font-size:0.9rem;line-height:1.55"></p>
-      <div id="reittiModalKartta" style="width:100%;height:240px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(180,155,130,0.4);overflow:hidden"></div>
-            <div id="reittiModalKuvat" style="display:none;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px"></div>
-            <div class="reitti-napit-wrap" style="display:flex;flex-direction:column;gap:6px">
+            <div id="reittiModalKartta" style="width:100%;height:240px;border-radius:10px;margin-bottom:10px;border:1px solid rgba(180,155,130,0.4);overflow:hidden"></div>
+      <div class="reitti-napit-wrap" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">
         <button type="button" id="reittiSeurantaNappi" class="nappi nappi-toinen" onclick="vaihdaReittiSeuranta()" style="width:100%;padding:8px 12px;font-size:0.84rem;white-space:normal;line-height:1.25">📍 Seuraa sijaintiani reitillä</button>
         <p id="reittiSeurantaInfo" style="margin:0;color:#94a3b8;font-size:0.75rem;text-align:center">Näyttää sijaintisi sinisenä pisteenä kartalla reaaliajassa (ei ääniopastusta).</p>
         <button type="button" id="reittiModalNappi" class="nappi" style="width:100%;padding:8px 12px;font-size:0.84rem;white-space:normal;line-height:1.25">🚶 Reitti lähtöpisteeseen</button>
       </div>
+      <div id="reittiModalKuvat" style="display:none;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:6px"></div>
+
 
     </div>
   </div>
@@ -786,11 +787,20 @@ kapalikko: [
     { tiedosto: 'kapalikko1_2026-12-10.JPG', teksti: 'Luontotalo Käpälikkö sijaitsee Kyrkösjärven uimarannan ja Oravapolun tuntumassa' },
     { tiedosto: 'kapalikko2_2026-12-10.JPG', teksti: 'Sirius-kota (Kyrkösvuorentie 26) varattavissa oleva tunnelmallinen noin 30 hengen kota ' }
   ],
- oravapolku: [
+   oravapolku: [
     { tiedosto: 'oravapolku1_2026-12-11.JPG', teksti: 'Tästä alkaa Nyyrikki-oravan suuri seikkailu' },
     { tiedosto: 'oravapolku2_2026-12-11.JPG', teksti: 'Oravapolun jouluseimi' },
     { tiedosto: 'oravapolku3_2026-12-11.JPG', teksti: 'Oravapolun museo' },
     { tiedosto: 'oravapolku4_2026-12-11.JPG', teksti: 'Oravapolun Satulato' }
+  ],
+  luontopolku: [
+    { tiedosto: 'luontopolku1_2026-12-11.JPG', teksti: 'Kyrkösjärven luontopolun maisemia ja pitkospuita' }
+  ],
+  esteeton: [
+    { tiedosto: 'esteeton1_2026-12-11.JPG', teksti: 'Esteetön luontopolku kohti Järvilaavua' }
+  ],
+  talvireitti: [
+    { tiedosto: 'talvireitti1_2026-12-11.JPG', teksti: 'Talvireitti Järvilaavulle lumisessa metsässä' }
   ]
 };
 
@@ -1087,9 +1097,13 @@ const tekemistaKohteet = {
 
         koordinaatit: '62.758795,22.799318',
     piilotaKavelyNappi: true,
-    reittiKuvat: [
-      { reitti: 'oravapolku', kuva: 'pieni_oravapolku1_2026-12-11.JPG', isoKuva: 'oravapolku1_2026-12-11.JPG', teksti: '🐿️ Lastenreitti Oravapolku – katso reittikartta ja kuvat (4)' }
+        reittiKuvat: [
+      { reitti: 'luontopolku', kuva: 'pieni_luontopolku1_2026-12-11.JPG', isoKuva: 'luontopolku1_2026-12-11.JPG', teksti: '🥾 Kyrkösjärven luontopolku (3,8 / 6 km)' },
+      { reitti: 'esteeton', kuva: 'pieni_esteeton1_2026-12-11.JPG', isoKuva: 'esteeton1_2026-12-11.JPG', teksti: '♿ Esteetön luontopolku (2,2 km)' },
+      { reitti: 'talvireitti', kuva: 'pieni_talvireitti1_2026-12-11.JPG', isoKuva: 'talvireitti1_2026-12-11.JPG', teksti: '❄️ Talvireitti Järvilaavulle (n. 1 km)' },
+      { reitti: 'oravapolku', kuva: 'pieni_oravapolku_kansi_2026-12-11.JPG', isoKuva: 'oravapolku_kansi_2026-12-11.JPG', teksti: '🐿️ Lastenreitti Oravapolku – katso reittikartta ja kuvat (4)' }
     ],
+
     kuva: '',
     kuvateksti: 'Ulkoilureittejä Kyrkösjärven maastossa'
   },
@@ -1513,15 +1527,16 @@ function naytaTekemistaKohde(avain) {
 
   const kortti = document.getElementById('tekemista-kortti');
         let kuvaHtml = '';
-    if (k.reittiKuvat && k.reittiKuvat.length) {
-    kuvaHtml = `<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0">` +
+      if (k.reittiKuvat && k.reittiKuvat.length) {
+    kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
       k.reittiKuvat.map(item => `
-        <figure class="kuva-kortti" style="max-width:340px;width:100%" onclick="avaaReittiInfo('${item.reitti}')">
-          <img src="${item.kuva}" alt="${item.teksti}" loading="lazy" style="width:100%;height:auto;max-height:220px;object-fit:contain;background:#0b0f14" onerror="this.onerror=null;this.src='${item.isoKuva}'">
-          <figcaption style="padding:10px;font-size:.9rem;color:#e2e8f0;text-align:center">${item.teksti}</figcaption>
+        <figure class="kuva-kortti" onclick="avaaReittiInfo('${item.reitti}')">
+          <img src="${item.kuva}" alt="${item.teksti}" loading="lazy" style="width:100%;height:150px;object-fit:contain;background:#0b0f14" onerror="this.onerror=null;this.src='${item.isoKuva}'">
+          <figcaption style="padding:10px;font-size:.88rem;color:#e2e8f0;text-align:center">${item.teksti}</figcaption>
         </figure>
       `).join('') + `</div>`;
   }
+
  else if (k.galleria && galleriat[k.galleria]) {
 
     kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
@@ -1740,6 +1755,12 @@ function alustaPiiriKartta() {
       nimi: 'Kyrkösjärven uimarannan leikkipaikka',
       lat: 62.769280, lon: 22.813517,
       teksti: 'Kyrkösjärven uimaranta, leikkialue ja ulkoilureitit.'
+    },
+  {
+      nimi: 'Luontotalo Käpälikkö',
+      lat: 62.769711, lon: 22.813703,
+      teksti: 'Esteetön luontotalo, infopiste ja reittien lähtöpaikka (Kyrkösvuorentie 26).',
+      kuva: 'kapalikko1_2026-12-10.JPG', gal: 'kapalikko', idx: 0
     }
   ];
 
@@ -1775,17 +1796,19 @@ function alustaPiiriKartta() {
       kuva: 'sairaala_ytalo.jpg', yksittainen: true
     },
 
-    {
+        {
       nimi: 'Kyrkösjärven uimaranta',
       lat: 62.769676, lon: 22.813467,
       teksti: 'Uimaranta, leikkipaikka ja ulkoilureitit (kävelymatka n. 0,9 km).',
       kuva: 'kyrkos_ranta.jpg'
+    },
+    {
+      nimi: 'Luontotalo Käpälikkö',
+      lat: 62.769711, lon: 22.813703,
+      teksti: 'Esteetön luontotalo, infopiste ja reittien lähtöpaikka, Kyrkösvuorentie 26 (kävelymatka n. 0,9 km).',
+      kuva: 'kapalikko1_2026-12-10.JPG'
     }
   ];
-
-
-
-
 
   window.piiriKohteetLayer = L.layerGroup().addTo(piiriKartta);
   window.lahipalvelutLayer = L.layerGroup();
@@ -1802,7 +1825,7 @@ function alustaPiiriKartta() {
   const listaEl = document.getElementById('piiri-kohdelista');
   if (listaEl) listaEl.innerHTML = '';
 
-  const karttaPikkukuvat = {
+    const karttaPikkukuvat = {
     'piirintie1.JPG': 'pieni_piirintie1.jpg',
     'piirintie8.JPG': 'pieni_piirintie8.jpg',
     'ilta6.JPG': 'pieni_ilta6.jpg',
@@ -1810,8 +1833,10 @@ function alustaPiiriKartta() {
     'ilta8.jpg': 'pieni_ilta8.jpg',
     'sairaalamuseo1.JPG': 'pieni_sairaalamuseo1.JPG',
     'verstas1.JPG': 'pieni_verstas1.JPG',
-    'm-talo.JPG': 'pieni_m-talo.JPG'
+    'm-talo.JPG': 'pieni_m-talo.JPG',
+    'kapalikko1_2026-12-10.JPG': 'pieni_kapalikko1_2026-12-10.JPG'
   };
+
 
 
   kohteet.forEach(k => {
@@ -1997,6 +2022,9 @@ function haeAutomaattisetJulkiset() {
     kapalikko: { nimi: 'Luontotalo Käpälikkö', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('kapalikko'); } },
     kapalikko: { nimi: 'Luontotalo Käpälikkö', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('kapalikko'); } },
     oravapolku: { nimi: 'Lastenreitti Oravapolku', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); setTimeout(() => avaaReittiInfo('oravapolku'), 120); } },
+    luontopolku: { nimi: 'Kyrkösjärven luontopolku', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); setTimeout(() => avaaReittiInfo('luontopolku'), 120); } },
+    esteeton: { nimi: 'Esteetön luontopolku', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); setTimeout(() => avaaReittiInfo('esteeton'), 120); } },
+    talvireitti: { nimi: 'Talvireitti Järvilaavulle', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); setTimeout(() => avaaReittiInfo('talvireitti'), 120); } },
     tekoaly: { nimi: 'Tekoälykuvia', avaa: () => { avaaSivu('tekoaly'); } },
     seurala: { nimi: 'Seurala', avaa: () => { avaaSivu('seurala'); } },
     nukketeatteri: { nimi: 'Nukketeatteri', avaa: () => { avaaSivu('nukketeatteri'); } },
