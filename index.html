@@ -1626,20 +1626,25 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
       }, 60);
     }
 
-        if (id === 'joulunavaus2026') {
+            if (id === 'joulunavaus2026') {
       if (hero) {
         delete hero.dataset.kokeiltu;
-        hero.className = window.innerWidth <= 900 ? 'alasivu-hero-kokonainen' : 'alasivu-hero';
+        const onMobiili = window.innerWidth <= 900;
+        hero.className = onMobiili ? 'alasivu-hero-kokonainen' : 'alasivu-hero';
+        hero.style.objectPosition = onMobiili ? '' : 'center 25%';
+        hero.style.maxHeight = onMobiili ? '' : '560px';
         hero.src = 'joulunavaus2026_paa.JPG';
         hero.alt = 'Piirin joulunavaus 2026';
       }
 
-      if (ots) ots.textContent = '🎄 Piirin joulunavaus 2026';
+            if (ots) ots.textContent = '🎄 Piirin joulunavaus 2026';
       if (kuv) kuv.style.display = 'none';
     } else {
       if (hero) {
         delete hero.dataset.kokeiltu;
         hero.className = 'alasivu-hero';
+        hero.style.objectPosition = '';
+        hero.style.maxHeight = '';
         hero.src = 'piirintie11_paa.jpg.JPG';
         hero.alt = 'Piirintie 11, Seinäjoki';
       }
@@ -1650,12 +1655,15 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
     if (hero) {
       delete hero.dataset.kokeiltu;
       hero.className = 'alasivu-hero';
+      hero.style.objectPosition = '';
+      hero.style.maxHeight = '';
       hero.src = 'piirintie11_paa.jpg.JPG';
       hero.alt = 'Piirintie 11, Seinäjoki';
     }
     if (ots) ots.textContent = 'Piirintie 11';
     if (kuv) kuv.style.display = '';
   }
+
 }
 
 
