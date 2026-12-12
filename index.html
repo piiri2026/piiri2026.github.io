@@ -1626,13 +1626,14 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
       }, 60);
     }
 
-    if (id === 'joulunavaus2026') {
+        if (id === 'joulunavaus2026') {
       if (hero) {
         delete hero.dataset.kokeiltu;
-        hero.className = 'alasivu-hero-kokonainen';
+        hero.className = window.innerWidth <= 900 ? 'alasivu-hero-kokonainen' : 'alasivu-hero';
         hero.src = 'joulunavaus2026_paa.JPG';
         hero.alt = 'Piirin joulunavaus 2026';
       }
+
       if (ots) ots.textContent = '🎄 Piirin joulunavaus 2026';
       if (kuv) kuv.style.display = 'none';
     } else {
