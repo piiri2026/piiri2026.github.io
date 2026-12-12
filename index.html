@@ -263,6 +263,14 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
       </p>
 
       <div id="piiri-oma-kartta" style="width:100%;height:420px;border-radius:12px;border:1px solid rgba(255,255,255,0.18);z-index:1"></div>
+      <div id="piiri-audio-opas" style="display:none;margin-top:12px;padding:14px 16px;background:rgba(15,20,28,0.92);border:1px solid #b49b82;border-radius:12px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,0.5)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+          <strong id="piiri-audio-otsikko" style="color:#e2c9af;font-size:0.95rem">🎧 Ääniopas</strong>
+          <button type="button" onclick="suljeAaniOpas()" aria-label="Sulje ääniopas" style="background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;line-height:1">×</button>
+        </div>
+        <audio id="piiri-audio-soitin" controls style="width:100%;height:38px"></audio>
+      </div>
+
                                               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
         <button type="button" id="tabNappiKohteet" onclick="vaihdaKarttaTab('kohteet')" style="padding:11px 10px;border-radius:10px;border:1px solid #b49b82;background:#b49b82;color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer">
           📍 Piirin kohteet
@@ -1113,6 +1121,7 @@ function avaaSivu(id, ohitaHistoria) {
 
 
 function palaaEtusivulle(ohitaHistoria) {
+  if (typeof suljeAaniOpas === 'function') suljeAaniOpas();
   if (typeof nollaaTekemistaNakyma === 'function') nollaaTekemistaNakyma();
   document.querySelectorAll('#lista-musa audio').forEach(a => a.pause());
   suljeValikot();
@@ -1761,19 +1770,19 @@ function alustaPiiriKartta() {
       nimi: 'Vanha vesitorni (1928)',
       lat: 62.770193, lon: 22.828992,
       teksti: 'Entisen Törnävän piirimielisairaalan historiallinen vesitorni.',
-      kuva: 'piirintie8.JPG', gal: 'piirintie11', idx: 7
+      kuva: 'piirintie8.JPG', gal: 'piirintie11', idx: 7, audio: 'opas_vesitorni.m4a'
     },
     {
       nimi: 'Seurala',
       lat: 62.769196, lon: 22.833422,
       teksti: 'Piirin portilla sijaitseva historiallinen juhla- ja tapahtumatila.',
-      kuva: 'ilta7.JPG', gal: 'piirintieIlta', idx: 7
+      kuva: 'ilta7.JPG', gal: 'piirintieIlta', idx: 7, audio: 'opas_seurala.m4a'
     },
     {
       nimi: 'Piirin kirkko',
       lat: 62.769222, lon: 22.827636,
       teksti: 'Seinäjoen seurakunnan historiallinen kirkko vuodelta 1950.',
-      kuva: 'ilta8.jpg', gal: 'piirintieIlta', idx: 8
+      kuva: 'ilta8.jpg', gal: 'piirintieIlta', idx: 8, audio: 'opas_kirkko.m4a'
     },
         {
       nimi: 'Palvelukoti Kallio',
@@ -1796,7 +1805,7 @@ function alustaPiiriKartta() {
       nimi: 'Törnävän Sairaalamuseo',
       lat: 62.768706, lon: 22.831108,
       teksti: 'Seinäjoen museoiden erikoismuseo sairaanhoidon historiasta.',
-      kuva: 'sairaalamuseo1.JPG', gal: 'sairaalamuseo', idx: 0
+      kuva: 'sairaalamuseo1.JPG', gal: 'sairaalamuseo', idx: 0, audio: 'opas_sairaalamuseo.m4a'
     },
 
        {
@@ -1916,8 +1925,12 @@ function alustaPiiriKartta() {
       ? `<img src="${esiKuva}" alt="${k.nimi}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${k.kuva}'" onclick="${klikkaus}" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
       : '';
 
+        const audioNappiHtml = k.audio
+      ? `<button type="button" onclick="soitaAaniOpas('${k.nimi}','${k.audio}')" style="margin-top:6px;width:100%;padding:6px 8px;background:#1e293b;color:#e2c9af;border:1px solid #b49b82;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🎧 Kuuntele esittely</button>`
+      : '';
     L.marker([k.lat, k.lon]).addTo(window.piiriKohteetLayer)
-      .bindPopup(`<div style="max-width:215px"><b>${k.nimi}</b><br><span style="font-size:13px">${k.teksti}</span>${kuvaHtml}<button type="button" onclick="avaaKavelyreitti('${k.nimi}','${k.lat},${k.lon}')" style="margin-top:8px;width:100%;padding:6px 8px;background:#b49b82;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🚶 Kävelyreitti kohteeseen</button></div>`);
+      .bindPopup(`<div style="max-width:215px"><b>${k.nimi}</b><br><span style="font-size:13px">${k.teksti}</span>${kuvaHtml}${audioNappiHtml}<button type="button" onclick="avaaKavelyreitti('${k.nimi}','${k.lat},${k.lon}')" style="margin-top:6px;width:100%;padding:6px 8px;background:#b49b82;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🚶 Kävelyreitti kohteeseen</button></div>`);
+
 
     if (listaEl) {
       const btn = document.createElement('button');
@@ -1938,6 +1951,26 @@ function alustaPiiriKartta() {
   });
 
 }
+
+function soitaAaniOpas(nimi, tiedosto) {
+  const laatikko = document.getElementById('piiri-audio-opas');
+  const otsikko = document.getElementById('piiri-audio-otsikko');
+  const soitin = document.getElementById('piiri-audio-soitin');
+  if (!laatikko || !soitin) return;
+  if (piiriKartta) piiriKartta.closePopup();
+  otsikko.textContent = '🎧 Ääniopas: ' + nimi;
+  soitin.src = tiedosto;
+  laatikko.style.display = 'block';
+  soitin.play().catch(() => {});
+  laatikko.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function suljeAaniOpas() {
+  const laatikko = document.getElementById('piiri-audio-opas');
+  const soitin = document.getElementById('piiri-audio-soitin');
+  if (soitin) { soitin.pause(); soitin.removeAttribute('src'); }
+  if (laatikko) laatikko.style.display = 'none';
+}
+
 
 function vaihdaKarttaTab(tab) {
   const kSis = document.getElementById('tabSisaltoKohteet');
