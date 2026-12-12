@@ -179,7 +179,7 @@ textarea{min-height:95px;resize:vertical}
   .kuva-kortti:hover img{transform:scale(1.04)}
 }
 
-.kuva-kortti:active{transform:scale(0.98)}
+.kuva-kortti{-webkit-tap-highlight-color:transparent;user-select:none}
 body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif}
 h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:.01em}
 
@@ -930,7 +930,7 @@ function avaaLightbox(gal, idx, kartalta) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Sairaalamuseosta →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = true; avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); };
-    } else if (gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_11.JPG') {
+        } else if ((gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_11.JPG') || (gal === 'piirintieIlta' && k.tiedosto === 'ilta7.JPG')) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Seuralasta →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => avaaSivu('seurala');
