@@ -939,6 +939,20 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') vaihdaKuva(-1);
 });
 
+let kosketusAlkuX = 0;
+const lbModal = document.getElementById('lightboxModal');
+lbModal.addEventListener('touchstart', e => {
+  kosketusAlkuX = e.changedTouches[0].screenX;
+}, { passive: true });
+lbModal.addEventListener('touchend', e => {
+  if (!nykyinenGalleria) return;
+  const eroX = e.changedTouches[0].screenX - kosketusAlkuX;
+  if (Math.abs(eroX) > 45) {
+    vaihdaKuva(eroX < 0 ? 1 : -1);
+  }
+}, { passive: true });
+
+
 function paivitaRuudukot(vainKansio) {
     const vanhatPienet = [
     'piirintie1.JPG','piirintie2.JPG','piirintie3.JPG','piirintie4.JPG','piirintie5.jpg',
