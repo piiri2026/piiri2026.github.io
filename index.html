@@ -149,15 +149,19 @@ textarea{min-height:95px;resize:vertical}
   .hampurilainen{padding:3px 9px;font-size:1.3rem}
 }
 @media(min-width:901px){
-  #etusivuNakyma{min-height:calc(100vh - 220px);display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .sisalto{display:flex;flex-direction:column;justify-content:center}
 }
+#etusivuNakyma{background:rgba(12,17,24,.38);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid rgba(180,155,130,.35);border-radius:20px;padding:28px 26px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
 #reittiModal.kokonaytto{padding:0 !important}
 #reittiModal.kokonaytto > div{max-width:100% !important;width:100vw !important;height:100dvh !important;max-height:100dvh !important;border-radius:0 !important;border:none !important;padding:0 !important;display:flex;flex-direction:column}
 #reittiModal.kokonaytto #reittiModalOtsikko,#reittiModal.kokonaytto #reittiModalTeksti,#reittiModal.kokonaytto #reittiModalKuvat,#reittiModal.kokonaytto #reittiModalNappi,#reittiModal.kokonaytto > div > .sulje{display:none !important}
 #reittiModal.kokonaytto #reittiModalKartta{flex:1 !important;height:auto !important;border-radius:0 !important;border:none !important;margin:0 !important}
 #reittiModal.kokonaytto .reitti-napit-wrap{position:fixed;bottom:16px;left:16px;right:16px;z-index:2100;background:rgba(15,20,28,.92);padding:10px 12px;border-radius:14px;border:1px solid rgba(180,155,130,.5);box-shadow:0 8px 24px rgba(0,0,0,.7)}
 
-#etusivuNakyma{background:rgba(12,17,24,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(180,155,130,.32);border-radius:20px;padding:30px 26px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+@media(min-width:901px){
+  .sisalto{display:flex;flex-direction:column;justify-content:center}
+}
+#etusivuNakyma{background:rgba(12,17,24,.38);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid rgba(180,155,130,.35);border-radius:20px;padding:28px 26px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
 @media(max-width:900px){
   #etusivuNakyma{padding:20px 14px;border-radius:16px}
 }
