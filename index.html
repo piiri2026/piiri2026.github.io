@@ -183,11 +183,33 @@ textarea{min-height:95px;resize:vertical}
 body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif}
 h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:.01em}
 
+#etusivuTausta{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#11161d}
+.tausta-kerros{position:absolute;inset:-4%;background-position:center top;background-size:cover;opacity:0;transform:scale(1);transition:opacity 2.2s ease-in-out}
+.tausta-kerros.aktiivinen{opacity:1;animation:taustaLiike 16s ease-in-out forwards}
+@keyframes taustaLiike{
+  0%{transform:scale(1) translate3d(0,0,0)}
+  100%{transform:scale(1.08) translate3d(-1.5%,-1%,0)}
+}
+@media(max-width:900px){
+  .tausta-kerros{background-position:35% top}
+}
+@keyframes sivuFadeIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.alasivu.aktiivinen .alasivu-sisalto,.alasivu.aktiivinen .alasivu-hero,.alasivu.aktiivinen .alasivu-hero-kokonainen{animation:sivuFadeIn .38s ease-out}
+
 
 </style>
 </head>
 
 <body>
+<div id="etusivuTausta" aria-hidden="true">
+  <div id="taustaKerrosA" class="tausta-kerros aktiivinen" style="background-image:url('taustakuva1.jpg')"></div>
+  <div id="taustaKerrosB" class="tausta-kerros"></div>
+</div>
+<header class="ylapalkki" id="ylaPalkki">
+
 
 <header class="ylapalkki" id="ylaPalkki">
     <button type="button" class="koti-nappi" onclick="palaaEtusivulle()" title="Palaa etusivulle">
@@ -1078,6 +1100,9 @@ function avaaSivu(id, ohitaHistoria) {
   if (window.goatcounter) window.goatcounter.count({ path: '/' + id, title: id, event: false });
   suljeValikot();
   document.getElementById('etusivuNakyma').style.display = 'none';
+  const taustaEl = document.getElementById('etusivuTausta');
+  if (taustaEl) taustaEl.style.display = 'none';
+
   document.querySelectorAll('.alasivu').forEach(s => s.classList.remove('aktiivinen'));
   document.getElementById('sivu-' + id).classList.add('aktiivinen');
   if (!ohitaHistoria && window.location.hash !== '#' + id) {
@@ -1127,6 +1152,9 @@ function palaaEtusivulle(ohitaHistoria) {
   suljeValikot();
   document.querySelectorAll('.alasivu').forEach(s => s.classList.remove('aktiivinen'));
   document.getElementById('etusivuNakyma').style.display = '';
+  const taustaEl = document.getElementById('etusivuTausta');
+  if (taustaEl) taustaEl.style.display = '';
+
   if (!ohitaHistoria && window.location.hash) {
     history.pushState({ sivu: '' }, '', window.location.pathname);
   }
@@ -2079,6 +2107,45 @@ async function haeSaa() {
   } catch (e) {}
 }
 haeSaa();
+
+const etusivuTaustaKuvat = [
+  'taustakuva1.jpg',
+  'piirintie1.JPG',
+  'ilta5.JPG?v=2',
+  'ilta12.JPG',
+  'piirintie8.JPG'
+];
+let taustaIndeksi = 0;
+let aktiivinenKerros = 'A';
+let taustaAjastin = null;
+
+function vaihdaEtusivuTausta() {
+  if (document.getElementById('etusivuNakyma').style.display === 'none') return;
+  taustaIndeksi = (taustaIndeksi + 1) % etusivuTaustaKuvat.length;
+  const seuraavaKuva = etusivuTaustaKuvat[taustaIndeksi];
+  const tuleva = document.getElementById(aktiivinenKerros === 'A' ? 'taustaKerrosB' : 'taustaKerrosA');
+  const nykyinen = document.getElementById(aktiivinenKerros === 'A' ? 'taustaKerrosA' : 'taustaKerrosB');
+  if (!tuleva || !nykyinen) return;
+
+  const esilataus = new Image();
+  esilataus.onload = () => {
+    tuleva.style.backgroundImage = `url('${seuraavaKuva}')`;
+    tuleva.classList.remove('aktiivinen');
+    void tuleva.offsetWidth;
+    tuleva.classList.add('aktiivinen');
+    nykyinen.classList.remove('aktiivinen');
+    aktiivinenKerros = aktiivinenKerros === 'A' ? 'B' : 'A';
+  };
+  esilataus.src = seuraavaKuva;
+}
+
+function aloitaTaustaKierto() {
+  if (taustaAjastin) clearInterval(taustaAjastin);
+  taustaAjastin = setInterval(vaihdaEtusivuTausta, 9000);
+}
+aloitaTaustaKierto();
+
+
 // 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
 const uudetTiedot = [
   {
