@@ -1772,15 +1772,22 @@ function alustaVertailuLiukuri() {
   el.dataset.ladattu = '1';
   const parit = [
     { otsikko: '🏛️ Vanha vesitorni (1928) – Päivä vs. Iltaloiste', paiva: 'piirintie8.JPG', ilta: 'ilta5.JPG?v=2' },
-    { otsikko: '🌉 Sairaalanojan puinen kaarisilta – Päivä vs. Iltaloiste', paiva: 'piirintie11.JPG', ilta: 'ilta9.JPG?v=2' }
+    { otsikko: '🌉 Sairaalanojan puinen kaarisilta – Päivä vs. Iltaloiste', paiva: 'piirintie11.JPG', ilta: 'ilta9.JPG?v=2' },
+    {
+      otsikko: '🎭 Teatteri Hysteria & Ravintola Verstas – Päivä vs. Iltaloiste',
+      paiva: 'piirintie7.JPG',
+      ilta: 'verstas5_uusi.jpg',
+      paivaTyyli: 'transform:scale(1.06);transform-origin:25% 22%',
+      iltaTyyli: 'transform:scale(1.28);transform-origin:14% 18%'
+    }
   ];
   el.innerHTML = `<p style="color:#cbd5e1;font-size:.9rem;margin-bottom:14px;text-align:center">Vedä liukusäädintä sormella tai hiirellä vasemmalle ja oikealle:</p>` +
     parit.map(p => `
       <div class="vertailu-kortti">
         <h3 style="color:#b49b82;font-size:1rem;margin-bottom:10px">${p.otsikko}</h3>
         <div class="vertailu-kehys">
-          <img src="${p.ilta}" alt="Iltavalaistus" loading="lazy">
-          <div class="vertailu-paallys"><img src="${p.paiva}" alt="Päivänäkymä" loading="lazy"></div>
+          <img src="${p.ilta}" alt="Iltavalaistus" loading="lazy" style="${p.iltaTyyli || ''}">
+          <div class="vertailu-paallys"><img src="${p.paiva}" alt="Päivänäkymä" loading="lazy" style="${p.paivaTyyli || ''}"></div>
           <span class="vertailu-tunniste" style="left:10px">☀️ Päivä</span>
           <span class="vertailu-tunniste" style="right:10px">🌙 Ilta</span>
           <div class="vertailu-viiva"></div>
@@ -1809,7 +1816,6 @@ function alustaVertailuLiukuri() {
     });
   });
 }
-
 
 
 let piiriKartta = null;
