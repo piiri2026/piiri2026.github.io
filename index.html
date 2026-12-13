@@ -2518,6 +2518,24 @@ aloitaTaustaKierto();
 // 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
 const uudetTiedot = [
   {
+    pvm: '2026-12-13',
+    teksti: '🧠 Uusi osio: Juonnettu Piiri-visa (Alle 18 v & Yli 18 v)',
+    salattu: false,
+    toiminto: () => { avaaSivu('tekemista'); setTimeout(() => avaaPiiriVisa(), 80); }
+  },
+  {
+    pvm: '2026-12-13',
+    teksti: '🌓 Uusi toiminto: Päivä vs. Ilta -kuvavertailuliukuri',
+    salattu: false,
+    toiminto: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('vertailu', true); }
+  },
+  {
+    pvm: '2026-12-12',
+    teksti: '🎧 Uusi toiminto: Piirin alueen interaktiivinen ääniopas kartalla',
+    salattu: false,
+    toiminto: () => avaaSivu('kartat')
+  },
+  {
     pvm: '2026-12-11',
     teksti: '🎵 Uusi kappale: Hyvää joulua teille',
     salattu: true,
@@ -2529,7 +2547,6 @@ const uudetTiedot = [
     salattu: false,
     toiminto: () => { avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); setTimeout(() => avaaReittiInfo('oravapolku'), 120); }
   },
-
   {
     pvm: '2026-12-10',
     teksti: '🎄 Uusi osio: Piirin joulunavaus 2026',
@@ -2543,6 +2560,7 @@ const uudetTiedot = [
     toiminto: () => avaaSivu('vili')
   }
 ];
+
 
 
 // Ylläpitäjän muistutusluku (laita tähän nykyinen salattujen kuvien + biisien yhteismäärä, esim. 45)
