@@ -1691,10 +1691,11 @@ function naytaTekemistaKohde(avain) {
         </figure>
       `).join('') + `</div>`;
   } else if (k.galleria && galleriat[k.galleria]) {
-    kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
-      galleriat[k.galleria].map((item, i) => `
-        <figure class="kuva-kortti" onclick="avaaLightbox('${k.galleria}',${i})">
-          <img src="pieni_${item.tiedosto}" alt="${item.teksti}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">
+   kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
+   galleriat[k.galleria].map((item, i) => `
+  <figure class="kuva-kortti" onclick="avaaLightbox('${k.galleria}',${i})">
+ <img src="${item.tiedosto === 'piirintie7.JPG' ? 'piirintie7.JPG' : item.tiedosto === 'sairaalamuseo15.JPG' ? 'peini_sairaalamuseo15.JPG' : 'pieni_' + item.tiedosto}" alt="${item.teksti}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">
+
           <figcaption style="padding:10px;font-size:.9rem;color:#e2e8f0;text-align:center">${item.teksti}</figcaption>
         </figure>
       `).join('') + `</div>`;
