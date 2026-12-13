@@ -588,6 +588,7 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
         <button type="button" id="reittiSeurantaNappi" class="nappi nappi-toinen" onclick="vaihdaReittiSeuranta()" style="width:100%;padding:8px 12px;font-size:0.84rem;white-space:normal;line-height:1.25">📍 Seuraa sijaintiani reitillä</button>
         <p id="reittiSeurantaInfo" style="margin:0;color:#94a3b8;font-size:0.75rem;text-align:center">Näyttää sijaintisi sinisenä pisteenä kartalla reaaliajassa (ei ääniopastusta).</p>
         <button type="button" id="reittiModalNappi" class="nappi" style="width:100%;padding:8px 12px;font-size:0.84rem;white-space:normal;line-height:1.25">🚶 Reitti lähtöpisteeseen</button>
+        <button type="button" id="reittiJaaNappi" class="nappi nappi-toinen" style="width:100%;padding:8px 12px;font-size:0.84rem;white-space:normal;line-height:1.25">🔗 Jaa reittilinkki</button>
       </div>
       <div id="reittiModalKuvat" style="display:none;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:6px"></div>
 
@@ -1552,7 +1553,7 @@ function avaaReittiInfo(avain) {
     const lista = galleriat[avain];
     if (Array.isArray(lista) && lista.length) {
       kuvatEl.style.display = 'grid';
-            kuvatEl.innerHTML = lista.map((item, i) =>
+      kuvatEl.innerHTML = lista.map((item, i) =>
         `<div class="kuva-kortti" style="margin:0" onclick="avaaLightbox('${avain}',${i})">` +
         `<img src="pieni_${item.tiedosto}" alt="${item.teksti}" loading="lazy" style="width:100%;height:95px;object-fit:contain;background:#0b0f14" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">` +
         `<p style="padding:6px;font-size:.78rem;margin:0">${item.teksti}</p></div>`
@@ -1562,11 +1563,14 @@ function avaaReittiInfo(avain) {
       kuvatEl.innerHTML = '';
     }
   }
-
   document.getElementById('reittiModalNappi').onclick = () => avaaKavelyreitti(r.nimi, r.koordinaatit);
   document.getElementById('reittiModalNappi').textContent = '🚶 Reitti lähtöpisteeseen: ' + r.nimi;
+  const jaaBtn = document.getElementById('reittiJaaNappi');
+  if (jaaBtn) {
+    jaaBtn.textContent = '🔗 Jaa reittilinkki';
+    jaaBtn.onclick = () => jaaReittiLinkki(avain, r.nimi);
+  }
   document.getElementById('reittiModal').style.display = 'flex';
-
   setTimeout(() => {
     if (typeof L === 'undefined') {
       if (!document.getElementById('leaflet-css')) {
@@ -1588,7 +1592,34 @@ function avaaReittiInfo(avain) {
   }, 80);
 }
 
+async function jaaReittiLinkki(avain, nimi) {
+  const url = `${window.location.origin}${window.location.pathname}#reitti-${avain}`;
+  const btn = document.getElementById('reittiJaaNappi');
+  if (navigator.share) {
+    try { await navigator.share({ title: nimi, text: `Katso reitti: ${nimi}`, url }); return; } catch (e) {}
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    if (btn) { btn.textContent = '✅ Linkki kopioitu!'; setTimeout(() => { btn.textContent = '🔗 Jaa reittilinkki'; }, 2200); }
+  } catch (e) {
+    prompt('Kopioi reittilinkki:', url);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const h = window.location.hash.replace('#', '');
+  if (h.startsWith('reitti-')) {
+    const avain = h.slice(7);
+    if (reittiTiedot[avain]) {
+      avaaSivu('tekemista', true);
+      naytaTekemistaKohde('patikointi');
+      setTimeout(() => avaaReittiInfo(avain), 120);
+    }
+  }
+});
+
 function nollaaTekemistaNakyma() {
+
   if (typeof lopetaVisaAani === 'function') lopetaVisaAani();
   const alavalikko = document.getElementById('kyrkosjarvi-alavalikko');
   const kortti = document.getElementById('tekemista-kortti');
