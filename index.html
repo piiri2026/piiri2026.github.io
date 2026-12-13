@@ -183,15 +183,15 @@ textarea{min-height:95px;resize:vertical}
 body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif}
 h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:.01em}
 
-#etusivuTausta{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#11161d}
-.tausta-kerros{position:absolute;inset:-4%;background-position:center top;background-size:cover;opacity:0;transform:scale(1);transition:opacity 2.2s ease-in-out}
+#etusivuTausta{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;overflow:hidden;pointer-events:none;background:#11161d}
+.tausta-kerros{position:absolute;top:-4%;left:-4%;width:108%;height:108%;background-position:center center;background-size:cover;opacity:0;transform:scale(1);transition:opacity 2.2s ease-in-out}
 .tausta-kerros.aktiivinen{opacity:1;animation:taustaLiike 16s ease-in-out forwards}
 @keyframes taustaLiike{
   0%{transform:scale(1) translate3d(0,0,0)}
   100%{transform:scale(1.08) translate3d(-1.5%,-1%,0)}
 }
 @media(max-width:900px){
-  .tausta-kerros{background-position:35% top}
+  .tausta-kerros{background-position:35% center}
 }
 @keyframes sivuFadeIn{
   from{opacity:0;transform:translateY(10px)}
@@ -209,6 +209,7 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
   <div id="taustaKerrosB" class="tausta-kerros"></div>
 </div>
 <header class="ylapalkki" id="ylaPalkki">
+
 
 
 <header class="ylapalkki" id="ylaPalkki">
