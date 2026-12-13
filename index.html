@@ -1506,8 +1506,13 @@ function vaihdaReittiSeuranta() {
       info.textContent = 'GPS aktiivinen (±' + tarkkuus + ' m) — sininen pallo liikkuu mukanasi (ei ääniopastusta).';
       if (ekaKerta) {
         reittiKartta.invalidateSize();
-        const rajat = L.featureGroup([reittiViiva, omaSijaintiPiste]).getBounds();
+                const rajat = L.latLngBounds([omaSijaintiPiste.getLatLng()]);
+        reittiViiva.eachLayer(layer => {
+          if (layer.getBounds) rajat.extend(layer.getBounds());
+          else if (layer.getLatLng) rajat.extend(layer.getLatLng());
+        });
         reittiKartta.fitBounds(rajat, { padding: L.point(35, 35), maxZoom: 16 });
+
         ekaKerta = false;
       }
     },
