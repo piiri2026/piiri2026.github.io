@@ -1735,7 +1735,8 @@ function puhuVisaTeksti(teksti, valmisCb) {
     const done = () => { if (!ok) { ok = true; if (valmisCb) valmisCb(); } };
     u.onend = done;
     u.onerror = done;
-    visaAjastimet.push(setTimeout(done, Math.max(3000, teksti.length * 85)));
+   visaAjastimet.push(setTimeout(done, Math.max(5500, teksti.length * 110)));
+
     window.speechSynthesis.speak(u);
   } catch (e) {
     visaAjastimet.push(setTimeout(() => { if (valmisCb) valmisCb(); }, 1200));
@@ -1825,8 +1826,8 @@ function naytaVisaKysymys() {
     const kirjain = kirjaimet[idx];
     const btn = document.getElementById('visa-btn-' + kirjain);
     if (btn) { btn.style.opacity = '1'; btn.style.transform = 'translateY(0)'; btn.style.pointerEvents = 'auto'; }
-        const aaniKirjain = kirjain === 'A' ? 'aaa' : kirjain === 'B' ? 'bee' : 'see';
-    puhuVisaTeksti(`Vaihtoehto... ${aaniKirjain}... ${q.vaihtoehdot[idx].teksti}`, () => naytaVaihtoehto(idx + 1));
+    const aaniKirjain = kirjain === 'A' ? 'aa' : kirjain === 'B' ? 'bee' : 'see';
+    puhuVisaTeksti(`Vaihtoehto, ${aaniKirjain}, ${q.vaihtoehdot[idx].teksti}`, () => naytaVaihtoehto(idx + 1));
 
 };
   puhuVisaTeksti(q.puhe, () => naytaVaihtoehto(0));
