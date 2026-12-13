@@ -12,6 +12,11 @@
 <meta name="description" content="Valokuvia ja karttoja Seinäjoen Piirin alueelta (Piirintie 11, vanha vesitorni, Seurala, Sairaalamuseo) sekä Kyrkösjärven luontopolut, esteetön luontopolku ja ulkoilureitit.">
 <meta name="keywords" content="seinäjoen piiri, piiri kartta, piirintie 11, kyrkösjärvi, kyrkösjärven luontopolku, kyrkösjärven esteetön luontopolku, sairaalamuseo seinäjoki, piiri2026">
 <link rel="canonical" href="https://piiri2026.github.io">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#11161d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📷</text></svg>">
 
@@ -2430,6 +2435,13 @@ document.getElementById('lomake').addEventListener('submit', async function(e) {
   } catch (err) { tila.style.display = 'block'; tila.style.color = '#f87171'; tila.textContent = 'Verkkovirhe.'; }
   nappi.textContent = 'Lähetä viesti';
 });
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
 
 </script>
 <script data-goatcounter="https://piiri2026.goatcounter.com/count"
