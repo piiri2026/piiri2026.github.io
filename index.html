@@ -1825,8 +1825,9 @@ function naytaVisaKysymys() {
     const kirjain = kirjaimet[idx];
     const btn = document.getElementById('visa-btn-' + kirjain);
     if (btn) { btn.style.opacity = '1'; btn.style.transform = 'translateY(0)'; btn.style.pointerEvents = 'auto'; }
-    const aaniKirjain = kirjain === 'A' ? 'aa' : kirjain === 'B' ? 'bee' : 'see';
-    puhuVisaTeksti(`Vaihtoehto ${aaniKirjain}, ${q.vaihtoehdot[idx].teksti}`, () => naytaVaihtoehto(idx + 1));
+        const aaniKirjain = kirjain === 'A' ? 'aaa' : kirjain === 'B' ? 'bee' : 'see';
+    puhuVisaTeksti(`Vaihtoehto... ${aaniKirjain}... ${q.vaihtoehdot[idx].teksti}`, () => naytaVaihtoehto(idx + 1));
+
 };
   puhuVisaTeksti(q.puhe, () => naytaVaihtoehto(0));
 }
