@@ -7,18 +7,13 @@
   "background_color": "#11161d",
   "theme_color": "#11161d",
   "orientation": "any",
-  "icons": [
+    "icons": [
     {
-      "src": "pieni_piirintie8.jpg",
-      "sizes": "500x500",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "piirintie8.JPG",
-      "sizes": "1200x1200",
+      "src": "ikoni_512.jpg",
+      "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"
     }
   ]
 }
+
