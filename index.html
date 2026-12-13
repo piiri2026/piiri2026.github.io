@@ -198,9 +198,15 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
   to{opacity:1;transform:translateY(0)}
 }
 .alasivu.aktiivinen .alasivu-sisalto,.alasivu.aktiivinen .alasivu-hero,.alasivu.aktiivinen .alasivu-hero-kokonainen{animation:sivuFadeIn .38s ease-out}
-
-
+@keyframes taustaLiikeMobiili{
+  0%{transform:scale(1) translate3d(0,0,0)}
+  100%{transform:scale(1.18) translate3d(-1%,-1%,0)}
+}
+@media(max-width:900px){
+  .tausta-kerros.aktiivinen{animation:taustaLiikeMobiili 8s ease-out forwards}
+}
 </style>
+
 </head>
 
 <body>
