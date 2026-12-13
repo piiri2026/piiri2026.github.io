@@ -2106,35 +2106,61 @@ async function haeSaa() {
 }
 haeSaa();
 
-const etusivuTaustaKuvat = [
-  'taustakuva1.jpg',
-  'piirintie1.JPG',
-  'ilta5.JPG?v=2',
-  'ilta12.JPG',
-  'piirintie8.JPG'
-];
+const onMobiiliTausta = window.innerWidth <= 900;
+const etusivuTaustaKuvat = onMobiiliTausta
+  ? [
+      { src: 'ilta3.JPG', pos: 'center center', zoom: 1 },
+      { src: 'piirintie2.JPG', pos: 'center center', zoom: 1 },
+      { src: 'ilta5.JPG?v=2', pos: 'center center', zoom: 1 },
+      { src: 'kaarisilta2.JPG', pos: 'center center', zoom: 1 }
+    ]
+  : [
+      { src: 'taustakuva1.jpg', pos: 'center top', zoom: 1 },
+      { src: 'piirintie1.JPG', pos: 'center center', zoom: 1 },
+      { src: 'ilta5.JPG?v=2', pos: 'center center', zoom: 1 },
+      { src: 'ilta10_uusi.JPG', pos: '65% 45%', zoom: 1.26 },
+      { src: 'verstas5_uusi.jpg', pos: 'center center', zoom: 1 }
+    ];
+
+
 let taustaIndeksi = 0;
 let aktiivinenKerros = 'A';
 let taustaAjastin = null;
 
+function asetaKuvaTyyli(kerros, item) {
+  kerros.style.backgroundImage = `url('${item.src}')`;
+  kerros.style.backgroundPosition = item.pos || 'center center';
+  kerros.style.scale = item.zoom || 1;
+}
+
+function asetaEnsimmainenTausta() {
+  const kerrosA = document.getElementById('taustaKerrosA');
+  if (!kerrosA || !etusivuTaustaKuvat.length) return;
+  const ekaItem = etusivuTaustaKuvat[0];
+  const eka = new Image();
+  eka.onload = () => { asetaKuvaTyyli(kerrosA, ekaItem); };
+  eka.src = ekaItem.src;
+}
+asetaEnsimmainenTausta();
+
 function vaihdaEtusivuTausta() {
   if (document.getElementById('etusivuNakyma').style.display === 'none') return;
   taustaIndeksi = (taustaIndeksi + 1) % etusivuTaustaKuvat.length;
-  const seuraavaKuva = etusivuTaustaKuvat[taustaIndeksi];
+  const seuraavaItem = etusivuTaustaKuvat[taustaIndeksi];
   const tuleva = document.getElementById(aktiivinenKerros === 'A' ? 'taustaKerrosB' : 'taustaKerrosA');
   const nykyinen = document.getElementById(aktiivinenKerros === 'A' ? 'taustaKerrosA' : 'taustaKerrosB');
   if (!tuleva || !nykyinen) return;
 
   const esilataus = new Image();
   esilataus.onload = () => {
-    tuleva.style.backgroundImage = `url('${seuraavaKuva}')`;
+    asetaKuvaTyyli(tuleva, seuraavaItem);
     tuleva.classList.remove('aktiivinen');
     void tuleva.offsetWidth;
     tuleva.classList.add('aktiivinen');
     nykyinen.classList.remove('aktiivinen');
     aktiivinenKerros = aktiivinenKerros === 'A' ? 'B' : 'A';
   };
-  esilataus.src = seuraavaKuva;
+  esilataus.src = seuraavaItem.src;
 }
 
 function aloitaTaustaKierto() {
@@ -2142,6 +2168,7 @@ function aloitaTaustaKierto() {
   taustaAjastin = setInterval(vaihdaEtusivuTausta, 9000);
 }
 aloitaTaustaKierto();
+
 
 
 // 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
