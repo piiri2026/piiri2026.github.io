@@ -2101,16 +2101,28 @@ document.getElementById('paivaNaytto').textContent = `${vp} ${nyt.getDate()}.${n
 
 function asetaIkoni(k) { return k===0?'☀️':k<=2?'⛅':k===3?'☁️':k<=48?'🌫️':k<=67?'🌧️':k<=77?'❄️':k<=82?'🌦️':k<=86?'🌨️':'⛈️'; }
 
+try {
+  const tallennettuSaa = JSON.parse(localStorage.getItem('piiri_saa') || 'null');
+  if (tallennettuSaa && (Date.now() - tallennettuSaa.aika) < 3600000) {
+    document.getElementById('saaIkoni').textContent = tallennettuSaa.ikoni;
+    document.getElementById('saaLampo').textContent = tallennettuSaa.lampo;
+  }
+} catch (e) {}
+
 async function haeSaa() {
   try {
     const saaUrl = p + 'api' + '.' + 'open-meteo' + '.' + 'com/v1/forecast?latitude=62.7903&longitude=22.8403&current=temperature_2m,weather_code';
     const r = await fetch(saaUrl);
     const d = await r.json();
-    document.getElementById('saaIkoni').textContent = asetaIkoni(d.current.weather_code);
-    document.getElementById('saaLampo').textContent = Math.round(d.current.temperature_2m) + '°';
+    const ikoni = asetaIkoni(d.current.weather_code);
+    const lampo = Math.round(d.current.temperature_2m) + '°';
+    document.getElementById('saaIkoni').textContent = ikoni;
+    document.getElementById('saaLampo').textContent = lampo;
+    try { localStorage.setItem('piiri_saa', JSON.stringify({ ikoni, lampo, aika: Date.now() })); } catch (e) {}
   } catch (e) {}
 }
 haeSaa();
+
 
 const onMobiiliTausta = window.innerWidth <= 900;
 const etusivuTaustaKuvat = onMobiiliTausta
