@@ -1701,10 +1701,101 @@ const piiriVisaKysymykset = {
     { k: '5. Mikä teatteri esitti joulunavauksessa nukketeatteria?', puhe: 'Viides kysymys! Mikä teatteri esitti Piirin joulunavauksessa nukketeatteriesityksen?', v: [{ teksti: 'Teatteri Hysteria', kuva: '🎭' }, { teksti: 'Sirkus Finlandia', kuva: '🎪' }, { teksti: 'Elokuvateatteri', kuva: '🎬' }], o: 0, s: 'Teatteri Hysteria toimii Piirillä Ravintola Verstaan yhteydessä.' },
     { k: '6. Kuinka pitkä lasten Oravapolku suunnilleen on?', puhe: 'Kuudes ja viimeinen kysymys! Kuinka pitkä lasten esteetön Oravapolku suunnilleen on?', v: [{ teksti: 'Noin 600–650 metriä', kuva: '👟' }, { teksti: '5 kilometriä', kuva: '🚲' }, { teksti: '12 kilometriä', kuva: '🚗' }], o: 0, s: 'Oravapolku on noin 600–650 metrin mittainen rengasreitti.' }
   ],
+
+
   yli18: [
-    { k: '1. Kirjoita tähän kysymys ruudulle?', puhe: 'Tässä tulee ensimmäinen kysymys! Kirjoita tähän puheäänen teksti?', v: ['Vaihtoehto A', 'Vaihtoehto B', 'Vaihtoehto C'], o: 0, s: 'Selitys vastauksen jälkeen.' },
-    { k: '2. Kirjoita tähän toinen kysymys ruudulle?', puhe: 'Sitten toinen kysymys! Kirjoita tähän toisen kysymyksen puhe?', v: ['Vaihtoehto A', 'Vaihtoehto B', 'Vaihtoehto C'], o: 1, s: 'Selitys vastauksen jälkeen.' }
-  ]
+  { 
+    k: '1. Kuinka toimit, kun lähdet kalastamaan täällä virvelillä?', 
+    puhe: 'Jos päätät lähteä näillä nurkilla heittelee virveliä niin kuinka toimit?', 
+    v: [
+      { 
+        teksti: 'Otat mukaan halvimman virvelin', 
+        puhe: 'Otat mukaan halvimman virvelin, jos sattuu virkaintoilija paikalle ja pöllii sun virvelin' 
+      },
+      { 
+        teksti: 'Lähdet sittenkin vain ongelle', 
+        puhe: 'En mää jaksa sittenkään virveliä roudata, mää lähen ongelle.' 
+      },
+      { 
+        teksti: 'Olet rehti kansalainen ja hommaat kalastusluvan Luontotalo Käpäliköstä', 
+        puhe: 'Ai perhana se kalastuslupakin tarvitaan, olikos täs huudeilla paikkaa mistä hommata?' 
+      }
+    ], 
+    o: 2, 
+    s: 'Oikea vastaus on C: Virvelöintiin tarvitaan kalastonhoitomaksu ja lupa, jonka voit hankkia kätevästi Luontotalo Käpäliköstä.',
+    sPuheOikein: 'No just näin! Rehti peli ja luvat kuntoon Käpäliköstä ennen kuin heittää uistinta veteen.',
+    sPuheVaarin: 'Huti meni! Oikea vastaus on see, eli hommaat kalastusluvan Luontotalo Käpäliköstä ennen virvelöintiä.'
+  },
+  { 
+    k: '2. Provinssi lähenee ja mietit eri vaihtoehtoja – mitä teet?', 
+    puhe: 'Provinssi lähenee ja jalkaasi alkaa vipattaa, niin mitä teet?', 
+    v: [
+      { 
+        teksti: 'Lähdet ulkoilemaan Kyrkösjärven luontopolulle', 
+        puhe: 'Kyl mää lähen reippaasti kyrkkärin poluille tallustaa, jaksa enää tuollaista älämölyä.' 
+      },
+      { 
+        teksti: 'Varaat tarvittavat majoitukset itselle ja kavereillesi Piirin Hostelli Björkheimistä', 
+        puhe: 'Niin tuleekohan se Jussi ja Outikin messiin, kai täs pitää varata oikein huone hostelli Björkheimistä.' 
+      },
+      { 
+        teksti: 'Hommaat parvekkeellesi tummennuskalvot', 
+        puhe: 'Hitto en millään jaksais raahata itteäni tuonne Provinssiin, mä hommaan tummennuskalvot parvekkeelle ja fiilistelen sielä menoa.' 
+      }
+    ], 
+    o: 1, 
+    s: 'Oikea vastaus on B: Piirin alueella sijaitseva tunnelmallinen Hostelli Björkheim majoittaa festarivieraat aivan Törnävänsaaren kupeessa!',
+    sPuheOikein: 'Oikein! Piirin oma Hostelli Björkheim on täydellinen tukikohta Provinssiviikonlopulle.',
+    sPuheVaarin: 'Nyt meni väärin! Oikea vastaus on bee, eli varaat majoitukset Piirin Hostelli Björkheimistä.'
+  },
+  { 
+    k: '3. Mielesi tekee kunnon maukasta ateriaa – mitä teet?', 
+    puhe: 'Ois vähän nälkä, tilaisko mättöä vai kuinka mä nyt teen?', 
+    v: [
+      { 
+        teksti: 'Päätät lähteä Y-talon R-kioskille syömään salaattibuffettiin', 
+        puhe: 'Pitäiskö sitä vähä panostaa ja yrittää syödä terveellisemmin, eli mää menen Ärrän salaattibuffettiin.' 
+      },
+      { 
+        teksti: 'Panostat kerrankin maukkaaseen ateriaan Ravintola Verstaassa', 
+        puhe: 'Mikä kysymys tää nyt oli, totta kai puku päälle ja kravatti kaulaan. Massimies lähtee Verstaalle vetää kunnon sapuskat!' 
+      },
+      { 
+        teksti: 'Lähdet hakemaan ruokaa lähimmästä kaupasta eli K-Supermarket Koskenalasta', 
+        puhe: 'Olisko sitä kerrankin fiksu ja hakis Koskenalan kaupasta ainekset ja kokkailis itse.' 
+      }
+    ], 
+    o: 'kaikki', 
+    s: 'Kaikki vaihtoehdot ovat oikein! Nälkä lähtee jokaisella tavalla – olipa valintasi lounas Verstaassa, salaatti Y-talolla tai kotikokkailu Koskenalan herkuista.',
+    sPuheOikein: 'Nyt on sillä lailla, että hyväksyn kaikki vastausvaihtoehdot oikeeksi! Pääasia ettei kukaan jää nälkäiseksi.',
+    sPuheVaarin: 'Nyt on sillä lailla, että hyväksyn kaikki vastausvaihtoehdot oikeeksi!'
+  },
+  { 
+    k: '4. Pitäisi kaupassa käydä, kuinka toimit?', 
+    puhe: 'Taas on jääkaappi tyhjä ja röökitkin loppu. Pitäiskö sitä kauppaan?', 
+    v: [
+      { 
+        teksti: 'Tilaat kätevästi tuotteet ruokarobotilla', 
+        puhe: 'Nuohan ruokarobotit täs pörräilee niin mä tilaan niillä.' 
+      },
+      { 
+        teksti: 'Lähdet lähimpään ruokakauppaan eli K-Supermarket Koskenalaan ja laitat vielä tältä sivustolta lyhimmän kävelyopastuksen sinne', 
+        puhe: 'Laittaisko sitä ariras verkkarit päälle, tennarit jalkaan, harsporttia mukaan ja lähtis käpsyttelee kohti Koskenalan putiikkia.' 
+      },
+      { 
+        teksti: 'Käyt koputtamassa naapurin Jorman ovea ja kerrot tilanteen', 
+        puhe: 'Mitä mä kauppaan, naapurin Jormalla on aina kaikki tarvittavat, sehän on itse mägaiveri.' 
+      }
+    ], 
+    o: 1, 
+    s: 'Oikea vastaus on B: K-Supermarket Koskenala on lähin ruokakauppa (n. 1,1 km), ja karttasivulta saat suoran kävelyopastuksen perille!',
+    sPuheOikein: 'Oikein! Ei muuta kuin ariras-verkkarit jalkaan ja karttasivun opastuksella kohti Koskenalaa.',
+    sPuheVaarin: 'Väärin meni! Oikea vastaus on bee, eli suuntaat sivuston kävelyopastuksella lähimpään ruokakauppaan K-Supermarket Koskenalaan.'
+  }
+]
+
+
+
 };
 
 
@@ -1787,10 +1878,13 @@ function aloitaPiiriVisa(sarja) {
     puhe: k.puhe || k.k,
     vaihtoehdot: k.v.map((item, i) => ({
       teksti: typeof item === 'object' ? item.teksti : item,
+      puhe: typeof item === 'object' && item.puhe ? item.puhe : (typeof item === 'object' ? item.teksti : item),
       kuva: typeof item === 'object' ? item.kuva : '',
-      oikein: i === k.o
+      oikein: k.o === 'kaikki' || i === k.o
     })),
-    s: k.s
+    s: k.s,
+    sPuheOikein: k.sPuheOikein || (k.sPuhe ? 'Oikein! ' + k.sPuhe : 'Oikein! ' + k.s),
+    sPuheVaarin: k.sPuheVaarin || (k.sPuhe ? 'Väärin meni. ' + k.sPuhe : 'Väärin meni. ' + k.s)
   }));
   naytaVisaKysymys();
 }
@@ -1827,7 +1921,7 @@ function naytaVisaKysymys() {
     const btn = document.getElementById('visa-btn-' + kirjain);
     if (btn) { btn.style.opacity = '1'; btn.style.transform = 'translateY(0)'; btn.style.pointerEvents = 'auto'; }
     const aaniKirjain = kirjain === 'A' ? 'aa' : kirjain === 'B' ? 'bee' : 'see';
-    puhuVisaTeksti(`Vaihtoehto, ${aaniKirjain}, ${q.vaihtoehdot[idx].teksti}`, () => naytaVaihtoehto(idx + 1));
+    puhuVisaTeksti(`Vaihtoehto, ${aaniKirjain}, ${q.vaihtoehdot[idx].puhe}`, () => naytaVaihtoehto(idx + 1));
 
 };
   puhuVisaTeksti(q.puhe, () => naytaVaihtoehto(0));
@@ -1851,7 +1945,7 @@ function vastaaVisa(valittuIdx) {
   palaute.style.background = oikein ? 'rgba(34,197,94,.14)' : 'rgba(239,68,68,.14)';
   palaute.style.border = oikein ? '1px solid rgba(34,197,94,.4)' : '1px solid rgba(239,68,68,.4)';
   palaute.innerHTML = `<strong>${oikein ? '✅ Oikein!' : '❌ Väärin!'}</strong> ${q.s}<br><button type="button" class="nappi" style="margin-top:10px;padding:8px 14px;font-size:.82rem" onclick="visaIdx++;naytaVisaKysymys()">${visaIdx + 1 < visaJarjestys.length ? 'Seuraava kysymys →' : 'Katso tulos →'}</button>`;
-  puhuVisaTeksti((oikein ? 'Oikein! ' : 'Väärin meni. ') + q.s);
+  puhuVisaTeksti(oikein ? q.sPuheOikein : q.sPuheVaarin);
 }
 
 
