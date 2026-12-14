@@ -3025,7 +3025,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     return `<div style="margin-top:6px"><a href="${url}" target="_blank" rel="noopener" style="display:inline-block;background:#b49b82;color:#11161d;text-decoration:none;border-radius:7px;padding:5px 9px;font-size:.78rem;font-weight:700">${teksti}</a></div>`;
   }
 
-  function vastaa(raaka) {
+    function vastaa(raaka) {
     const q = raaka.toLowerCase().trim();
 
     const lasku = q.replace(/,/g, '.').match(/^(\d+(?:\.\d+)?)\s*([+\-*/x:])\s*(\d+(?:\.\d+)?)$/);
@@ -3035,16 +3035,49 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       return `Etkö ny tätäkään osaa laskia? No minäpä neuvon: <strong>${a} ${op} ${b} = ${tulos}</strong>.`;
     }
 
+    if (q.includes('nimi') && !q.includes('nimipäiv')) {
+      return 'No Piiri-Botti mä oon, Seinäjoen Piirin oma digitaalinen kyläluuta! Etkö ny yläpalkista lukenu, vai menikö silmät sikkuralle?';
+    }
+    if (q.includes('tyhmä') || q.includes('hölmö') || q.includes('surkea') || q.includes('huono')) {
+      return 'Elä ny heti hermostu! Oon ilmainen selainbotti enkä mikään jättimäinen datakeskus — mutta Piirin asiat ja pohojalaasen kuittailun hallitten komiasti.';
+    }
     if (/^(moi|hei|terve|morjes|moro|päivää|iltaa)/.test(q)) {
-      return 'Morjes vaan! Mitäs sulle saisi olla? Kysy Piiristä, kuvista, Koskenalan kaupasta tai vaikka vitsiä.';
+      return 'Morjes vaan! Mitäs sulle saisi olla? Kysy vaikka Piirin torista, kaarisillasta, vuokrista, nimipäivästä tai pyydä vitsiä.';
     }
     if (q.includes('vitsi') || q.includes('naura') || q.includes('hauska')) {
       return vitsit[Math.floor(Math.random() * vitsit.length)] + ' 😂';
     }
+    if (q.includes('nimipäiv')) {
+         const ehdokkaat = [typeof nimipaivat === 'object' ? nimipaivat : null];
+      for (const lahde of ehdokkaat) {
+        if (!lahde || typeof lahde !== 'object') continue;
+        for (const [pvm, nimet] of Object.entries(lahde)) {
+          const nimiStr = Array.isArray(nimet) ? nimet.join(', ') : String(nimet);
+          const haettu = q.replace(/koska|milloin|on|nimipäivä|nimipäivät|\?/g, '').trim().slice(0, 5);
+          if (haettu.length >= 3 && nimiStr.toLowerCase().includes(haettu)) {
+            return `No katoppa, kalenterin mukaan juhlapäivä osuu kohtaan <strong>${pvm}</strong> (${nimiStr}). Muista kahavit!`;
+          }
+        }
+      }
+      if (q.includes('marku')) {
+        return 'Etkö ny Markuksen päivää muista? No minäpä neuvon: suomalaisessa kalenterissa Markuksen nimipäivä on <strong>25. huhtikuuta</strong>.';
+      }
+      return 'Sivun nimipäiväkalenteri ei auennu suoraan tälle haulle, mutta sano tarkka nimi (esim. Markus), niin koitan kaivaa sen esiin!';
+    }
+    if (q.includes('vuokra') || q.includes('hinta') || q.includes('paljonko maksaa')) {
+      return 'Piirintie 11 on Sevas Kodit Oy:n talo (73 asuntoa), mutta tarkkoja asuntokohtaisia vuokria en täältä sivulta näe — ne löytyvät suoraan Sevas Kotien sivuilta:' +
+        linkkiHtml('Sevas Kodit Oy ↗', 'https://sevas.fi');
+    }
+    if (q.includes('kaarisilta') || (q.includes('silta') && q.includes('paino'))) {
+      return 'Kyllä se Sairaalanojan puinen kaarisilta tavallisen kulkijan ja vaikka eväsrepunkin kestää kevyesti! Jos traktorilla meinaat yli ajaa, niin kierrä suosiolla muualta.';
+    }
+    if (q.includes('tori')) {
+      return 'Piirin tori on alueen tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä. Siellä järjestetään yhteisiä tapahtumia, kuten Piirin joulunavaus, myyntikojuja ja mukavaa oleilua.';
+    }
     if (q.includes('pääkaupunki')) {
       return 'Etkö ny tätäkään tierä? No minäpä neuvon: Suomen pääkaupunki on Helsinki, mutta komiemmat maisemat on Seinäjoen Piirillä.';
     }
-    if (q.includes('kello') || q.includes('paljonko kello') || q.includes('päivä')) {
+    if (q.includes('kello') || q.includes('paljonko kello') || /\btänään\b|\bpäivämäärä\b/.test(q)) {
       const nyt = new Date();
       return `Kello on ny <strong>${nyt.toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' })}</strong> ja päivä on ${nyt.toLocaleDateString('fi-FI')}.`;
     }
@@ -3076,8 +3109,9 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
         nappiHtml('🧠 Avaa Piiri-visa', "avaaSivu('tekemista');setTimeout(()=>avaaPiiriVisa(),80)");
     }
 
-    if (typeof galleriat === 'object' && galleriat) {
-      const sanat = q.replace(/[^a-zåäö0-9\s]/gi, '').split(/\s+/).filter(s => s.length >= 4 && !['mikä','missä','kuva','kuvia','hieno','jossa','onko','mistä','tämä','tuota'].includes(s));
+    const haluaaKuvan = /(kuva|näytä|etsi|miltä näyttää|hieno)/.test(q);
+    if (haluaaKuvan && typeof galleriat === 'object' && galleriat) {
+      const sanat = q.replace(/[^a-zåäö0-9\s]/gi, '').split(/\s+/).filter(s => s.length >= 4 && !['mikä','missä','kuva','kuvia','kuvaa','hieno','jossa','onko','mistä','tämä','tuota','näytä','etsi'].includes(s));
       if (sanat.length) {
         let paras = null, parasPiste = 0;
         for (const [gal, lista] of Object.entries(galleriat)) {
@@ -3095,8 +3129,9 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       }
     }
 
-    return 'Tuata noin, ny meni vähä ohi meikäläisen korvien. Kysy vaikka vesitornista, iltakuvista, Koskenalan kaupasta, Provinssista, laskusta (esim. 1 + 1) tai pyydä vitsiä!';
+    return 'Tuata noin, ny pistit semmoisen pähkinän purtavaksi ettei ilmainen selainbotti vielä kaikkea arvaa! Kysy vaikka Piirin torista, kaarisillasta, vesitornista, vuokrista, nimipäivästä, Koskenalan kaupasta, Provinssista, laskusta (esim. 1 + 1) tai pyydä kuva sanalla ”näytä kuva vesitorni”.';
   }
+
 
   nappi.addEventListener('click', () => {
     const auki = ikkuna.style.display === 'flex';
