@@ -1068,6 +1068,21 @@ lbModal.addEventListener('touchend', e => {
   }
 }, { passive: true });
 
+const kuvaOtsikkoSanat = [
+  'Piirin kirkko', 'Ravintola Verstas', 'Teatteri Hysteria', 'Palvelukoti Kallio',
+  'Piirintie 11', 'Luontotalo Käpälikkö', 'Sirius-kota', 'Joulurauhan julistus',
+  'Pyöräkatos', 'Vesitornin', 'vesitorni', 'huvimaja', 'kaarisilta',
+  'Seurala', 'Sairaalamuseo', 'Oravapolku', 'Satulato', 'Joulupukki',
+  'Joulutontut', 'nukketeatteriesitys', 'Paviljonki', 'Vili-kissa'
+];
+function muotoileKuvaTeksti(teksti) {
+  if (!teksti) return '';
+  const loyto = kuvaOtsikkoSanat.find(s => teksti.toLowerCase().includes(s.toLowerCase()));
+  if (!loyto) return teksti;
+  const re = new RegExp(`(${loyto})`, 'i');
+  return teksti.replace(re, '<strong class="kuva-otsikko">$1</strong>');
+}
+
 
 function paivitaRuudukot(vainKansio) {
     const vanhatPienet = [
@@ -1097,7 +1112,7 @@ function paivitaRuudukot(vainKansio) {
           kuvaSrc = 'pieni_' + puhdasNimi;
         }
         const kuvaus = x.teksti || 'Valokuva galleriasta';
-        return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}'"><p>${x.teksti||''}</p></div>`;
+        return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}'"><p>${muotoileKuvaTeksti(x.teksti)}</p></div>`;
       }).join('');
     }
   });
