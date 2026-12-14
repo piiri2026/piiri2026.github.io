@@ -1070,14 +1070,14 @@ lbModal.addEventListener('touchend', e => {
 
 const kuvaOtsikkoSanat = [
   'Piirin lasten puisto', 'Piirin kirkko', 'Ravintola Verstaan', 'Ravintola Verstas',
-  'Teatteri Hysterian', 'Teatteri Hysteria', 'Palvelukoti Kallio', 'Piirin Joulupuodin',
+  'Teatteri Hysterian', 'Teatteri Hysteria', 'Palvelukoti Kallio',
   'Piirin joulunavaus', 'Piirin puoti', 'Piiri kehittyy', 'Piirintie 11',
   'Luontotalo Käpälikkö', 'Sirius-kota', 'Joulurauhan julistus', 'Kettumetsän joulutarinan',
-  'Pajkkan kokoustila', 'Lemmikkikellarin', 'Kätilöiden työhön', 'Lastentautien hoitajien',
+  'Pajkkan kokoustila', 'Pajkassa', 'Lemmikkikellarin', 'Kätilöiden työhön', 'Lastentautien hoitajien',
   'Askartelu- ja piirustuspiste', 'Sairaanhoidon historiaa', 'Kirjoitus- ja sanelukoneita',
   'Härmän parantolan', 'Törnävän koulun', 'Nyyrikki-oravan', 'Oravapolun jouluseimi',
   'Oravapolun museo', 'Oravapolun Satulato', 'Valaistu pääovi', 'Etupihan parkkialuetta',
-  'Pyöräkatos', 'pihapiirissä', 'Sisäpihaa', 'Sisäpiha', 'Opastekyltti',
+  'Kartanoalueen', 'Pyöräkatos', 'pihapiirissä', 'Sisäpihaa', 'Sisäpiha', 'Opastekyltti',
   'Vesitornin', 'vesitorni', 'huvimaja', 'kaarisilta', 'Verstaan', 'Verstas',
   'Seuralassa', 'Seurala', 'Sairaalamuseoon', 'Sairaalamuseo', 'Oravapolku', 'Satulato',
   'Joulupukki', 'Joulutontut', 'nukketeatteriesitys', 'Paviljonki-rakennusta', 'Paviljonkiin',
@@ -1085,14 +1085,14 @@ const kuvaOtsikkoSanat = [
   'Sami Asumus', 'Myyntikojuja', 'Vaakunoita', 'Korviksia', 'Kahvia ja nisua',
   'Puukäsityötä', 'Makuuhoitoa', 'Eristyshuone', 'Tietotekniikka', 'kaukolämpöä', 'Vili-kissa'
 ];
-
-
 function muotoileKuvaTeksti(teksti) {
   if (!teksti) return '';
-  const loyto = kuvaOtsikkoSanat.find(s => teksti.toLowerCase().includes(s.toLowerCase()));
-  if (!loyto) return teksti;
-  const re = new RegExp(`(${loyto})`, 'i');
-  return teksti.replace(re, '<strong class="kuva-otsikko">$1</strong>');
+  const kaava = kuvaOtsikkoSanat
+    .slice()
+    .sort((a, b) => b.length - a.length)
+    .map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  return teksti.replace(new RegExp(`(${kaava})`, 'gi'), '<strong class="kuva-otsikko">$1</strong>');
 }
 
 
@@ -1745,25 +1745,26 @@ function naytaTekemistaKohde(avain) {
   }
 
   const kortti = document.getElementById('tekemista-kortti');
-  let kuvaHtml = '';
+    let kuvaHtml = '';
   if (k.reittiKuvat && k.reittiKuvat.length) {
     kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
       k.reittiKuvat.map(item => `
         <figure class="kuva-kortti" onclick="avaaReittiInfo('${item.reitti}')">
           <img src="${item.kuva}" alt="${item.teksti}" loading="lazy" style="width:100%;height:150px;object-fit:contain;background:#0b0f14" onerror="this.onerror=null;this.src='${item.isoKuva}'">
-          <figcaption style="padding:10px;font-size:.88rem;color:#e2e8f0;text-align:center">${item.teksti}</figcaption>
+          <figcaption style="padding:10px;font-size:.88rem;color:#e2e8f0;text-align:center">${muotoileKuvaTeksti(item.teksti)}</figcaption>
         </figure>
       `).join('') + `</div>`;
   } else if (k.galleria && galleriat[k.galleria]) {
-   kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
-   galleriat[k.galleria].map((item, i) => `
-  <figure class="kuva-kortti" onclick="avaaLightbox('${k.galleria}',${i})">
- <img src="${item.tiedosto === 'piirintie7.JPG' ? 'piirintie7.JPG' : item.tiedosto === 'sairaalamuseo15.JPG' ? 'peini_sairaalamuseo15.JPG' : 'pieni_' + item.tiedosto}" alt="${item.teksti}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">
-
-          <figcaption style="padding:10px;font-size:.9rem;color:#e2e8f0;text-align:center">${item.teksti}</figcaption>
+    kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
+      galleriat[k.galleria].map((item, i) => `
+        <figure class="kuva-kortti" onclick="avaaLightbox('${k.galleria}',${i})">
+          <img src="${item.tiedosto === 'piirintie7.JPG' ? 'piirintie7.JPG' : item.tiedosto === 'sairaalamuseo15.JPG' ? 'peini_sairaalamuseo15.JPG' : 'pieni_' + item.tiedosto}" alt="${item.teksti}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">
+          <figcaption style="padding:10px;font-size:.9rem;color:#e2e8f0;text-align:center">${muotoileKuvaTeksti(item.teksti)}</figcaption>
         </figure>
       `).join('') + `</div>`;
-  } else if (k.kuva) {
+  }
+
+ else if (k.kuva) {
     kuvaHtml = `<img src="${k.kuva}" alt="${k.otsikko}" style="width:100%;max-height:320px;object-fit:cover;border-radius:10px;margin:14px 0 6px"><p style="font-size:.82rem;color:#94a3b8;margin:0 0 14px">${k.kuvateksti || ''}</p>`;
   } else {
     kuvaHtml = `<div style="background:rgba(255,255,255,0.04);border:1px dashed rgba(180,155,130,0.4);border-radius:10px;padding:18px;text-align:center;color:#94a3b8;font-size:.88rem;margin:14px 0">📷 Valokuva tulossa myöhemmin</div>`;
