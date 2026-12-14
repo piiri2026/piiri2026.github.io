@@ -3154,7 +3154,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     if (!puhePaalla && 'speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
   });
 
-    const BOTTIPOLKU = 'https://' + 'piiri-botti.markus-pellonpaa.workers' + '.dev/';
+      const BOTTIPOLKU = 'https://' + 'piiri-botti.markus-pellonpaa.workers' + '.dev/';
   lomake.addEventListener('submit', async e => {
     e.preventDefault();
     const teksti = syote.value.trim();
@@ -3162,29 +3162,25 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     syote.value = '';
     lisaaViesti(teksti.replace(/</g, '&lt;'), 'mina');
     try {
-      const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (1928, Axel Mörne). Piirin kirkko (vihitty 1964). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km).';
+      const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (1928, Axel Mörne). Piirin kirkko (vihitty 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km).';
       const r = await fetch(BOTTIPOLKU, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kysymys: teksti, konteksti })
       });
-            const d = await r.json();
+      const d = await r.json();
       if (d && d.vastaus) {
         lisaaViesti(d.vastaus.replace(/</g, '&lt;'), 'botti');
         return;
       }
-      lisaaViesti('Worker vastasi tyhjän (HTTP ' + r.status + ')', 'botti');
-      return;
-    } catch (err) {
-      lisaaViesti('Yhteysvirhe Workeriin: ' + err.message, 'botti');
-      return;
-    }
+    } catch (err) {}
+    lisaaViesti(vastaa(teksti), 'botti');
   });
 
 })();
 </script>
 
-
 </body>
 </html>
+
 
