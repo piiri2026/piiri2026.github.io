@@ -231,9 +231,22 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
   .lb-nuoli:hover{color:#e2c9af;background:rgba(180,155,130,.24)}
   .sulje:hover{color:#e2c9af;transform:rotate(-45deg)}
 }
-
-
+@media(max-width:900px){
+  #ruudukko-piirintie11,#ruudukko-piirintieIlta,#ruudukko-joulunavaus2026{
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:72%;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:8px;
+    -webkit-overflow-scrolling:touch
+  }
+  #ruudukko-piirintie11 .kuva-kortti,#ruudukko-piirintieIlta .kuva-kortti,#ruudukko-joulunavaus2026 .kuva-kortti{
+    scroll-snap-align:start
+  }
+}
 </style>
+
 
 </head>
 
