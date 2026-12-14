@@ -219,6 +219,15 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
 .vertailu-kahva{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#b49b82;border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;box-shadow:0 4px 12px rgba(0,0,0,.7);pointer-events:none}
 .vertailu-tunniste{position:absolute;top:10px;padding:4px 9px;border-radius:6px;background:rgba(15,20,28,.78);color:#fff;font-size:.75rem;font-weight:700;pointer-events:none}
 
+.nappi{transition:transform .16s ease,box-shadow .22s ease,background .22s ease}
+.nappi:active{transform:scale(.97)}
+@media(hover:hover){
+  .nappi:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(180,155,130,.32)}
+  .kuva-kortti{position:relative}
+  .kuva-kortti p{transition:color .25s ease,background .25s ease}
+  .kuva-kortti:hover p{color:#fff;background:rgba(180,155,130,.22)}
+}
+
 
 </style>
 
