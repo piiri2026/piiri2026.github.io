@@ -3154,14 +3154,29 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     if (!puhePaalla && 'speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
   });
 
-  lomake.addEventListener('submit', e => {
+    const BOTTIPOLKU = 'https://' + 'piiri-botti.markus-peltonpaa.workers' + '.dev/';
+  lomake.addEventListener('submit', async e => {
     e.preventDefault();
     const teksti = syote.value.trim();
     if (!teksti) return;
     syote.value = '';
     lisaaViesti(teksti.replace(/</g, '&lt;'), 'mina');
-    setTimeout(() => lisaaViesti(vastaa(teksti), 'botti'), 180);
+    try {
+      const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (1928, Axel Mörne). Piirin kirkko (vihitty 1964). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km).';
+      const r = await fetch(BOTTIPOLKU, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kysymys: teksti, konteksti })
+      });
+      const d = await r.json();
+      if (d && d.vastaus) {
+        lisaaViesti(d.vastaus.replace(/</g, '&lt;'), 'botti');
+        return;
+      }
+    } catch (err) {}
+    lisaaViesti(vastaa(teksti), 'botti');
   });
+
 })();
 </script>
 
