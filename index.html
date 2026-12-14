@@ -264,27 +264,34 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
 }
 
 @media(min-width:901px){
-  header nav a,header nav button,header .ota-yhteytta,
+  header nav > a,header nav > button,header nav > div > button,header .ota-yhteytta,
   [id^="btn-p11-"],[id^="btn-tek-"]{
-    position:relative;background:none!important;border:none!important;box-shadow:none!important;
-    border-radius:0!important;padding:8px 4px!important;color:#e2e8f0
+    position:relative;display:inline-flex;align-items:center;justify-content:center;justify-self:center;
+    width:fit-content!important;background:none!important;border:none!important;box-shadow:none!important;
+    border-radius:0!important;padding:8px 0!important;color:#e2e8f0
   }
-  header nav a::after,header nav button::after,header .ota-yhteytta::after,
-  [id^="btn-p11-"]::after,[id^="btn-tek-"]::after{
-    content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#e2c9af;
+  .viiva-teksti{position:relative;display:inline-block}
+  .viiva-teksti::after{
+    content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:#e2c9af;
     transform:scaleX(0);transform-origin:left center;transition:transform .22s ease
   }
-  header nav a:hover,header nav button:hover,header .ota-yhteytta:hover,
+  header nav > a:hover,header nav > button:hover,header nav > div > button:hover,header .ota-yhteytta:hover,
   [id^="btn-p11-"]:hover,[id^="btn-tek-"]:hover,
   [id^="btn-p11-"]:not(.nappi-toinen),[id^="btn-tek-"]:not(.nappi-toinen){
     color:#e2c9af;transform:none!important
   }
-  header nav a:hover::after,header nav button:hover::after,header .ota-yhteytta:hover::after,
-  [id^="btn-p11-"]:hover::after,[id^="btn-tek-"]:hover::after,
-  [id^="btn-p11-"]:not(.nappi-toinen)::after,[id^="btn-tek-"]:not(.nappi-toinen)::after{
+  header nav > a:hover .viiva-teksti::after,
+  header nav > button:hover .viiva-teksti::after,
+  header nav > div > button:hover .viiva-teksti::after,
+  header .ota-yhteytta:hover .viiva-teksti::after,
+  [id^="btn-p11-"]:hover .viiva-teksti::after,
+  [id^="btn-tek-"]:hover .viiva-teksti::after,
+  [id^="btn-p11-"]:not(.nappi-toinen) .viiva-teksti::after,
+  [id^="btn-tek-"]:not(.nappi-toinen) .viiva-teksti::after{
     transform:scaleX(1)
   }
 }
+
 
 
 </style>
@@ -2917,6 +2924,22 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+
+document.querySelectorAll('header nav > a, header nav > button, header nav > div > button, header .ota-yhteytta, [id^="btn-p11-"], [id^="btn-tek-"]').forEach(el => {
+  if (el.querySelector('.viiva-teksti')) return;
+  for (const solmu of el.childNodes) {
+    if (solmu.nodeType === 3 && solmu.textContent.trim()) {
+      const puhdas = solmu.textContent.replace(/\s*▾\s*$/, '').trim();
+      const loppu = solmu.textContent.includes('▾') ? ' ▾' : '';
+      const span = document.createElement('span');
+      span.className = 'viiva-teksti';
+      span.textContent = puhdas;
+      el.insertBefore(span, solmu);
+      solmu.textContent = loppu;
+      break;
+    }
+  }
+});
 
 
 </script>
