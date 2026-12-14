@@ -1069,12 +1069,24 @@ lbModal.addEventListener('touchend', e => {
 }, { passive: true });
 
 const kuvaOtsikkoSanat = [
-  'Piirin kirkko', 'Ravintola Verstas', 'Teatteri Hysteria', 'Palvelukoti Kallio',
-  'Piirintie 11', 'Luontotalo Käpälikkö', 'Sirius-kota', 'Joulurauhan julistus',
-  'Pyöräkatos', 'Vesitornin', 'vesitorni', 'huvimaja', 'kaarisilta',
-  'Seurala', 'Sairaalamuseo', 'Oravapolku', 'Satulato', 'Joulupukki',
-  'Joulutontut', 'nukketeatteriesitys', 'Paviljonki', 'Vili-kissa'
+  'Piirin lasten puisto', 'Piirin kirkko', 'Ravintola Verstaan', 'Ravintola Verstas',
+  'Teatteri Hysterian', 'Teatteri Hysteria', 'Palvelukoti Kallio', 'Piirin Joulupuodin',
+  'Piirin joulunavaus', 'Piirin puoti', 'Piiri kehittyy', 'Piirintie 11',
+  'Luontotalo Käpälikkö', 'Sirius-kota', 'Joulurauhan julistus', 'Kettumetsän joulutarinan',
+  'Pajkkan kokoustila', 'Lemmikkikellarin', 'Kätilöiden työhön', 'Lastentautien hoitajien',
+  'Askartelu- ja piirustuspiste', 'Sairaanhoidon historiaa', 'Kirjoitus- ja sanelukoneita',
+  'Härmän parantolan', 'Törnävän koulun', 'Nyyrikki-oravan', 'Oravapolun jouluseimi',
+  'Oravapolun museo', 'Oravapolun Satulato', 'Valaistu pääovi', 'Etupihan parkkialuetta',
+  'Pyöräkatos', 'pihapiirissä', 'Sisäpihaa', 'Sisäpiha', 'Opastekyltti',
+  'Vesitornin', 'vesitorni', 'huvimaja', 'kaarisilta', 'Verstaan', 'Verstas',
+  'Seuralassa', 'Seurala', 'Sairaalamuseoon', 'Sairaalamuseo', 'Oravapolku', 'Satulato',
+  'Joulupukki', 'Joulutontut', 'nukketeatteriesitys', 'Paviljonki-rakennusta', 'Paviljonkiin',
+  'Rakennustyömaita', 'Rakennus K. Karhun', 'Suihkulähde', 'Nosturit', 'Iina Åman',
+  'Sami Asumus', 'Myyntikojuja', 'Vaakunoita', 'Korviksia', 'Kahvia ja nisua',
+  'Puukäsityötä', 'Makuuhoitoa', 'Eristyshuone', 'Tietotekniikka', 'kaukolämpöä', 'Vili-kissa'
 ];
+
+
 function muotoileKuvaTeksti(teksti) {
   if (!teksti) return '';
   const loyto = kuvaOtsikkoSanat.find(s => teksti.toLowerCase().includes(s.toLowerCase()));
