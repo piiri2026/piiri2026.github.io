@@ -263,6 +263,29 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
   .lb-laskuri{margin-top:2px;font-size:.8rem}
 }
 
+@media(min-width:901px){
+  header nav a,header nav button,header .ota-yhteytta,
+  [id^="btn-p11-"],[id^="btn-tek-"]{
+    position:relative;background:none!important;border:none!important;box-shadow:none!important;
+    border-radius:0!important;padding:8px 4px!important;color:#e2e8f0
+  }
+  header nav a::after,header nav button::after,header .ota-yhteytta::after,
+  [id^="btn-p11-"]::after,[id^="btn-tek-"]::after{
+    content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#e2c9af;
+    transform:scaleX(0);transform-origin:left center;transition:transform .22s ease
+  }
+  header nav a:hover,header nav button:hover,header .ota-yhteytta:hover,
+  [id^="btn-p11-"]:hover,[id^="btn-tek-"]:hover,
+  [id^="btn-p11-"]:not(.nappi-toinen),[id^="btn-tek-"]:not(.nappi-toinen){
+    color:#e2c9af;transform:none!important
+  }
+  header nav a:hover::after,header nav button:hover::after,header .ota-yhteytta:hover::after,
+  [id^="btn-p11-"]:hover::after,[id^="btn-tek-"]:hover::after,
+  [id^="btn-p11-"]:not(.nappi-toinen)::after,[id^="btn-tek-"]:not(.nappi-toinen)::after{
+    transform:scaleX(1)
+  }
+}
+
 
 </style>
 
