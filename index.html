@@ -293,6 +293,20 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
   }
 }
 
+#piiriBottiNappi{position:fixed;right:18px;bottom:18px;z-index:990;width:54px;height:54px;border-radius:50%;border:2px solid #e2c9af;background:#11161d;color:#fff;font-size:1.55rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+#piiriBottiIkkuna{position:fixed;right:18px;bottom:82px;z-index:991;width:330px;max-width:calc(100vw - 24px);height:430px;max-height:70vh;background:#141b24;border:1px solid #b49b82;border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.65);display:none;flex-direction:column;overflow:hidden;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif}
+.pb-yla{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#1d2633;border-bottom:1px solid rgba(180,155,130,.35);color:#fff;font-weight:700;font-size:.92rem}
+.pb-napit{display:flex;gap:6px}
+.pb-napit button{background:none;border:1px solid rgba(180,155,130,.45);color:#e2c9af;border-radius:7px;padding:3px 8px;cursor:pointer;font-size:.82rem}
+#pbViestit{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:.86rem;line-height:1.4}
+.pb-m{padding:8px 10px;border-radius:10px;max-width:88%;color:#f1f5f9}
+.pb-botti{align-self:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(180,155,130,.28)}
+.pb-mina{align-self:flex-end;background:rgba(180,155,130,.28)}
+.pb-ala{display:flex;gap:6px;padding:8px;border-top:1px solid rgba(180,155,130,.3);background:#11161d}
+#pbSyote{flex:1;background:#1d2633;border:1px solid rgba(180,155,130,.4);border-radius:8px;color:#fff;padding:8px 10px;font-size:.85rem}
+.pb-ala button{background:#b49b82;border:none;border-radius:8px;color:#11161d;font-weight:700;padding:0 12px;cursor:pointer}
+@media(max-width:900px){#piiriBottiNappi{right:12px;bottom:12px;width:46px;height:46px;font-size:1.3rem}#piiriBottiIkkuna{right:12px;bottom:66px}}
+
 
 </style>
 
@@ -2944,6 +2958,178 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
 </script>
 <script data-goatcounter="https://piiri2026.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://zgo.at"></script>
+<button type="button" id="piiriBottiNappi" aria-label="Avaa Piiri-Botti" title="Piiri-Botti">🤖</button>
+<div id="piiriBottiIkkuna" aria-label="Piiri-Botti">
+  <div class="pb-yla">
+    <span>🤖 Piiri-Botti</span>
+    <div class="pb-napit">
+      <button type="button" id="pbMykista" title="Puhe päälle / pois">🔊</button>
+      <button type="button" id="pbSulje" title="Sulje">✕</button>
+    </div>
+  </div>
+  <div id="pbViestit"></div>
+  <form class="pb-ala" id="pbLomake">
+    <input type="text" id="pbSyote" placeholder="Kysy Piiristä, kuvista tai murteella..." autocomplete="off">
+    <button type="submit">Lähetä</button>
+  </form>
+</div>
+
+<script>
+(() => {
+  const nappi = document.getElementById('piiriBottiNappi');
+  const ikkuna = document.getElementById('piiriBottiIkkuna');
+  const sulje = document.getElementById('pbSulje');
+  const mykista = document.getElementById('pbMykista');
+  const viestit = document.getElementById('pbViestit');
+  const lomake = document.getElementById('pbLomake');
+  const syote = document.getElementById('pbSyote');
+  if (!nappi || !ikkuna) return;
+
+  let puhePaalla = true;
+  let tervehditty = false;
+  const vitsit = [
+    'Miksi pohojalaanen vei tikkaat Piirin vanhalle vesitornille? No jotta näkis vähän pitemmälle ku naapuri!',
+    'Kaks pohojalaasta katto iltavalaistua kaarisiltaa. Toinen tuumas: ”Komia on.” Toinen vastas tunnin päästä: ”Elä ny liikaa kehu.”',
+    'Mitä Nyyrikki-orava sano ku näki turistin kartta väärin päin? ”Tuata noin, Kyrkösjärvi on tuolla päin, elä mee suolle.”'
+  ];
+
+  function puhu(teksti) {
+    if (!puhePaalla || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const puhdas = teksti.replace(/<[^>]+>/g, '').replace(/[🤖🔊🔇🏛️🐿️🎭🛒🎸😂]/g, '');
+      const u = new SpeechSynthesisUtterance(puhdas);
+      u.lang = 'fi-FI';
+      u.rate = 1.0;
+      const suomi = window.speechSynthesis.getVoices().find(a => a.lang && a.lang.toLowerCase().startsWith('fi'));
+      if (suomi) u.voice = suomi;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function lisaaViesti(html, kuka, aaniTeksti) {
+    const div = document.createElement('div');
+    div.className = 'pb-m ' + (kuka === 'mina' ? 'pb-mina' : 'pb-botti');
+    div.innerHTML = html;
+    viestit.appendChild(div);
+    viestit.scrollTop = viestit.scrollHeight;
+    if (kuka === 'botti') puhu(aaniTeksti || div.textContent);
+  }
+
+  function nappiHtml(teksti, onclickKoodi) {
+    return `<div style="margin-top:6px"><button type="button" onclick="${onclickKoodi}" style="background:#b49b82;color:#11161d;border:none;border-radius:7px;padding:5px 9px;font-size:.78rem;font-weight:700;cursor:pointer">${teksti}</button></div>`;
+  }
+
+  function linkkiHtml(teksti, url) {
+    return `<div style="margin-top:6px"><a href="${url}" target="_blank" rel="noopener" style="display:inline-block;background:#b49b82;color:#11161d;text-decoration:none;border-radius:7px;padding:5px 9px;font-size:.78rem;font-weight:700">${teksti}</a></div>`;
+  }
+
+  function vastaa(raaka) {
+    const q = raaka.toLowerCase().trim();
+
+    const lasku = q.replace(/,/g, '.').match(/^(\d+(?:\.\d+)?)\s*([+\-*/x:])\s*(\d+(?:\.\d+)?)$/);
+    if (lasku) {
+      const a = parseFloat(lasku[1]), op = lasku[2], b = parseFloat(lasku[3]);
+      const tulos = op === '+' ? a + b : op === '-' ? a - b : (op === '*' || op === 'x') ? a * b : (b !== 0 ? a / b : 'ei ny nollalla jaeta');
+      return `Etkö ny tätäkään osaa laskia? No minäpä neuvon: <strong>${a} ${op} ${b} = ${tulos}</strong>.`;
+    }
+
+    if (/^(moi|hei|terve|morjes|moro|päivää|iltaa)/.test(q)) {
+      return 'Morjes vaan! Mitäs sulle saisi olla? Kysy Piiristä, kuvista, Koskenalan kaupasta tai vaikka vitsiä.';
+    }
+    if (q.includes('vitsi') || q.includes('naura') || q.includes('hauska')) {
+      return vitsit[Math.floor(Math.random() * vitsit.length)] + ' 😂';
+    }
+    if (q.includes('pääkaupunki')) {
+      return 'Etkö ny tätäkään tierä? No minäpä neuvon: Suomen pääkaupunki on Helsinki, mutta komiemmat maisemat on Seinäjoen Piirillä.';
+    }
+    if (q.includes('kello') || q.includes('paljonko kello') || q.includes('päivä')) {
+      const nyt = new Date();
+      return `Kello on ny <strong>${nyt.toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' })}</strong> ja päivä on ${nyt.toLocaleDateString('fi-FI')}.`;
+    }
+    if (q.includes('provinssi')) {
+      return 'Etkö ny kesän isointa juhlaa muista? Provinssi jytisee Seinäjoen Törnävänsaaressa kesäkuun lopussa. Tarkat päivät ja bändit löydät tuosta:' +
+        linkkiHtml('🎸 Provinssin viralliset sivut ↗', 'https://provinssi.fi');
+    }
+    if (q.includes('koskenala') || q.includes('lähikauppa') || q.includes('supermarket')) {
+      const h = new Date().getHours();
+      const tila = (h >= 7 && h < 21) ? 'normaaliaukiolon (klo 7–21) mukaan ny auki' : 'normaaliaukiolon (klo 7–21) mukaan ny kiinni';
+      return `K-Supermarket Koskenala on ${tila}. Pyhäpäivien poikkeusajat kannattaa varmistaa kaupan omalta sivulta:` +
+        linkkiHtml('🛒 K-Supermarket Koskenala ↗', 'https://k-ruoka.fi');
+    }
+    if (q.includes('hysteria') || q.includes('verstas') || q.includes('esitys') || q.includes('lounas')) {
+      return 'Ravintola Verstas ja Teatteri Hysteria toimivat saman katon alla osoitteessa Seuralantie 25. Ohjelmiston ja lounaslistan näet suoraan täältä:' +
+        nappiHtml('🎭 Avaa Ravintola Verstas', "avaaSivu('tekemista');naytaTekemistaKohde('verstas')") +
+        linkkiHtml('Teatteri Hysterian ohjelmisto ↗', 'https://teatterihysteria.fi');
+    }
+    if (q.includes('vesitorni') && (q.includes('koska') || q.includes('milloin') || q.includes('vuonna') || q.includes('rakennet'))) {
+      return 'Etkö ny vesitornin ikää tierä? No minäpä neuvon: punatiilinen vanha vesitorni valmistui vuonna <strong>1928</strong>.' +
+        nappiHtml('🌓 Katso Päivä vs. Ilta -vertailu', "avaaSivu('piirintie11');vaihdaPiirintieKansio('vertailu',true)");
+    }
+    if (q.includes('piirintie 11') || q.includes('sevas') || q.includes('asunto')) {
+      return 'Piirintie 11 on Sevas Kodit Oy:n kuusikerroksinen kerrostalo (73 asuntoa), joka valmistui vuoden 2025 lopussa.' +
+        nappiHtml('Avaa Piirintie 11 -kuvat', "avaaSivu('piirintie11')");
+    }
+    if (q.includes('visa') || q.includes('tietovisa')) {
+      return 'Meeppä koittamahan kuinka hyvin Piirin tierät! Löytyy omat sarjat alle ja yli 18-vuotiaille.' +
+        nappiHtml('🧠 Avaa Piiri-visa', "avaaSivu('tekemista');setTimeout(()=>avaaPiiriVisa(),80)");
+    }
+
+    if (typeof galleriat === 'object' && galleriat) {
+      const sanat = q.replace(/[^a-zåäö0-9\s]/gi, '').split(/\s+/).filter(s => s.length >= 4 && !['mikä','missä','kuva','kuvia','hieno','jossa','onko','mistä','tämä','tuota'].includes(s));
+      if (sanat.length) {
+        let paras = null, parasPiste = 0;
+        for (const [gal, lista] of Object.entries(galleriat)) {
+          if (!Array.isArray(lista)) continue;
+          lista.forEach((item, i) => {
+            const txt = ((item.teksti || '') + ' ' + gal).toLowerCase();
+            const piste = sanat.reduce((sum, s) => sum + (txt.includes(s.slice(0, 5)) ? 1 : 0), 0);
+            if (piste > parasPiste) { parasPiste = piste; paras = { gal, i, item }; }
+          });
+        }
+        if (paras) {
+          return `Tarkootat varmaan tätä kuvaa: <strong>${paras.item.teksti || paras.gal}</strong>` +
+            nappiHtml('Avaa kuva isoksi', `avaaLightbox('${paras.gal}',${paras.i})`);
+        }
+      }
+    }
+
+    return 'Tuata noin, ny meni vähä ohi meikäläisen korvien. Kysy vaikka vesitornista, iltakuvista, Koskenalan kaupasta, Provinssista, laskusta (esim. 1 + 1) tai pyydä vitsiä!';
+  }
+
+  nappi.addEventListener('click', () => {
+    const auki = ikkuna.style.display === 'flex';
+    ikkuna.style.display = auki ? 'none' : 'flex';
+    if (!auki && !tervehditty) {
+      tervehditty = true;
+      lisaaViesti('Morjes! Oon Piiri-Botti. Kysy Piiristä, kuvista, Koskenalan kaupasta, Provinssista tai pyydä vaikka pohojalaanen vitsi!', 'botti');
+    }
+    if (!auki) setTimeout(() => syote.focus(), 60);
+  });
+
+  sulje.addEventListener('click', () => {
+    ikkuna.style.display = 'none';
+    if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
+  });
+
+  mykista.addEventListener('click', () => {
+    puhePaalla = !puhePaalla;
+    mykista.textContent = puhePaalla ? '🔊' : '🔇';
+    if (!puhePaalla && 'speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
+  });
+
+  lomake.addEventListener('submit', e => {
+    e.preventDefault();
+    const teksti = syote.value.trim();
+    if (!teksti) return;
+    syote.value = '';
+    lisaaViesti(teksti.replace(/</g, '&lt;'), 'mina');
+    setTimeout(() => lisaaViesti(vastaa(teksti), 'botti'), 180);
+  });
+})();
+</script>
+
+
 </body>
 </html>
