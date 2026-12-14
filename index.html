@@ -3035,7 +3035,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       return `Etkö ny tätäkään osaa laskia? No minäpä neuvon: <strong>${a} ${op} ${b} = ${tulos}</strong>.`;
     }
 
-    if (q.includes('nimi') && !q.includes('nimipäiv')) {
+    if (/(nimi|nbimi|nimes|kutsu)/.test(q) && !q.includes('nimipäiv')) {
       return 'No Piiri-Botti mä oon, Seinäjoen Piirin oma digitaalinen kyläluuta! Etkö ny yläpalkista lukenu, vai menikö silmät sikkuralle?';
     }
     if (q.includes('tyhmä') || q.includes('hölmö') || q.includes('surkea') || q.includes('huono')) {
@@ -3129,7 +3129,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       }
     }
 
-    return 'Tuata noin, ny pistit semmoisen pähkinän purtavaksi ettei ilmainen selainbotti vielä kaikkea arvaa! Kysy vaikka Piirin torista, kaarisillasta, vesitornista, vuokrista, nimipäivästä, Koskenalan kaupasta, Provinssista, laskusta (esim. 1 + 1) tai pyydä kuva sanalla ”näytä kuva vesitorni”.';
+    return 'Tuata noin, ny pistit semmoisen pähkinän purtavaksi ettei ilmainen selainbotti vielä kaikkea tierä! Kysy aiheista mitkä liittyy piirin alueseen';
   }
 
 
