@@ -3168,13 +3168,17 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kysymys: teksti, konteksti })
       });
-      const d = await r.json();
+            const d = await r.json();
       if (d && d.vastaus) {
         lisaaViesti(d.vastaus.replace(/</g, '&lt;'), 'botti');
         return;
       }
-    } catch (err) {}
-    lisaaViesti(vastaa(teksti), 'botti');
+      lisaaViesti('Worker vastasi tyhjän (HTTP ' + r.status + ')', 'botti');
+      return;
+    } catch (err) {
+      lisaaViesti('Yhteysvirhe Workeriin: ' + err.message, 'botti');
+      return;
+    }
   });
 
 })();
@@ -3183,3 +3187,4 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
 </body>
 </html>
+
