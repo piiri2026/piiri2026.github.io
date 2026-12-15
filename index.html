@@ -336,6 +336,10 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
 #piiriBottiNappi.pb-juhla{animation:pbVarahtely .45s ease-in-out 2}
 .pb-konfetti{position:fixed;z-index:10060;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:pbKonfettiLento 1.35s cubic-bezier(.16,.84,.44,1) forwards}
 
+#pbPiilotaKuva{position:fixed;right:12px;bottom:84px;z-index:993;width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(15,20,28,.9);color:#e2e8f0;font-size:.72rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:.85}
+#pbPiilotaKuva:hover{background:#ef4444;color:#fff;border-color:#ef4444;opacity:1}
+@media(max-width:900px){#pbPiilotaKuva{right:8px;bottom:52px;width:18px;height:18px;font-size:.66rem}}
+
 
 </style>
 
@@ -3043,6 +3047,41 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   const lomake = document.getElementById('pbLomake');
   const syote = document.getElementById('pbSyote');
   if (!nappi || !ikkuna) return;
+  let bottiPiilotettu = false;
+  try { bottiPiilotettu = sessionStorage.getItem('piiri_botti_piilossa') === '1'; } catch (e) {}
+
+  const piilotaNappi = document.createElement('button');
+  piilotaNappi.type = 'button';
+  piilotaNappi.id = 'pbPiilotaKuva';
+  piilotaNappi.title = 'Piilota Piiri-Botti tämän käynnin ajaksi';
+  piilotaNappi.setAttribute('aria-label', 'Piilota Piiri-Botti tämän käynnin ajaksi');
+  piilotaNappi.textContent = '×';
+  document.body.appendChild(piilotaNappi);
+
+  function piilotaBottiKokonaan() {
+    bottiPiilotettu = true;
+    puhePaalla = false;
+    try { sessionStorage.setItem('piiri_botti_piilossa', '1'); } catch (e) {}
+    nappi.style.display = 'none';
+    ikkuna.style.display = 'none';
+    piilotaNappi.style.display = 'none';
+    const kupla = document.getElementById('pbPuhekupla');
+    if (kupla) kupla.style.display = 'none';
+    if (typeof hiljaisuusAjastin !== 'undefined') clearTimeout(hiljaisuusAjastin);
+    if (typeof lopetaVihellys === 'function') lopetaVihellys();
+    if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  piilotaNappi.addEventListener('click', e => {
+    e.stopPropagation();
+    piilotaBottiKokonaan();
+  });
+
+  if (bottiPiilotettu) {
+    piilotaBottiKokonaan();
+    return;
+  }
+
 
   let puhePaalla = true;
   let tervehditty = false;
@@ -3342,7 +3381,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   lomake.addEventListener('submit', nollaaHiljaisuus);
 
     let puhekuplaAjastin = null;
-  function naytaPuhekupla(teksti, kestoMs = 3000) {
+    function naytaPuhekupla(teksti, kestoMs = 3000) {
+    if (bottiPiilotettu) return;
     let kupla = document.getElementById('pbPuhekupla');
     if (!kupla) {
       kupla = document.createElement('div');
@@ -3356,9 +3396,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       kupla.style.display = 'none';
     }, kestoMs);
   }
-
-    function puhuBottina(teksti) {
-    if (!puhePaalla || !('speechSynthesis' in window)) return;
+  function puhuBottina(teksti) {
+    if (bottiPiilotettu || !puhePaalla || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(teksti);
@@ -3377,6 +3416,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   let kurkistusAjastin = null;
 
   function kurkistaJaKommentoiKuva() {
+    if (bottiPiilotettu) return;
     const lause = kuvaKommenttiVuoro % 2 === 0
       ? 'tää on maharottoman hieno kuva'
       : 'tää on mun lemppari kuva';
