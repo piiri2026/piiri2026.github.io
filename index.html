@@ -3044,8 +3044,10 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   const viestit = document.getElementById('pbViestit');
   const lomake = document.getElementById('pbLomake');
   const syote = document.getElementById('pbSyote');
-  if (!nappi || !ikkuna) return;
-    let bottiPiilotettu = false;
+      if (!nappi || !ikkuna) return;
+  let puhePaalla = true;
+  let tervehditty = false;
+  let bottiPiilotettu = false;
   try { sessionStorage.removeItem('piiri_botti_piilossa'); } catch (e) {}
 
   const piilotaNappi = document.getElementById('pbPiilotaKuva');
@@ -3069,9 +3071,9 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     });
   }
 
-  let puhePaalla = true;
-  let tervehditty = false;
-      const vitsit = [
+  const vitsit = [
+
+
     'Erähän hevoosmiähen kärryt olivat juuttunehet rattahista lujasti savehen. Miäs kiskoo minkä jaksoo rattahan puolista ja hopuutti samalla hevostansa. Hevoonen ei juuri piitannut kohoavatko rattahat savesta vai ei. Lopuulta miäs kilijasoo ajokilleen: -” Verä ny, hyvä ihminen, sinäki!”',
     'Bändi oli ollu keikalla Seinäjoella. Kostean illan jälkehen se konttas junanraralla kohti pohojoosta. Kitaristi tuumas: – ” Kyllon jyrkät portahat!” Siihen totees rumpali: -” .. ja matalat kaitehet!” Basisti antoo toivoo muille: .”Pojaat, ei härän päivää, valoosta päätellen hissi on jo tulos!”',
     'Suutarin poika totes muille oppilaalle: – Tottakai mää tierän, notta maapallo on pyöriä. Muutoonhan nua kengänkannat ei kuluusi vinohon.',
