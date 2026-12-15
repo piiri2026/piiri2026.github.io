@@ -4248,14 +4248,14 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
   }, 5000);
 
-  const vanhaKuusi = document.getElementById('piiriJoulukuusi');
+    const vanhaKuusi = document.getElementById('piiriJoulukuusi');
   if (vanhaKuusi) vanhaKuusi.remove();
 
   const kuusiBtn = document.createElement('button');
   kuusiBtn.type = 'button';
   kuusiBtn.id = 'piiriJoulukuusi';
   kuusiBtn.setAttribute('aria-label', 'Joulukuusi ja lahjat');
-  kuusiBtn.title = 'Heilauta kuusta!';
+  kuusiBtn.title = 'Klikkaa kuusta!';
   kuusiBtn.style.cssText =
     'position:fixed;left:14px;bottom:14px;z-index:989;width:82px;height:90px;' +
     'padding:0;border:none;background:transparent;cursor:pointer;' +
@@ -4291,15 +4291,15 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       cx: String(p.cx), cy: String(p.cy), r: '4.6',
       fill: p.fill, stroke: '#ffffff', 'stroke-width': '1'
     });
-    c.style.transition = `transform .75s cubic-bezier(.3,.7,.4,1) ${i * 45}ms, opacity .75s ease ${i * 45}ms`;
+    c.style.transition = `transform .7s ease-in ${i * 35}ms, opacity .7s ease-in ${i * 35}ms`;
     svg.appendChild(c);
     return c;
   });
   kuusiBtn.appendChild(svg);
   document.body.appendChild(kuusiBtn);
 
-  function hyraileValkoparta() {
-    if (!jouluAaniPaalla || !kayttajaKlikannut) return;
+  function soitaJoulupukki() {
+    if (!jouluAaniPaalla) return;
     if (Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended)) return;
     if (('speechSynthesis' in window) && window.speechSynthesis.speaking) return;
     try {
@@ -4309,23 +4309,28 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const ctx = new Ctx();
       hyrailyCtx = ctx;
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const isku = 0.28;
       const nuotit = [
-        { hz: 261.63, k: 1 }, { hz: 329.63, k: 1 }, { hz: 392.00, k: 1 },
-        { hz: 349.23, k: 1.5 }, { hz: 329.63, k: 0.5 }, { hz: 293.66, k: 1 },
-        { hz: 293.66, k: 1 }, { hz: 349.23, k: 1 }, { hz: 440.00, k: 1 },
-        { hz: 392.00, k: 1.5 }, { hz: 349.23, k: 0.5 }, { hz: 329.63, k: 1 }
+        { hz: 392.00, k: 0.5 }, { hz: 329.63, k: 0.5 }, { hz: 261.63, k: 1 }, { hz: 329.63, k: 1 },
+        { hz: 440.00, k: 0.5 }, { hz: 349.23, k: 0.5 }, { hz: 261.63, k: 1 }, { hz: 349.23, k: 1 },
+        { hz: 493.88, k: 0.5 }, { hz: 392.00, k: 0.5 }, { hz: 293.66, k: 1 }, { hz: 392.00, k: 1 },
+        { hz: 329.63, k: 1.5 }, { hz: 261.63, k: 1.5 },
+        { hz: 392.00, k: 0.5 }, { hz: 329.63, k: 0.5 }, { hz: 261.63, k: 1 }, { hz: 329.63, k: 1 },
+        { hz: 440.00, k: 0.5 }, { hz: 349.23, k: 0.5 }, { hz: 261.63, k: 1 }, { hz: 349.23, k: 1 },
+        { hz: 493.88, k: 0.5 }, { hz: 440.00, k: 0.5 }, { hz: 392.00, k: 1 }, { hz: 293.66, k: 1 },
+        { hz: 261.63, k: 3 }
       ];
       let t = ctx.currentTime + 0.04;
       nuotit.forEach(({ hz, k }) => {
-        const sek = k * 0.34;
+        const sek = k * isku;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(hz, t);
         gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.09, t + 0.03);
-        gain.gain.setValueAtTime(0.075, Math.max(t + 0.04, t + sek - 0.04));
-        gain.gain.exponentialRampToValueAtTime(0.001, t + sek - 0.01);
+        gain.gain.linearRampToValueAtTime(0.09, t + 0.02);
+        gain.gain.setValueAtTime(0.075, Math.max(t + 0.025, t + sek - 0.025));
+        gain.gain.exponentialRampToValueAtTime(0.001, t + sek - 0.008);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(t);
@@ -4335,29 +4340,23 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     } catch (e) {}
   }
 
-  let tiputettu = false;
   let palautusAjastin = null;
-  function aktivoiKuusi() {
+  kuusiBtn.addEventListener('click', () => {
+    kayttajaKlikannut = true;
     clearTimeout(palautusAjastin);
-    if (!tiputettu) {
-      tiputettu = true;
-      pallot.forEach((c, i) => {
-        const dx = (i % 2 === 0 ? -1 : 1) * (6 + i * 2);
-        c.style.transform = `translate(${dx}px, ${94 - palloData[i].cy}px)`;
-        c.style.opacity = '0';
+    pallot.forEach((c, i) => {
+      const dx = (i % 2 === 0 ? -1 : 1) * (5 + i * 2);
+      c.style.transform = `translate(${dx}px, ${94 - palloData[i].cy}px)`;
+      c.style.opacity = '0';
+    });
+    soitaJoulupukki();
+    palautusAjastin = setTimeout(() => {
+      pallot.forEach(c => {
+        c.style.transform = 'translate(0px, 0px)';
+        c.style.opacity = '1';
       });
-      hyraileValkoparta();
-      palautusAjastin = setTimeout(() => {
-        tiputettu = false;
-        pallot.forEach(c => {
-          c.style.transform = 'translate(0, 0)';
-          c.style.opacity = '1';
-        });
-      }, 6500);
-    }
-  }
-  kuusiBtn.addEventListener('click', aktivoiKuusi);
-  kuusiBtn.addEventListener('mouseenter', aktivoiKuusi);
+    }, 5200);
+  });
 
   const vanhaLumi = document.getElementById('piiriLumisade');
   if (vanhaLumi) vanhaLumi.remove();
