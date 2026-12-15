@@ -3140,7 +3140,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     ikkuna.style.display = auki ? 'none' : 'flex';
     if (!auki && !tervehditty) {
       tervehditty = true;
-      lisaaViesti('Morjes! Oon Piiri-Botti. Kysy Piiristä, kuvista, Koskenalan kaupasta, Provinssista tai pyydä vaikka pohojalaanen vitsi!', 'botti');
+      lisaaViesti('Moro! Oon Piiri-Botti. Voit kysyä minulta Piirin alueesta vai kerronko pohojalaasen vitsin?', 'botti');
     }
     if (!auki) setTimeout(() => syote.focus(), 60);
   });
@@ -3206,36 +3206,49 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     puhu(lause);
   };
 
-  let viimeVisaTulos = '';
+    let viimeVisaTulos = '';
   setInterval(() => {
     const alue = document.querySelector('#piiriVisaModal, #visaModal, .visa-tulos, #visaTulos') || document.body;
     const teksti = (alue.innerText || '').replace(/\s+/g, ' ');
-    const osuma = teksti.match(/(?:sait|pisteet|pistettä|tulos)\D{0,18}(\d+)\s*\/\s*(\d+)/i);
+    if (!/(visa|oikein|piste)/i.test(teksti)) {
+      viimeVisaTulos = '';
+      return;
+    }
+    const osuma = teksti.match(/(\d+)\s*\/\s*(\d+)/);
     if (!osuma) {
       viimeVisaTulos = '';
       return;
     }
-    const avain = osuma[1] + '/' + osuma[2];
+    const pisteet = parseInt(osuma[1], 10);
+    const maksimi = parseInt(osuma[2], 10);
+    if (maksimi < 3 || maksimi > 25 || pisteet > maksimi) return;
+
+    const avain = pisteet + '/' + maksimi;
     if (avain === viimeVisaTulos) return;
     viimeVisaTulos = avain;
 
-    const pisteet = parseInt(osuma[1], 10);
-    const maksimi = parseInt(osuma[2], 10);
     let sanottu = false;
-    const sanoKerran = () => {
+    const sanoKunHiljaista = (yritys = 0) => {
       if (sanottu) return;
+      const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
+      const puheSoi = ('speechSynthesis' in window) && window.speechSynthesis.speaking;
+      if ((audioSoi || puheSoi) && yritys < 40) {
+        setTimeout(() => sanoKunHiljaista(yritys + 1), 400);
+        return;
+      }
       sanottu = true;
       window.bottiKommentoiVisa(pisteet, maksimi);
     };
-
-    const soiva = Array.from(document.querySelectorAll('audio')).find(a => !a.paused && !a.ended);
-    if (soiva) {
-      soiva.addEventListener('ended', () => setTimeout(sanoKerran, 250), { once: true });
-      setTimeout(sanoKerran, 15000);
-    } else {
-      setTimeout(sanoKerran, 600);
-    }
+    setTimeout(() => sanoKunHiljaista(0), 600);
   }, 500);
+
+  nappi.style.transition = 'transform 1.2s ease-in-out';
+  setInterval(() => {
+    nappi.style.transform = 'rotate(180deg)';
+    setTimeout(() => {
+      nappi.style.transform = 'rotate(0deg)';
+    }, 3200);
+  }, 120000);
 
 
   mykista.addEventListener('click', () => {
