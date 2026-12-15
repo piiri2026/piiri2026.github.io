@@ -4294,7 +4294,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   kuusiBtn.appendChild(svg);
   document.body.appendChild(kuusiBtn);
 
-  function soitaJoulupukki() {
+    function soitaJoulupukki() {
     if (!jouluAaniPaalla) return;
     if (Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended)) return;
     if (('speechSynthesis' in window) && window.speechSynthesis.speaking) return;
@@ -4305,27 +4305,32 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const ctx = new Ctx();
       hyrailyCtx = ctx;
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-      const isku = 0.25;
+      const isku = 0.24;
       const nuotit = [
-        { hz: 261.63, k: 1 }, { hz: 261.63, k: 1 }, { hz: 329.63, k: 1 }, { hz: 392.00, k: 1 },
-        { hz: 349.23, k: 1 }, { hz: 349.23, k: 1 }, { hz: 440.00, k: 2 },
-        { hz: 392.00, k: 1 }, { hz: 392.00, k: 1 }, { hz: 349.23, k: 1 }, { hz: 293.66, k: 1 },
-        { hz: 329.63, k: 2 }, { hz: 261.63, k: 2 },
-        { hz: 261.63, k: 1 }, { hz: 261.63, k: 1 }, { hz: 329.63, k: 1 }, { hz: 392.00, k: 1 },
-        { hz: 349.23, k: 1 }, { hz: 349.23, k: 1 }, { hz: 440.00, k: 2 },
-        { hz: 392.00, k: 1 }, { hz: 349.23, k: 1 }, { hz: 329.63, k: 1 }, { hz: 293.66, k: 1 },
-        { hz: 261.63, k: 4 }
+        // Jou-lu-puk-ki, jou-lu-puk-ki
+        { hz: 392.00, k: 1 }, { hz: 329.63, k: 0.5 }, { hz: 329.63, k: 0.5 }, { hz: 329.63, k: 1 },
+        { hz: 392.00, k: 1 }, { hz: 329.63, k: 0.5 }, { hz: 329.63, k: 0.5 }, { hz: 329.63, k: 1 },
+        // val-ko-par-ta, van-ha uk-ki
+        { hz: 440.00, k: 1 }, { hz: 349.23, k: 0.5 }, { hz: 349.23, k: 0.5 }, { hz: 349.23, k: 1 },
+        { hz: 392.00, k: 1 }, { hz: 329.63, k: 1 }, { hz: 293.66, k: 0.5 }, { hz: 261.63, k: 1.5 },
+        // ei-kö taak-ka pai-na sel-kää?
+        { hz: 392.00, k: 1 }, { hz: 329.63, k: 0.5 }, { hz: 329.63, k: 0.5 }, { hz: 329.63, k: 1 },
+        { hz: 392.00, k: 1 }, { hz: 329.63, k: 0.5 }, { hz: 329.63, k: 0.5 }, { hz: 329.63, k: 1 },
+        // Käy-pä tän-ne, em-me pel-kää!
+        { hz: 440.00, k: 1 }, { hz: 349.23, k: 0.5 }, { hz: 392.00, k: 0.5 }, { hz: 493.88, k: 1 },
+        { hz: 523.25, k: 1 }, { hz: 523.25, k: 0.5 }, { hz: 523.25, k: 1.5 }
       ];
-      let t = ctx.currentTime + 0.04;
+      let t = ctx.currentTime + 0.05;
       nuotit.forEach(({ hz, k }) => {
         const sek = k * isku;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(hz, t);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(hz * 0.985, t);
+        osc.frequency.exponentialRampToValueAtTime(hz, t + 0.03);
         gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.095, t + 0.018);
-        gain.gain.setValueAtTime(0.08, Math.max(t + 0.022, t + sek - 0.03));
+        gain.gain.linearRampToValueAtTime(0.07, t + 0.025);
+        gain.gain.setValueAtTime(0.06, Math.max(t + 0.03, t + sek - 0.03));
         gain.gain.exponentialRampToValueAtTime(0.001, t + sek - 0.008);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -4335,6 +4340,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       });
     } catch (e) {}
   }
+
 
   kuusiBtn.addEventListener('click', () => {
     kayttajaKlikannut = true;
