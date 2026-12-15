@@ -3691,10 +3691,37 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
   }
 
+    document.addEventListener('click', e => {
+    const kohde = e.target.closest('button, a');
+    if (!kohde || bottiPiilotettu) return;
+    const id = kohde.id || '';
+    const oc = kohde.getAttribute('onclick') || '';
+    const txt = (kohde.textContent || '').replace(/\s+/g, ' ').trim();
+    let lause = '';
+    if (id === 'btn-p11-joulunavaus2026' || oc.includes('joulunavaus2026')) {
+      lause = 'Tairat olla oikia jouluihminen';
+    } else if (id === 'btn-tek-verstas' || id === 'lbVerstasNappi' || oc.includes("'verstas'")) {
+      lause = 'Nyt vain läheret sinne';
+    } else if (txt.includes('Alueen kartta')) {
+      lause = 'Kattokkaa tarkasti opastehet, ettettä eksy';
+    } else if (id === 'btn-p11-piirintieIlta' || oc.includes('piirintieIlta')) {
+      lause = 'Komiasti loistaa, ei oo yhtää pimiää.';
+    } else if (txt.includes('Piirintie 11 -kuvat')) {
+      lause = 'Täälä on palio katteltavaa, kato ny rauhas ympärilles.';
+    }
+    if (lause) {
+      setTimeout(() => {
+        naytaPuhekupla(lause, 3400);
+        puhuBottina(lause);
+      }, 180);
+    }
+  }, true);
 })();
 </script>
 </body>
 </html>
+
+
 
 
 
