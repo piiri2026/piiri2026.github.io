@@ -2993,11 +2993,18 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
   let puhePaalla = true;
   let tervehditty = false;
-  const vitsit = [
+    const vitsit = [
     'Miksi pohojalaanen vei tikkaat Piirin vanhalle vesitornille? No jotta näkis vähän pitemmälle ku naapuri!',
     'Kaks pohojalaasta katto iltavalaistua kaarisiltaa. Toinen tuumas: ”Komia on.” Toinen vastas tunnin päästä: ”Elä ny liikaa kehu.”',
-    'Mitä Nyyrikki-orava sano ku näki turistin kartta väärin päin? ”Tuata noin, Kyrkösjärvi on tuolla päin, elä mee suolle.”'
+    'Mitä Nyyrikki-orava sano ku näki turistin kartta väärin päin? ”Tuata noin, Kyrkösjärvi on tuolla päin, elä mee suolle.”',
+    'Erähän hevoosmiähen kärryt olivat juuttunehet rattahista lujasti savehen. Miäs kiskoo minkä jaksoo rattahan puolista ja hopuutti samalla hevostansa. Hevoonen ei juuri piitannut kohoavatko rattahat savesta vai ei. Lopuulta miäs kilijasoo ajokilleen: -” Verä ny, hyvä ihminen, sinäki!”',
+    'Bändi oli ollu keikalla Seinäjoella. Kostean illan jälkehen se konttas junanraralla kohti pohojoosta. Kitaristi tuumas: – ” Kyllon jyrkät portahat!” Siihen totees rumpali: -” .. ja matalat kaitehet!” Basisti antoo toivoo muille: .”Pojaat, ei härän päivää, valoosta päätellen hissi on jo tulos!”',
+    'Suutarin poika totes muille oppilaalle: – Tottakai mää tierän, notta maapallo on pyöriä. Muutoonhan nua kengänkannat ei kuluusi vinohon.',
+    'Laihialaismies tuli myymälään ja ilmoitti maksavansa lastenvaunujen viimeisen maksuerän. Kauppias kysyi kohteliaasti: -”Mitenkäs se pikkuinen nykyään jaksaa?” – ”Se menöö ripille huomenna..”, vastasi laihialaismies.',
+    'Kaks miestä kulki pikkutunneilla melkoisessa laitamyötäisessä kotiin Härmän Häjyystä (pubi). – Ei kuule ilimaasta kenellekään, missä moomma ollu, sammalteli toinen. – Hik. Mutta kai sää sentähän mulle voit sen kertoo, totesi kaveri.',
+    'Kiinteistön omistaja pohojalaaselle vuokralaiselle: – ”Voitteko todistaa kellarin olevan liian kostea? – ”No johannyt toki. Laitoon sinne eilen rotanloukun ja ny siihen oli uinu särki.”'
   ];
+
 
   function puhu(teksti) {
     if (!puhePaalla || !('speechSynthesis' in window)) return;
@@ -3292,6 +3299,20 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     if (!teksti) return;
     syote.value = '';
     lisaaViesti(teksti.replace(/</g, '&lt;'), 'mina');
+        const pyytaaVitsia = /(vitsi|naura|hauska)/i.test(teksti);
+    const pyytaaLisaa = window.viimeksiOliVitsi && /(lisää|toinen|vielä|uusi|seuraava|jatka)/i.test(teksti);
+    if (pyytaaVitsia || pyytaaLisaa) {
+      window.viimeksiOliVitsi = true;
+      window.vitsiIndeksi = window.vitsiIndeksi || 0;
+      if (window.vitsiIndeksi < vitsit.length) {
+        const omaVitsi = vitsit[window.vitsiIndeksi++];
+        setTimeout(() => lisaaViesti(omaVitsi, 'botti'), 180);
+        return;
+      }
+    } else {
+      window.viimeksiOliVitsi = false;
+    }
+
     try {
       const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (1928, Axel Mörne). Piirin kirkko (vihitty 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km).';
       const r = await fetch(BOTTIPOLKU, {
