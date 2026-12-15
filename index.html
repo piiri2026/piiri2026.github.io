@@ -3354,7 +3354,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }, 3500);
   }
 
-  setInterval(() => {
+    setInterval(() => {
     const lb = document.getElementById('lightboxModal');
     const auki = lb && getComputedStyle(lb).display !== 'none';
     if (!auki) {
@@ -3370,10 +3370,6 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       setTimeout(kurkistaJaKommentoiKuva, 450);
     }
   }, 300);
-
-  window.bottiKommentoiVisa = function(pisteet, maksimi) {
-
-
 
   window.bottiKommentoiVisa = function(pisteet, maksimi) {
     const rajaHyva = Math.max(3, Math.ceil((maksimi || 5) * 0.8));
