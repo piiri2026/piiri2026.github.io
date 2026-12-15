@@ -3132,16 +3132,15 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
             if (piste > parasPiste) { parasPiste = piste; paras = { gal, i, item }; }
           });
         }
-        if (paras) {
+                if (paras) {
           return `Tarkootat varmaan tätä kuvaa: <strong>${paras.item.teksti || paras.gal}</strong>` +
             nappiHtml('Avaa kuva isoksi', `avaaLightbox('${paras.gal}',${paras.i})`);
         }
       }
     }
 
-    return 'Tuata noin, ny pistit semmoisen pähkinän purtavaksi ettei ilmainen selainbotti vielä kaikkea tierä! Kysy aiheista mitkä liittyy piirin alueseen';
+    return 'en mä nyt kaikkea tiedä, kysy aiheista mikä liittyy piirin alueseen';
   }
-
 
   nappi.addEventListener('click', () => {
     const auki = ikkuna.style.display === 'flex';
@@ -3160,13 +3159,37 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
   let hiljaisuusAjastin = null;
   let tylsaVuoro = 0;
+  let vihellysCtx = null;
 
-      function vihella() {
+  function lopetaVihellys() {
+    if (!vihellysCtx) return;
+    try { vihellysCtx.close(); } catch (e) {}
+    vihellysCtx = null;
+  }
+
+  syote.addEventListener('input', lopetaVihellys);
+  lomake.addEventListener('submit', lopetaVihellys);
+  mykista.addEventListener('click', lopetaVihellys);
+  sulje.addEventListener('click', lopetaVihellys);
+  document.addEventListener('play', lopetaVihellys, true);
+  setInterval(() => {
+    if (vihellysCtx && ('speechSynthesis' in window) && window.speechSynthesis.speaking) {
+      lopetaVihellys();
+    }
+  }, 150);
+
+  function vihella() {
+    lopetaVihellys();
     if (!puhePaalla) return;
+    const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
+    const puheSoi = ('speechSynthesis' in window) && window.speechSynthesis.speaking;
+    if (audioSoi || puheSoi) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       const ctx = new Ctx();
+      vihellysCtx = ctx;
+
       const kappaleet = [
         // Ukko Nooa
         [
