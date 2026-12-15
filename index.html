@@ -3691,7 +3691,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
   }
 
-    document.addEventListener('click', e => {
+      document.addEventListener('click', e => {
     const kohde = e.target.closest('button, a');
     if (!kohde || bottiPiilotettu) return;
     const id = kohde.id || '';
@@ -3708,18 +3708,34 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       lause = 'Komiasti loistaa, ei oo yhtää pimiää.';
     } else if (txt.includes('Piirintie 11 -kuvat')) {
       lause = 'Täälä on palio katteltavaa, kato ny rauhas ympärilles.';
+    } else if (oc.includes('yhteysModal') && oc.includes("add('avoin')")) {
+      lause = 'Nyttä sää täytät lomakkehen tarkasti.';
     }
     if (lause) {
       setTimeout(() => {
         naytaPuhekupla(lause, 3400);
         puhuBottina(lause);
-      }, 180);
+      }, 220);
     }
   }, true);
+
+  let viimePoistumisAika = 0;
+  document.addEventListener('mouseout', e => {
+    if (bottiPiilotettu || e.relatedTarget) return;
+    const nytMs = Date.now();
+    if (nytMs - viimePoistumisAika < 15000) return;
+    if (e.clientY <= 0 || e.clientX <= 0 || e.clientX >= window.innerWidth || e.clientY >= window.innerHeight) {
+      viimePoistumisAika = nytMs;
+      const lause = 'et sää mihkää lähe';
+      naytaPuhekupla(lause, 3000);
+      puhuBottina(lause);
+    }
+  });
 })();
 </script>
 </body>
 </html>
+
 
 
 
