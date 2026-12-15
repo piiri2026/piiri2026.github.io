@@ -3707,7 +3707,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
   }
 
-      document.addEventListener('click', e => {
+        document.addEventListener('click', e => {
     const kohde = e.target.closest('button, a');
     if (!kohde || bottiPiilotettu) return;
     const id = kohde.id || '';
@@ -3726,6 +3726,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       lause = 'Täälä on palio katteltavaa, kato ny rauhas ympärilles.';
     } else if (oc.includes('yhteysModal') && oc.includes("add('avoin')")) {
       lause = 'Nyttä sää täytät lomakkehen tarkasti.';
+    } else if (oc.includes('avaaHenkValikko') && (typeof henkAvattu === 'undefined' || !henkAvattu)) {
+      lause = 'Sää oot ku vasikka uures veräjäs, ku nuon tarkasti kattelet.';
     }
     if (lause) {
       setTimeout(() => {
@@ -3742,7 +3744,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     if (nytMs - viimePoistumisAika < 15000) return;
     if (e.clientY <= 0 || e.clientX <= 0 || e.clientX >= window.innerWidth || e.clientY >= window.innerHeight) {
       viimePoistumisAika = nytMs;
-      const lause = 'et sää mihkää lähe';
+      const lause = 'ei ny läheretä viälä mihkää';
       naytaPuhekupla(lause, 3000);
       puhuBottina(lause);
     }
@@ -3751,6 +3753,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 </script>
 </body>
 </html>
+
 
 
 
