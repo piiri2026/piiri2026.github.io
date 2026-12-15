@@ -3816,7 +3816,6 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     });
   }
 
-  // 1. Punainen tonttulakki antennin tilalle (#pbPaa-ryhmään)
   const svgNs = pbPaa.namespaceURI || ('http://' + 'www.w3.org' + '/2000/svg');
   const teeSvg = (tagi, attr) => {
     const el = document.createElementNS(svgNs, tagi);
@@ -3840,25 +3839,14 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     'stroke-linejoin': 'round'
   }));
   lakki.appendChild(teeSvg('rect', {
-    x: '16',
-    y: '19',
-    width: '68',
-    height: '9',
-    rx: '4.5',
-    fill: '#f8fafc',
-    stroke: '#cbd5e1',
-    'stroke-width': '1.2'
+    x: '16', y: '19', width: '68', height: '9', rx: '4.5',
+    fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': '1.2'
   }));
   lakki.appendChild(teeSvg('circle', {
-    cx: '90',
-    cy: '25',
-    r: '5.5',
-    fill: '#f8fafc',
-    stroke: '#cbd5e1',
-    'stroke-width': '1.2'
+    cx: '90', cy: '25', r: '5.5',
+    fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': '1.2'
   }));
   pbPaa.appendChild(lakki);
-
   function onkoVapaa() {
     if (jouluPiilotettu || getComputedStyle(nappi).display === 'none') return false;
     if (ikkuna && getComputedStyle(ikkuna).display === 'flex') return false;
@@ -3902,15 +3890,14 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     } catch (e) {}
   }
 
-  // 2. Joulukysymykset
   const jouluKysymykset = [
-    'Ookko sää ollu kiltisti?',
-    'Onko tonttuja näkyny tai jäläkiä lumis?',
-    'Oottako te jo päässy kinkun kimppuhun?',
-    'Mistä metästä te näin komian kuusen löysittä?',
-    'Onko siälä teirän perällä yhtää lunta maas?',
-    'Käyttäkö te aattona hautausmaalla viämäs kynttilöitä?',
-    'Teittäkö te laatikot itte vai hainko kaupasta valamiina?'
+    { kupla: 'Ookko sää ollu kiltisti?', puhe: 'Ookko sää ollu kiltisti?' },
+    { kupla: 'Onko tonttuja näkyny tai jäläkiä lumis?', puhe: 'Onko tonttuja näkyny tai jälkiä lumessa?' },
+    { kupla: 'Oottako te jo päässy kinkun kimppuhun?', puhe: 'Oottako te jo päässy kinkun kimppuun?' },
+    { kupla: 'Mistä metästä te näin komian kuusen löysittä?', puhe: 'Mistä metästä te näin komian kuusen löysittä?' },
+    { kupla: 'Onko siälä teirän perällä yhtää lunta maas?', puhe: 'Onko siellä teirän perällä yhtään lunta maassa?' },
+    { kupla: 'Käyttäkö te aattona hautausmaalla viämäs kynttilöitä?', puhe: 'Käyttäkö te aattona hautausmaalla viemässä kynttilöitä?' },
+    { kupla: 'Teittäkö te laatikot itte vai hainko kaupasta valamiina?', puhe: 'Teittäkö te laatikot itte vai haitteko kaupasta valmiina?' }
   ];
   let kysymysJono = [];
   function seuraavaJouluKysymys() {
@@ -3924,7 +3911,6 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     return kysymysJono.pop();
   }
 
-  // 3. Kulkuset-vihellys (Web Audio) & Joulupukin tervehdys
   function vihellaKulkuset() {
     if (!kayttajaKlikannut || !jouluAaniPaalla) return;
     try {
@@ -3974,8 +3960,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     jouluVuoro++;
     if (mod === 0) {
       const k = seuraavaJouluKysymys();
-      naytaJouluKupla(k, 4500);
-      puhuJoulu(k, 1.24, 1.04);
+      naytaJouluKupla(k.kupla, 4500);
+      puhuJoulu(k.puhe, 1.24, 1.04);
     } else if (mod === 1) {
       naytaJouluKupla('🎅 Hou, hou, hou! Hyvää joulua Piiriltä!', 4500);
       puhuJoulu('Hou, hou, hou! Hyvää joulua, Piiriltää.', 0.65, 0.86);
@@ -3985,7 +3971,6 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
   }, 5000);
 
-  // 4. Kevyt lumisade vain etusivulla (#etusivuNakyma näkyvissä)
   const canvas = document.createElement('canvas');
   canvas.id = 'piiriLumisade';
   canvas.setAttribute('aria-hidden', 'true');
@@ -4036,7 +4021,6 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   }
   requestAnimationFrame(piirraLumi);
 })();
-
 </script>
 
 
