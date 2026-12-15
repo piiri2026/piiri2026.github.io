@@ -3744,7 +3744,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     if (nytMs - viimePoistumisAika < 15000) return;
     if (e.clientY <= 0 || e.clientX <= 0 || e.clientX >= window.innerWidth || e.clientY >= window.innerHeight) {
       viimePoistumisAika = nytMs;
-      const lause = 'ei ny lähereetä viäälä mihkää';
+      const lause = 'ei ny lähereetä vieelä mihkää';
       naytaPuhekupla(lause, 3000);
       puhuBottina(lause);
     }
