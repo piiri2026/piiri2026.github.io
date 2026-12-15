@@ -3789,16 +3789,45 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
   // 1. Punainen tonttulakki antennin tilalle (#pbPaa-ryhmään)
   const svgNs = 'http://w3.org';
+  const teeSvg = (tagi, attr) => {
+    const el = document.createElementNS(svgNs, tagi);
+    Object.entries(attr).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
+  };
+
   const antenniViiva = pbPaa.querySelector('line[y2="8"]');
   if (antenniViiva) antenniViiva.style.display = 'none';
   if (pbAntenni) pbAntenni.style.display = 'none';
 
-  const lakki = document.createElementNS(svgNs, 'g');
-  lakki.setAttribute('id', 'pbTonttulakki');
-  lakki.innerHTML =
-    '<path d="M 19 25 Q 48 -14 82 14 Q 88 19 90 25 Q 74 22 68 18 Q 48 16 21 25 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.8" stroke-linejoin="round"/>' +
-    '<rect x="16" y="19" width="68" height="9" rx="4.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>' +
-    '<circle cx="90" cy="25" r="5.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>';
+  const vanhaLakki = document.getElementById('pbTonttulakki');
+  if (vanhaLakki) vanhaLakki.remove();
+
+  const lakki = teeSvg('g', { id: 'pbTonttulakki' });
+  lakki.appendChild(teeSvg('path', {
+    d: 'M 19 25 Q 48 -14 82 14 Q 88 19 90 25 Q 74 22 68 18 Q 48 16 21 25 Z',
+    fill: '#dc2626',
+    stroke: '#991b1b',
+    'stroke-width': '1.8',
+    'stroke-linejoin': 'round'
+  }));
+  lakki.appendChild(teeSvg('rect', {
+    x: '16',
+    y: '19',
+    width: '68',
+    height: '9',
+    rx: '4.5',
+    fill: '#f8fafc',
+    stroke: '#cbd5e1',
+    'stroke-width': '1.2'
+  }));
+  lakki.appendChild(teeSvg('circle', {
+    cx: '90',
+    cy: '25',
+    r: '5.5',
+    fill: '#f8fafc',
+    stroke: '#cbd5e1',
+    'stroke-width': '1.2'
+  }));
   pbPaa.appendChild(lakki);
 
   function lopetaJouluAani() {
@@ -3811,7 +3840,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
   }
 
-  function naytaJouluKupla(teksti, kestoMs = 4200) {
+  function naytaJouluKupla(teksti, kestoMs = 4500) {
     if (jouluPiilotettu || getComputedStyle(nappi).display === 'none') return;
     let kupla = document.getElementById('pbPuhekupla');
     if (!kupla) {
@@ -3928,7 +3957,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
   }
 
-  setTimeout(suoritaJouluHetki, 14000);
+  setTimeout(suoritaJouluHetki, 5000);
   setInterval(suoritaJouluHetki, 48000);
 
   // 4. Kevyt lumisade vain etusivulla (#etusivuNakyma näkyvissä)
