@@ -2993,10 +2993,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
   let puhePaalla = true;
   let tervehditty = false;
-    const vitsit = [
-    'Miksi pohojalaanen vei tikkaat Piirin vanhalle vesitornille? No jotta näkis vähän pitemmälle ku naapuri!',
-    'Kaks pohojalaasta katto iltavalaistua kaarisiltaa. Toinen tuumas: ”Komia on.” Toinen vastas tunnin päästä: ”Elä ny liikaa kehu.”',
-    'Mitä Nyyrikki-orava sano ku näki turistin kartta väärin päin? ”Tuata noin, Kyrkösjärvi on tuolla päin, elä mee suolle.”',
+      const vitsit = [
     'Erähän hevoosmiähen kärryt olivat juuttunehet rattahista lujasti savehen. Miäs kiskoo minkä jaksoo rattahan puolista ja hopuutti samalla hevostansa. Hevoonen ei juuri piitannut kohoavatko rattahat savesta vai ei. Lopuulta miäs kilijasoo ajokilleen: -” Verä ny, hyvä ihminen, sinäki!”',
     'Bändi oli ollu keikalla Seinäjoella. Kostean illan jälkehen se konttas junanraralla kohti pohojoosta. Kitaristi tuumas: – ” Kyllon jyrkät portahat!” Siihen totees rumpali: -” .. ja matalat kaitehet!” Basisti antoo toivoo muille: .”Pojaat, ei härän päivää, valoosta päätellen hissi on jo tulos!”',
     'Suutarin poika totes muille oppilaalle: – Tottakai mää tierän, notta maapallo on pyöriä. Muutoonhan nua kengänkannat ei kuluusi vinohon.',
@@ -3004,6 +3001,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     'Kaks miestä kulki pikkutunneilla melkoisessa laitamyötäisessä kotiin Härmän Häjyystä (pubi). – Ei kuule ilimaasta kenellekään, missä moomma ollu, sammalteli toinen. – Hik. Mutta kai sää sentähän mulle voit sen kertoo, totesi kaveri.',
     'Kiinteistön omistaja pohojalaaselle vuokralaiselle: – ”Voitteko todistaa kellarin olevan liian kostea? – ”No johannyt toki. Laitoon sinne eilen rotanloukun ja ny siihen oli uinu särki.”'
   ];
+
 
 
   function puhu(teksti) {
@@ -3163,30 +3161,51 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   let hiljaisuusAjastin = null;
   let tylsaVuoro = 0;
 
-  function vihella() {
+    function vihella() {
     if (!puhePaalla) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       const ctx = new Ctx();
-      const nuotit = [880, 1046.5, 1174.7, 1318.5];
-      nuotit.forEach((hz, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        const t = ctx.currentTime + i * 0.19;
-        osc.frequency.setValueAtTime(hz, t);
-        osc.frequency.exponentialRampToValueAtTime(hz * 1.03, t + 0.14);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.07, t + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + 0.18);
+      // [taajuus Hz, kesto iskuina] — Ukko Nooa
+      const melodia = [
+        [523.25, 1], [523.25, 1], [523.25, 1], [659.25, 1],
+        [587.33, 1], [587.33, 1], [587.33, 1], [698.46, 1],
+        [659.25, 1], [659.25, 1], [587.33, 1], [587.33, 1],
+        [523.25, 3], [0, 0.6],
+        [659.25, 1], [659.25, 1], [659.25, 1], [659.25, 1],
+        [783.99, 2], [698.46, 2],
+        [587.33, 1], [587.33, 1], [587.33, 1], [587.33, 1],
+        [698.46, 2], [659.25, 2],
+        [523.25, 1], [523.25, 1], [523.25, 1], [659.25, 1],
+        [587.33, 1], [587.33, 1], [587.33, 1], [698.46, 1],
+        [659.25, 1], [659.25, 1], [587.33, 1], [587.33, 1],
+        [523.25, 3]
+      ];
+      const isku = 0.26;
+      let t = ctx.currentTime + 0.05;
+      melodia.forEach(([hz, kesto]) => {
+        const sek = kesto * isku;
+        if (hz > 0) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(hz * 0.985, t);
+          osc.frequency.exponentialRampToValueAtTime(hz, t + 0.04);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.075, t + 0.03);
+          gain.gain.setValueAtTime(0.065, Math.max(t + 0.04, t + sek - 0.04));
+          gain.gain.exponentialRampToValueAtTime(0.001, t + sek - 0.01);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + sek);
+        }
+        t += sek;
       });
     } catch (e) {}
   }
+
 
   function nollaaHiljaisuus() {
     clearTimeout(hiljaisuusAjastin);
@@ -3295,17 +3314,23 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const BOTTIPOLKU = 'https://' + 'piiri-botti.markus-pellonpaa.workers' + '.dev/';
   lomake.addEventListener('submit', async e => {
     e.preventDefault();
-    const teksti = syote.value.trim();
+        const teksti = syote.value.trim();
     if (!teksti) return;
     syote.value = '';
     lisaaViesti(teksti.replace(/</g, '&lt;'), 'mina');
-        const pyytaaVitsia = /(vitsi|naura|hauska)/i.test(teksti);
-    const pyytaaLisaa = window.viimeksiOliVitsi && /(lisää|toinen|vielä|uusi|seuraava|jatka)/i.test(teksti);
+    const pyytaaVitsia = /(vitsi|naura|hauska)/i.test(teksti);
+    const pyytaaLisaa = window.viimeksiOliVitsi && /(lisää|toinen|vielä|uusi|\buus\b|seuraava|jatka|we want more|\bmore\b)/i.test(teksti);
     if (pyytaaVitsia || pyytaaLisaa) {
       window.viimeksiOliVitsi = true;
-      window.vitsiIndeksi = window.vitsiIndeksi || 0;
-      if (window.vitsiIndeksi < vitsit.length) {
-        const omaVitsi = vitsit[window.vitsiIndeksi++];
+      if (!window.vitsiJono) {
+        window.vitsiJono = vitsit.slice();
+        for (let i = window.vitsiJono.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [window.vitsiJono[i], window.vitsiJono[j]] = [window.vitsiJono[j], window.vitsiJono[i]];
+        }
+      }
+      if (window.vitsiJono.length > 0) {
+        const omaVitsi = window.vitsiJono.pop();
         setTimeout(() => lisaaViesti(omaVitsi, 'botti'), 180);
         return;
       }
@@ -3314,6 +3339,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
 
     try {
+
       const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (1928, Axel Mörne). Piirin kirkko (vihitty 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km).';
       const r = await fetch(BOTTIPOLKU, {
         method: 'POST',
