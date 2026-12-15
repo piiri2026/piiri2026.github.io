@@ -3239,21 +3239,18 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     puhuBottina(lause);
   };
 
-  let visaKommentoitu = false;
+    let visaKommentoitu = false;
   setInterval(() => {
-    const alue = document.querySelector('#piiriVisaModal, #visaModal, .visa-tulos, #visaTulos');
-    if (!alue || alue.offsetParent === null) {
+    const teksti = (document.body.innerText || '').replace(/\s+/g, ' ');
+    const loppu = /(pelaa uudelleen|aloita alusta|uusi visa|kokeile uudelleen|lopputulos)/i.test(teksti);
+    if (!loppu) {
       visaKommentoitu = false;
       return;
     }
-    const teksti = (alue.innerText || '').replace(/\s+/g, ' ');
-    const loppu = /(pelaa uudelleen|aloita alusta|lopputulos|tulos|sait\s+\d)/i.test(teksti);
-    const osuma = teksti.match(/(\d+)\s*\/\s*(\d+)/);
-    if (!loppu || !osuma) {
-      visaKommentoitu = false;
-      return;
-    }
-    if (visaKommentoitu) return;
+    const osuma = teksti.match(/(?:sait|tulos|pisteet|pistettä|oikein)[^0-9]{0,25}(\d+)\s*\/\s*(\d+)/i)
+      || teksti.match(/(\d+)\s*\/\s*(\d+)\s*(?:oikein|pistettä|piste)/i);
+    if (!osuma || visaKommentoitu) return;
+
     const pisteet = parseInt(osuma[1], 10);
     const maksimi = parseInt(osuma[2], 10);
     if (maksimi < 3 || maksimi > 25 || pisteet > maksimi) return;
@@ -3270,6 +3267,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     };
     setTimeout(() => odotaJaSano(0), 500);
   }, 500);
+
 
 
   nappi.style.transition = 'transform 1.2s ease-in-out';
