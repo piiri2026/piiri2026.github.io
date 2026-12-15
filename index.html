@@ -2995,7 +2995,28 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 </script>
 <script data-goatcounter="https://piiri2026.goatcounter.com/count"
         async src="https://zgo.at"></script>
-<button type="button" id="piiriBottiNappi" aria-label="Avaa Piiri-Botti" title="Piiri-Botti"><img src="piiri_botti.png?v=2" alt="Piiri-Botti"></button>
+<button type="button" id="piiriBottiNappi" aria-label="Avaa Piiri-Botti" title="Piiri-Botti">
+  <svg id="pbSvg" viewBox="0 0 100 100" width="100%" height="100%" style="overflow:visible;filter:drop-shadow(0 4px 10px rgba(0,0,0,.65))">
+    <g id="pbPaa" style="transform-origin:50px 54px;transition:transform .14s ease-out">
+      <line x1="50" y1="19" x2="50" y2="8" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+      <circle id="pbAntenni" cx="50" cy="7" r="5" fill="#38bdf8"/>
+      <rect x="12" y="42" width="8" height="22" rx="4" fill="#94a3b8"/>
+      <rect x="80" y="42" width="8" height="22" rx="4" fill="#94a3b8"/>
+      <rect x="18" y="19" width="64" height="62" rx="26" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2.5"/>
+      <rect x="26" y="31" width="48" height="32" rx="13" fill="#0f172a"/>
+      <g id="pbSilmat">
+        <circle cx="39" cy="46" r="6.5" fill="#38bdf8" opacity=".28"/>
+        <circle cx="61" cy="46" r="6.5" fill="#38bdf8" opacity=".28"/>
+        <circle id="pbPupilliV" cx="39" cy="46" r="4.6" fill="#7dd3fc"/>
+        <circle id="pbPupilliO" cx="61" cy="46" r="4.6" fill="#7dd3fc"/>
+        <rect id="pbLuomiV" x="31" y="38" width="16" height="0" rx="3" fill="#0f172a"/>
+        <rect id="pbLuomiO" x="53" y="38" width="16" height="0" rx="3" fill="#0f172a"/>
+      </g>
+      <path id="pbSuu" d="M 41 70 Q 50 75 59 70" fill="none" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+  </svg>
+</button>
+
 <div id="piiriBottiIkkuna" aria-label="Piiri-Botti">
   <div class="pb-yla">
     <span>🤖 Piiri-Botti</span>
@@ -3493,19 +3514,81 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     } catch (err) {}
         lisaaViesti(vastaa(teksti), 'botti');
   });
-  const bottiImg = nappi.querySelector('img');
-  if (bottiImg) {
-    window.addEventListener('mousemove', e => {
-      if (ikkuna.style.display === 'flex') return;
-      const r = nappi.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(240, window.innerWidth / 2);
-      const dy = (e.clientY - (r.top + r.height / 2)) / Math.max(240, window.innerHeight / 2);
-      const kallistus = Math.max(-14, Math.min(14, dx * 16));
-      const siirtoX = Math.max(-4, Math.min(4, dx * 5));
-      const siirtoY = Math.max(-3, Math.min(3, dy * 4));
-      bottiImg.style.transform = `translate(${siirtoX.toFixed(1)}px, ${siirtoY.toFixed(1)}px) rotate(${kallistus.toFixed(1)}deg)`;
-    }, { passive: true });
+    const pbPaa = document.getElementById('pbPaa');
+  const pbPupilliV = document.getElementById('pbPupilliV');
+  const pbPupilliO = document.getElementById('pbPupilliO');
+  const pbLuomiV = document.getElementById('pbLuomiV');
+  const pbLuomiO = document.getElementById('pbLuomiO');
+  const pbSuu = document.getElementById('pbSuu');
+  const pbAntenni = document.getElementById('pbAntenni');
+  let pbIlmeAjastin = null;
+
+  function asetaBottiIlme(ilme, kestoMs = 0) {
+    if (!pbSuu || !pbPupilliV || !pbPupilliO || !pbAntenni) return;
+    clearTimeout(pbIlmeAjastin);
+    if (ilme === 'miettiva') {
+      pbSuu.setAttribute('d', 'M 42 71 L 58 69');
+      pbPupilliV.setAttribute('r', '4.2');
+      pbPupilliO.setAttribute('r', '4.2');
+      pbPupilliV.setAttribute('cy', '42');
+      pbPupilliO.setAttribute('cy', '42');
+      pbAntenni.setAttribute('fill', '#facc15');
+    } else if (ilme === 'iloinen') {
+      pbSuu.setAttribute('d', 'M 38 68 Q 50 79 62 68');
+      pbPupilliV.setAttribute('r', '5.2');
+      pbPupilliO.setAttribute('r', '5.2');
+      pbPupilliV.setAttribute('cy', '45');
+      pbPupilliO.setAttribute('cy', '45');
+      pbAntenni.setAttribute('fill', '#4ade80');
+    } else if (ilme === 'hammastynyt') {
+      pbSuu.setAttribute('d', 'M 46 71 A 4 4 0 1 0 54 71 A 4 4 0 1 0 46 71');
+      pbPupilliV.setAttribute('r', '6');
+      pbPupilliO.setAttribute('r', '6');
+      pbPupilliV.setAttribute('cy', '46');
+      pbPupilliO.setAttribute('cy', '46');
+      pbAntenni.setAttribute('fill', '#f472b6');
+    } else {
+      pbSuu.setAttribute('d', 'M 41 70 Q 50 75 59 70');
+      pbPupilliV.setAttribute('r', '4.6');
+      pbPupilliO.setAttribute('r', '4.6');
+      pbPupilliV.setAttribute('cy', '46');
+      pbPupilliO.setAttribute('cy', '46');
+      pbAntenni.setAttribute('fill', '#38bdf8');
+    }
+    if (kestoMs > 0) {
+      pbIlmeAjastin = setTimeout(() => asetaBottiIlme('normaali'), kestoMs);
+    }
   }
+
+  window.addEventListener('mousemove', e => {
+    if (!pbPaa || !pbPupilliV || !pbPupilliO) return;
+    const r = nappi.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    const matka = Math.hypot(dx, dy) || 1;
+    const voima = Math.min(1, matka / 180);
+    const px = (dx / matka) * 4.2 * voima;
+    const py = (dy / matka) * 3.4 * voima;
+    pbPupilliV.setAttribute('cx', (39 + px).toFixed(2));
+    pbPupilliV.setAttribute('cy', (46 + py).toFixed(2));
+    pbPupilliO.setAttribute('cx', (61 + px).toFixed(2));
+    pbPupilliO.setAttribute('cy', (46 + py).toFixed(2));
+    const kallistus = Math.max(-12, Math.min(12, (dx / Math.max(180, window.innerWidth / 3)) * 12));
+    pbPaa.style.transform = `translate(${(px * 0.65).toFixed(1)}px, ${(py * 0.5).toFixed(1)}px) rotate(${kallistus.toFixed(1)}deg)`;
+  }, { passive: true });
+
+  setInterval(() => {
+    if (!pbLuomiV || !pbLuomiO) return;
+    pbLuomiV.setAttribute('height', '16');
+    pbLuomiO.setAttribute('height', '16');
+    setTimeout(() => {
+      pbLuomiV.setAttribute('height', '0');
+      pbLuomiO.setAttribute('height', '0');
+    }, 140);
+  }, 4200);
+
+  lomake.addEventListener('submit', () => asetaBottiIlme('miettiva', 3500));
+
 
   const yhteysModal = document.getElementById('yhteysModal');
   const yhteysIkkuna = yhteysModal ? yhteysModal.querySelector('.ikkuna') : null;
