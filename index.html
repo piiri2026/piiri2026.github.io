@@ -2683,11 +2683,18 @@ aloitaTaustaKierto();
 // 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
 const uudetTiedot = [
   {
+    pvm: '2026-12-15',
+    teksti: '🤖 Uusi toiminto: Piiri-Botti – eteläpohjalainen opas',
+    salattu: false,
+    toiminto: () => { const b = document.getElementById('piiriBottiNappi'); if (b) b.click(); }
+  },
+  {
     pvm: '2026-12-13',
     teksti: '🧠 Uusi osio: Juonnettu Piiri-visa (Alle 18 v & Yli 18 v)',
     salattu: false,
     toiminto: () => { avaaSivu('tekemista'); setTimeout(() => avaaPiiriVisa(), 80); }
   },
+
   {
     pvm: '2026-12-13',
     teksti: '🌓 Uusi toiminto: Päivä vs. Ilta -kuvavertailuliukuri',
@@ -3317,6 +3324,59 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
+
+      const suomi = window.speechSynthesis.getVoices().find(a => a.lang && a.lang.toLowerCase().startsWith('fi'));
+      if (suomi) u.voice = suomi;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  let isoKuvaLaskuri = 0;
+  let kuvaKommenttiVuoro = 0;
+  let viimeLbKuva = '';
+  let kurkistusAjastin = null;
+
+  function kurkistaJaKommentoiKuva() {
+    const lause = kuvaKommenttiVuoro % 2 === 0
+      ? 'tää on maharottoman hieno kuva'
+      : 'tää on mun lemppari kuva';
+    kuvaKommenttiVuoro++;
+
+    const vanhaNappiZ = nappi.style.zIndex;
+    const vanhaNappiDisplay = nappi.style.display;
+    nappi.style.zIndex = '10050';
+    nappi.style.display = 'flex';
+
+    naytaPuhekupla(lause, 3400);
+    const kupla = document.getElementById('pbPuhekupla');
+    if (kupla) kupla.style.zIndex = '10051';
+    puhuBottina(lause);
+
+    clearTimeout(kurkistusAjastin);
+    kurkistusAjastin = setTimeout(() => {
+      nappi.style.zIndex = vanhaNappiZ;
+      nappi.style.display = vanhaNappiDisplay;
+      if (kupla) kupla.style.zIndex = '992';
+    }, 3500);
+  }
+
+  setInterval(() => {
+    const lb = document.getElementById('lightboxModal');
+    const auki = lb && getComputedStyle(lb).display !== 'none';
+    if (!auki) {
+      viimeLbKuva = '';
+      return;
+    }
+    const lbImg = lb.querySelector('img');
+    const src = lbImg ? (lbImg.getAttribute('src') || '') : '';
+    if (!src || src === viimeLbKuva) return;
+    viimeLbKuva = src;
+    isoKuvaLaskuri++;
+    if (isoKuvaLaskuri % 10 === 0) {
+      setTimeout(kurkistaJaKommentoiKuva, 450);
+    }
+  }, 300);
+  window.bottiKommentoiVisa = function(pisteet, maksimi) {
+
 
   window.bottiKommentoiVisa = function(pisteet, maksimi) {
     const rajaHyva = Math.max(3, Math.ceil((maksimi || 5) * 0.8));
