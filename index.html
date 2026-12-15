@@ -308,6 +308,9 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
 .pb-ala button{background:#b49b82;border:none;border-radius:8px;color:#11161d;font-weight:700;padding:0 12px;cursor:pointer}
 @media(max-width:900px){#piiriBottiNappi{right:12px;bottom:12px;width:46px;height:46px}#piiriBottiIkkuna{right:12px;bottom:64px}}
 
+#pbPuhekupla{position:fixed;right:20px;bottom:102px;z-index:992;max-width:250px;background:#f8fafc;color:#11161d;padding:10px 14px;border-radius:16px;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;font-size:.88rem;font-weight:700;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.45);display:none;pointer-events:none}
+#pbPuhekupla::after{content:"";position:absolute;right:24px;bottom:-9px;border-width:9px 8px 0;border-style:solid;border-color:#f8fafc transparent transparent}
+@media(max-width:900px){#pbPuhekupla{right:12px;bottom:68px;max-width:210px;font-size:.82rem}#pbPuhekupla::after{right:14px}}
 
 
 </style>
@@ -3197,50 +3200,77 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   syote.addEventListener('input', nollaaHiljaisuus);
   lomake.addEventListener('submit', nollaaHiljaisuus);
 
+    let puhekuplaAjastin = null;
+  function naytaPuhekupla(teksti, kestoMs = 3000) {
+    let kupla = document.getElementById('pbPuhekupla');
+    if (!kupla) {
+      kupla = document.createElement('div');
+      kupla.id = 'pbPuhekupla';
+      document.body.appendChild(kupla);
+    }
+    kupla.textContent = teksti;
+    kupla.style.display = 'block';
+    clearTimeout(puhekuplaAjastin);
+    puhekuplaAjastin = setTimeout(() => {
+      kupla.style.display = 'none';
+    }, kestoMs);
+  }
+
+  function puhuBottina(teksti) {
+    if (!puhePaalla || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(teksti);
+      u.lang = 'fi-FI';
+      u.pitch = 1.28;
+      u.rate = 1.06;
+      const suomi = window.speechSynthesis.getVoices().find(a => a.lang && a.lang.toLowerCase().startsWith('fi'));
+      if (suomi) u.voice = suomi;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
   window.bottiKommentoiVisa = function(pisteet, maksimi) {
-    if (!puhePaalla) return;
     const rajaHyva = Math.max(3, Math.ceil((maksimi || 5) * 0.8));
     let lause = 'Kyllä määkin saisin paremman tuloksen';
     if (pisteet < 2) lause = 'Et ole penaalin terävin kynä';
     else if (pisteet >= rajaHyva) lause = 'Terävä kuin pohojolaanen puukko';
-    puhu(lause);
+    naytaPuhekupla(lause, 3000);
+    puhuBottina(lause);
   };
 
-    let viimeVisaTulos = '';
+  let visaKommentoitu = false;
   setInterval(() => {
-    const alue = document.querySelector('#piiriVisaModal, #visaModal, .visa-tulos, #visaTulos') || document.body;
+    const alue = document.querySelector('#piiriVisaModal, #visaModal, .visa-tulos, #visaTulos');
+    if (!alue || alue.offsetParent === null) {
+      visaKommentoitu = false;
+      return;
+    }
     const teksti = (alue.innerText || '').replace(/\s+/g, ' ');
-    if (!/(visa|oikein|piste)/i.test(teksti)) {
-      viimeVisaTulos = '';
-      return;
-    }
+    const loppu = /(pelaa uudelleen|aloita alusta|lopputulos|tulos|sait\s+\d)/i.test(teksti);
     const osuma = teksti.match(/(\d+)\s*\/\s*(\d+)/);
-    if (!osuma) {
-      viimeVisaTulos = '';
+    if (!loppu || !osuma) {
+      visaKommentoitu = false;
       return;
     }
+    if (visaKommentoitu) return;
     const pisteet = parseInt(osuma[1], 10);
     const maksimi = parseInt(osuma[2], 10);
     if (maksimi < 3 || maksimi > 25 || pisteet > maksimi) return;
+    visaKommentoitu = true;
 
-    const avain = pisteet + '/' + maksimi;
-    if (avain === viimeVisaTulos) return;
-    viimeVisaTulos = avain;
-
-    let sanottu = false;
-    const sanoKunHiljaista = (yritys = 0) => {
-      if (sanottu) return;
+    const odotaJaSano = (yritys = 0) => {
       const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
       const puheSoi = ('speechSynthesis' in window) && window.speechSynthesis.speaking;
       if ((audioSoi || puheSoi) && yritys < 40) {
-        setTimeout(() => sanoKunHiljaista(yritys + 1), 400);
+        setTimeout(() => odotaJaSano(yritys + 1), 400);
         return;
       }
-      sanottu = true;
-      window.bottiKommentoiVisa(pisteet, maksimi);
+      setTimeout(() => window.bottiKommentoiVisa(pisteet, maksimi), 1800);
     };
-    setTimeout(() => sanoKunHiljaista(0), 600);
+    setTimeout(() => odotaJaSano(0), 500);
   }, 500);
+
 
   nappi.style.transition = 'transform 1.2s ease-in-out';
   setInterval(() => {
