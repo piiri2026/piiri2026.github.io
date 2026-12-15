@@ -4026,20 +4026,34 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 <script>
 (() => {
   if (Date.now() >= new Date('2027-02-01T00:00:00').getTime()) return;
-  const nappi = document.getElementById('piiriBottiNappi');
-  const mykistaBtn = document.getElementById('pbMykista');
-  const etusivu = document.getElementById('etusivuNakyma');
-  const ns = nappi?.querySelector('svg')?.namespaceURI || ('http://' + 'www.w3.org' + '/2000/svg');
-  const tee = (t, a) => {
-    const el = document.createElementNS(ns, t);
-    Object.entries(a).forEach(([k, v]) => el.setAttribute(k, v));
-    return el;
-  };
 
-  let aaniOk = true;
+  const nappi = document.getElementById('piiriBottiNappi');
+  const ikkuna = document.getElementById('piiriBottiIkkuna');
+  const pbPaa = document.getElementById('pbPaa');
+  const pbAntenni = document.getElementById('pbAntenni');
+  const mykistaBtn = document.getElementById('pbMykista');
+  const piilotaBtn = document.getElementById('pbPiilotaKuva');
+  const pbLomake = document.getElementById('pbLomake');
+  const etusivu = document.getElementById('etusivuNakyma');
+  if (!nappi || !pbPaa) return;
+
+  const MIN_VALI_MS = 45000;
+  let jouluAaniPaalla = true;
+  let jouluPiilotettu = false;
+  let jouluKuplaAjastin = null;
+  let jouluAudioCtx = null;
   let hyrailyCtx = null;
-  let tiputettu = false;
-  let palautusAjastin = null;
+  let kayttajaKlikannut = false;
+  let viimeToimintoMs = Date.now();
+
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => {
+    window.addEventListener(ev, () => {
+      kayttajaKlikannut = true;
+      if (jouluAudioCtx && jouluAudioCtx.state === 'suspended') {
+        jouluAudioCtx.resume().catch(() => {});
+      }
+    }, { once: true, passive: true });
+  });
 
   function pysaytaHyraily() {
     if (hyrailyCtx) {
@@ -4048,14 +4062,194 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
   }
 
+  function hiljennaJoulu(nollaaAjastin = true) {
+    clearTimeout(jouluKuplaAjastin);
+    const kupla = document.getElementById('pbPuhekupla');
+    if (kupla && kupla.dataset.joulu === '1') {
+      kupla.style.display = 'none';
+      delete kupla.dataset.joulu;
+    }
+    if (jouluAudioCtx) {
+      try { jouluAudioCtx.close(); } catch (e) {}
+      jouluAudioCtx = null;
+    }
+    pysaytaHyraily();
+    if (nollaaAjastin) viimeToimintoMs = Date.now();
+  }
+
+  nappi.addEventListener('click', () => hiljennaJoulu(true), true);
+  if (pbLomake) pbLomake.addEventListener('submit', () => hiljennaJoulu(true), true);
+
   if (mykistaBtn) {
     mykistaBtn.addEventListener('click', () => {
       setTimeout(() => {
-        aaniOk = (mykistaBtn.textContent || '').includes('🔊');
-        if (!aaniOk) pysaytaHyraily();
+        jouluAaniPaalla = (mykistaBtn.textContent || '').includes('🔊');
+        if (!jouluAaniPaalla) hiljennaJoulu(false);
       }, 20);
     });
   }
+  if (piilotaBtn) {
+    piilotaBtn.addEventListener('click', () => {
+      jouluPiilotettu = true;
+      hiljennaJoulu(false);
+    });
+  }
+
+  const svgNs = pbPaa.namespaceURI || ('http://' + 'www.w3.org' + '/2000/svg');
+  const teeSvg = (tagi, attr) => {
+    const el = document.createElementNS(svgNs, tagi);
+    Object.entries(attr).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
+  };
+
+  const antenniViiva = pbPaa.querySelector('line[y2="8"]');
+  if (antenniViiva) antenniViiva.style.display = 'none';
+  if (pbAntenni) pbAntenni.style.display = 'none';
+
+  const vanhaLakki = document.getElementById('pbTonttulakki');
+  if (vanhaLakki) vanhaLakki.remove();
+
+  const lakki = teeSvg('g', { id: 'pbTonttulakki' });
+  lakki.appendChild(teeSvg('path', {
+    d: 'M 19 25 Q 48 -14 82 14 Q 88 19 90 25 Q 74 22 68 18 Q 48 16 21 25 Z',
+    fill: '#dc2626', stroke: '#991b1b', 'stroke-width': '1.8', 'stroke-linejoin': 'round'
+  }));
+  lakki.appendChild(teeSvg('rect', {
+    x: '16', y: '19', width: '68', height: '9', rx: '4.5',
+    fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': '1.2'
+  }));
+  lakki.appendChild(teeSvg('circle', {
+    cx: '90', cy: '25', r: '5.5',
+    fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': '1.2'
+  }));
+  pbPaa.appendChild(lakki);
+
+  const jouluKysymykset = [
+    { kupla: 'Ookko sää ollu kiltisti?', puhe: 'Ookko sää ollu kiltisti?' },
+    { kupla: 'Onko tonttuja näkyny tai jäläkiä lumis?', puhe: 'Onko tonttuja näkyny tai jälkiä lumessa?' },
+    { kupla: 'Oottako te jo päässy kinkun kimppuhun?', puhe: 'Oottako te jo päässy kinkun kimppuun?' },
+    { kupla: 'Mistä metästä te näin komian kuusen löysittä?', puhe: 'Mistä metästä te näin komian kuusen löysittä?' },
+    { kupla: 'Onko siälä teirän perällä yhtää lunta maas?', puhe: 'Onko siellä teirän perällä yhtään lunta maassa?' },
+    { kupla: 'Käyttäkö te aattona hautausmaalla viämäs kynttilöitä?', puhe: 'Käyttäkö te aattona hautausmaalla viemässä kynttilöitä?' },
+    { kupla: 'Teittäkö te laatikot ihan itte vai haitteko kaupasta valamiina?', puhe: 'Teittäkö te laatikot ihan itte vai haitteko kaupasta valmiina?' },
+    { kupla: 'Viäläkö teirän huushollis käy pukki vai joko ne on siitä kasvanu ohi?', puhe: 'Vieläkö teirän huushollissa käy pukki vai joko ne on siitä kasvanu ohi?' }
+  ];
+  let kysymysJono = [];
+  function seuraavaJouluKysymys() {
+    if (!kysymysJono.length) {
+      kysymysJono = jouluKysymykset.slice();
+      for (let i = kysymysJono.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [kysymysJono[i], kysymysJono[j]] = [kysymysJono[j], kysymysJono[i]];
+      }
+    }
+    return kysymysJono.pop();
+  }
+
+  function onkoVapaa() {
+    if (jouluPiilotettu || getComputedStyle(nappi).display === 'none') return false;
+    if (ikkuna && getComputedStyle(ikkuna).display === 'flex') return false;
+    if (Date.now() - viimeToimintoMs < MIN_VALI_MS) return false;
+    if (Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended)) return false;
+    if (('speechSynthesis' in window) && window.speechSynthesis.speaking) return false;
+    return true;
+  }
+
+  function naytaJouluKupla(teksti, kestoMs = 4500) {
+    let kupla = document.getElementById('pbPuhekupla');
+    if (!kupla) {
+      kupla = document.createElement('div');
+      kupla.id = 'pbPuhekupla';
+      document.body.appendChild(kupla);
+    }
+    kupla.textContent = teksti;
+    kupla.dataset.joulu = '1';
+    kupla.style.display = 'block';
+    clearTimeout(jouluKuplaAjastin);
+    jouluKuplaAjastin = setTimeout(() => {
+      if (kupla.dataset.joulu === '1') {
+        kupla.style.display = 'none';
+        delete kupla.dataset.joulu;
+      }
+    }, kestoMs);
+  }
+
+  function puhuJoulu(teksti, pitch = 1.24, rate = 1.04) {
+    if (!kayttajaKlikannut || !jouluAaniPaalla || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.resume();
+      const u = new SpeechSynthesisUtterance(teksti);
+      u.lang = 'fi-FI';
+      u.pitch = pitch;
+      u.rate = rate;
+      const suomi = window.speechSynthesis.getVoices().find(a => a.lang && a.lang.toLowerCase().startsWith('fi'));
+      if (suomi) u.voice = suomi;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function vihellaKulkuset() {
+    if (!kayttajaKlikannut || !jouluAaniPaalla) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (jouluAudioCtx) try { jouluAudioCtx.close(); } catch (e) {}
+      const ctx = new Ctx();
+      jouluAudioCtx = ctx;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const nuotit = [
+        { hz: 659.25, k: 1 }, { hz: 659.25, k: 1 }, { hz: 659.25, k: 2 },
+        { hz: 659.25, k: 1 }, { hz: 659.25, k: 1 }, { hz: 659.25, k: 2 },
+        { hz: 659.25, k: 1 }, { hz: 783.99, k: 1 }, { hz: 523.25, k: 1.5 }, { hz: 587.33, k: 0.5 }, { hz: 659.25, k: 3 },
+        { hz: 0, k: 0.5 }, { hz: 698.46, k: 1 }, { hz: 698.46, k: 1 }, { hz: 698.46, k: 1.5 }, { hz: 698.46, k: 0.5 },
+        { hz: 698.46, k: 1 }, { hz: 659.25, k: 1 }, { hz: 659.25, k: 1 }, { hz: 659.25, k: 0.5 }, { hz: 659.25, k: 0.5 },
+        { hz: 659.25, k: 1 }, { hz: 587.33, k: 1 }, { hz: 587.33, k: 1 }, { hz: 659.25, k: 1 }, { hz: 587.33, k: 2 }, { hz: 783.99, k: 2 }
+      ];
+      let t = ctx.currentTime + 0.05;
+      nuotit.forEach(({ hz, k }) => {
+        const sek = k * 0.23;
+        if (hz > 0) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(hz * 0.985, t);
+          osc.frequency.exponentialRampToValueAtTime(hz, t + 0.03);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.07, t + 0.025);
+          gain.gain.setValueAtTime(0.06, Math.max(t + 0.03, t + sek - 0.03));
+          gain.gain.exponentialRampToValueAtTime(0.001, t + sek - 0.008);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + sek);
+        }
+        t += sek;
+      });
+    } catch (e) {}
+  }
+
+  let jouluVuoro = 0;
+  setInterval(() => {
+    if (!onkoVapaa()) return;
+    viimeToimintoMs = Date.now();
+    const mod = jouluVuoro % 3;
+    jouluVuoro++;
+    if (mod === 0) {
+      const k = seuraavaJouluKysymys();
+      naytaJouluKupla(k.kupla, 4500);
+      puhuJoulu(k.puhe, 1.24, 1.04);
+    } else if (mod === 1) {
+      naytaJouluKupla('🎅 Hou, hou, hou! Hyvää joulua Piiriltä!', 4500);
+      puhuJoulu('Hou, hou, hou! Hyvää joulua, Piiriltää.', 0.65, 0.86);
+    } else {
+      naytaJouluKupla('🎶 Vihelletähän vähä Kulkusia...', 3600);
+      vihellaKulkuset();
+    }
+  }, 5000);
+
+  const vanhaKuusi = document.getElementById('piiriJoulukuusi');
+  if (vanhaKuusi) vanhaKuusi.remove();
 
   const kuusiBtn = document.createElement('button');
   kuusiBtn.type = 'button';
@@ -4063,63 +4257,49 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   kuusiBtn.setAttribute('aria-label', 'Joulukuusi ja lahjat');
   kuusiBtn.title = 'Heilauta kuusta!';
   kuusiBtn.style.cssText =
-    'position:fixed;left:14px;bottom:14px;z-index:989;width:74px;height:82px;' +
+    'position:fixed;left:14px;bottom:14px;z-index:989;width:82px;height:90px;' +
     'padding:0;border:none;background:transparent;cursor:pointer;' +
     'filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))';
 
-  const svg = tee('svg', { viewBox: '0 0 96 98', width: '100%', height: '100%' });
-  svg.appendChild(tee('rect', { x: '42', y: '74', width: '12', height: '18', rx: '2', fill: '#78350f' }));
-  svg.appendChild(tee('polygon', { points: '48,34 16,76 80,76', fill: '#166534' }));
-  svg.appendChild(tee('polygon', { points: '48,20 22,54 74,54', fill: '#15803d' }));
-  svg.appendChild(tee('polygon', { points: '48,8 30,34 66,34', fill: '#16a34a' }));
-  svg.appendChild(tee('circle', { cx: '48', cy: '8', r: '4.5', fill: '#facc15' }));
+  const svg = teeSvg('svg', { viewBox: '0 0 96 98', width: '100%', height: '100%' });
+  svg.appendChild(teeSvg('rect', { x: '42', y: '74', width: '12', height: '18', rx: '2', fill: '#78350f' }));
+  svg.appendChild(teeSvg('polygon', { points: '48,34 16,76 80,76', fill: '#166534' }));
+  svg.appendChild(teeSvg('polygon', { points: '48,20 22,54 74,54', fill: '#15803d' }));
+  svg.appendChild(teeSvg('polygon', { points: '48,8 30,34 66,34', fill: '#16a34a' }));
+  svg.appendChild(teeSvg('circle', { cx: '48', cy: '8', r: '4.8', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1' }));
 
-  // Lahjapaketit kuusen juurella
-  svg.appendChild(tee('rect', { x: '10', y: '78', width: '18', height: '14', rx: '2', fill: '#dc2626' }));
-  svg.appendChild(tee('rect', { x: '17.5', y: '78', width: '3', height: '14', fill: '#facc15' }));
-  svg.appendChild(tee('rect', { x: '10', y: '83.5', width: '18', height: '3', fill: '#facc15' }));
-
-  svg.appendChild(tee('rect', { x: '66', y: '80', width: '18', height: '12', rx: '2', fill: '#2563eb' }));
-  svg.appendChild(tee('rect', { x: '73.5', y: '80', width: '3', height: '12', fill: '#f8fafc' }));
-  svg.appendChild(tee('rect', { x: '66', y: '84.5', width: '18', height: '3', fill: '#f8fafc' }));
-
-  svg.appendChild(tee('rect', { x: '30', y: '83', width: '13', height: '10', rx: '1.8', fill: '#eab308' }));
-  svg.appendChild(tee('rect', { x: '35.2', y: '83', width: '2.6', height: '10', fill: '#dc2626' }));
+  svg.appendChild(teeSvg('rect', { x: '10', y: '78', width: '18', height: '14', rx: '2', fill: '#dc2626' }));
+  svg.appendChild(teeSvg('rect', { x: '17.5', y: '78', width: '3', height: '14', fill: '#facc15' }));
+  svg.appendChild(teeSvg('rect', { x: '10', y: '83.5', width: '18', height: '3', fill: '#facc15' }));
+  svg.appendChild(teeSvg('rect', { x: '66', y: '80', width: '18', height: '12', rx: '2', fill: '#2563eb' }));
+  svg.appendChild(teeSvg('rect', { x: '73.5', y: '80', width: '3', height: '12', fill: '#f8fafc' }));
+  svg.appendChild(teeSvg('rect', { x: '66', y: '84.5', width: '18', height: '3', fill: '#f8fafc' }));
+  svg.appendChild(teeSvg('rect', { x: '30', y: '83', width: '13', height: '10', rx: '1.8', fill: '#eab308' }));
+  svg.appendChild(teeSvg('rect', { x: '35.2', y: '83', width: '2.6', height: '10', fill: '#dc2626' }));
 
   const palloData = [
-    { cx: 42, cy: 27, fill: '#ef4444' },
-    { cx: 55, cy: 30, fill: '#facc15' },
-    { cx: 36, cy: 47, fill: '#38bdf8' },
-    { cx: 57, cy: 46, fill: '#f472b6' },
-    { cx: 32, cy: 67, fill: '#facc15' },
-    { cx: 49, cy: 64, fill: '#ef4444' },
-    { cx: 64, cy: 68, fill: '#38bdf8' }
+    { cx: 41, cy: 26, fill: '#ef4444' },
+    { cx: 56, cy: 29, fill: '#facc15' },
+    { cx: 34, cy: 46, fill: '#38bdf8' },
+    { cx: 59, cy: 45, fill: '#f472b6' },
+    { cx: 29, cy: 66, fill: '#facc15' },
+    { cx: 48, cy: 61, fill: '#ef4444' },
+    { cx: 66, cy: 67, fill: '#38bdf8' }
   ];
   const pallot = palloData.map((p, i) => {
-    const c = tee('circle', { cx: p.cx, cy: p.cy, r: '3.6', fill: p.fill });
+    const c = teeSvg('circle', {
+      cx: String(p.cx), cy: String(p.cy), r: '4.6',
+      fill: p.fill, stroke: '#ffffff', 'stroke-width': '1'
+    });
     c.style.transition = `transform .75s cubic-bezier(.3,.7,.4,1) ${i * 45}ms, opacity .75s ease ${i * 45}ms`;
     svg.appendChild(c);
     return c;
   });
-
   kuusiBtn.appendChild(svg);
   document.body.appendChild(kuusiBtn);
 
-  function paivitaKuusenNakyvyys() {
-    const nakyy = etusivu && getComputedStyle(etusivu).display !== 'none';
-    kuusiBtn.style.display = nakyy ? 'block' : 'none';
-    if (!nakyy) pysaytaHyraily();
-  }
-  paivitaKuusenNakyvyys();
-  if (etusivu) {
-    new MutationObserver(paivitaKuusenNakyvyys).observe(etusivu, {
-      attributes: true,
-      attributeFilter: ['style']
-    });
-  }
-
   function hyraileValkoparta() {
-    if (!aaniOk) return;
+    if (!jouluAaniPaalla || !kayttajaKlikannut) return;
     if (Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended)) return;
     if (('speechSynthesis' in window) && window.speechSynthesis.speaking) return;
     try {
@@ -4128,21 +4308,23 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       pysaytaHyraily();
       const ctx = new Ctx();
       hyrailyCtx = ctx;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       const nuotit = [
-        { hz: 392, k: 1 }, { hz: 392, k: 1 }, { hz: 440, k: 1 }, { hz: 392, k: 1 },
-        { hz: 392, k: 1 }, { hz: 392, k: 1 }, { hz: 440, k: 1 }, { hz: 392, k: 1 },
-        { hz: 494, k: 1 }, { hz: 494, k: 1 }, { hz: 523, k: 1 }, { hz: 494, k: 1 },
-        { hz: 440, k: 2 }, { hz: 392, k: 2 }
+        { hz: 261.63, k: 1 }, { hz: 329.63, k: 1 }, { hz: 392.00, k: 1 },
+        { hz: 349.23, k: 1.5 }, { hz: 329.63, k: 0.5 }, { hz: 293.66, k: 1 },
+        { hz: 293.66, k: 1 }, { hz: 349.23, k: 1 }, { hz: 440.00, k: 1 },
+        { hz: 392.00, k: 1.5 }, { hz: 349.23, k: 0.5 }, { hz: 329.63, k: 1 }
       ];
       let t = ctx.currentTime + 0.04;
       nuotit.forEach(({ hz, k }) => {
-        const sek = k * 0.24;
+        const sek = k * 0.34;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(hz, t);
         gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.07, t + 0.03);
+        gain.gain.linearRampToValueAtTime(0.09, t + 0.03);
+        gain.gain.setValueAtTime(0.075, Math.max(t + 0.04, t + sek - 0.04));
         gain.gain.exponentialRampToValueAtTime(0.001, t + sek - 0.01);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -4153,6 +4335,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     } catch (e) {}
   }
 
+  let tiputettu = false;
+  let palautusAjastin = null;
   function aktivoiKuusi() {
     clearTimeout(palautusAjastin);
     if (!tiputettu) {
@@ -4172,9 +4356,60 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       }, 6500);
     }
   }
-
   kuusiBtn.addEventListener('click', aktivoiKuusi);
   kuusiBtn.addEventListener('mouseenter', aktivoiKuusi);
+
+  const vanhaLumi = document.getElementById('piiriLumisade');
+  if (vanhaLumi) vanhaLumi.remove();
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'piiriLumisade';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2';
+  document.body.appendChild(canvas);
+  const ctx2d = canvas.getContext('2d');
+  let leveys = 0, korkeus = 0;
+  function sovitaKoko() {
+    leveys = canvas.width = window.innerWidth;
+    korkeus = canvas.height = window.innerHeight;
+  }
+  sovitaKoko();
+  window.addEventListener('resize', sovitaKoko, { passive: true });
+
+  const hiutaleMaara = window.innerWidth <= 900 ? 28 : 48;
+  const hiutaleet = Array.from({ length: hiutaleMaara }, () => ({
+    x: Math.random() * leveys, y: Math.random() * korkeus,
+    r: 1.1 + Math.random() * 2.2, vy: 0.35 + Math.random() * 0.65,
+    vx: (Math.random() - 0.5) * 0.35, vaihe: Math.random() * Math.PI * 2,
+    alfa: 0.35 + Math.random() * 0.45
+  }));
+
+  function piirraLumi() {
+    const nakyy = etusivu && getComputedStyle(etusivu).display !== 'none';
+    kuusiBtn.style.display = nakyy ? 'block' : 'none';
+    if (!nakyy) {
+      if (canvas.style.display !== 'none') canvas.style.display = 'none';
+      pysaytaHyraily();
+      requestAnimationFrame(piirraLumi);
+      return;
+    }
+    if (canvas.style.display !== 'block') canvas.style.display = 'block';
+    ctx2d.clearRect(0, 0, leveys, korkeus);
+    for (const h of hiutaleet) {
+      h.vaihe += 0.012;
+      h.y += h.vy;
+      h.x += h.vx + Math.sin(h.vaihe) * 0.25;
+      if (h.y > korkeus + 6) { h.y = -6; h.x = Math.random() * leveys; }
+      if (h.x > leveys + 6) h.x = -6;
+      else if (h.x < -6) h.x = leveys + 6;
+      ctx2d.beginPath();
+      ctx2d.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+      ctx2d.fillStyle = `rgba(248, 250, 252, ${h.alfa})`;
+      ctx2d.fill();
+    }
+    requestAnimationFrame(piirraLumi);
+  }
+  requestAnimationFrame(piirraLumi);
 })();
 </script>
 
