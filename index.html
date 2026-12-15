@@ -3150,6 +3150,94 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
   });
 
+  let hiljaisuusAjastin = null;
+  let tylsaVuoro = 0;
+
+  function vihella() {
+    if (!puhePaalla) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const nuotit = [880, 1046.5, 1174.7, 1318.5];
+      nuotit.forEach((hz, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const t = ctx.currentTime + i * 0.19;
+        osc.frequency.setValueAtTime(hz, t);
+        osc.frequency.exponentialRampToValueAtTime(hz * 1.03, t + 0.14);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.07, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      });
+    } catch (e) {}
+  }
+
+  function nollaaHiljaisuus() {
+    clearTimeout(hiljaisuusAjastin);
+    if (ikkuna.style.display !== 'flex') return;
+    hiljaisuusAjastin = setTimeout(() => {
+      if (ikkuna.style.display !== 'flex') return;
+      if (puhePaalla) {
+        if (tylsaVuoro % 2 === 0) vihella();
+        else puhu('Tylsää.');
+        tylsaVuoro++;
+      }
+      nollaaHiljaisuus();
+    }, 20000);
+  }
+
+  nappi.addEventListener('click', () => setTimeout(nollaaHiljaisuus, 30));
+  sulje.addEventListener('click', () => clearTimeout(hiljaisuusAjastin));
+  syote.addEventListener('input', nollaaHiljaisuus);
+  lomake.addEventListener('submit', nollaaHiljaisuus);
+
+  window.bottiKommentoiVisa = function(pisteet, maksimi) {
+    if (!puhePaalla) return;
+    const rajaHyva = Math.max(3, Math.ceil((maksimi || 5) * 0.8));
+    let lause = 'Kyllä määkin saisin paremman tuloksen';
+    if (pisteet < 2) lause = 'Et ole penaalin terävin kynä';
+    else if (pisteet >= rajaHyva) lause = 'Terävä kuin pohojolaanen puukko';
+    puhu(lause);
+  };
+
+  let viimeVisaTulos = '';
+  setInterval(() => {
+    const alue = document.querySelector('#piiriVisaModal, #visaModal, .visa-tulos, #visaTulos') || document.body;
+    const teksti = (alue.innerText || '').replace(/\s+/g, ' ');
+    const osuma = teksti.match(/(?:sait|pisteet|pistettä|tulos)\D{0,18}(\d+)\s*\/\s*(\d+)/i);
+    if (!osuma) {
+      viimeVisaTulos = '';
+      return;
+    }
+    const avain = osuma[1] + '/' + osuma[2];
+    if (avain === viimeVisaTulos) return;
+    viimeVisaTulos = avain;
+
+    const pisteet = parseInt(osuma[1], 10);
+    const maksimi = parseInt(osuma[2], 10);
+    let sanottu = false;
+    const sanoKerran = () => {
+      if (sanottu) return;
+      sanottu = true;
+      window.bottiKommentoiVisa(pisteet, maksimi);
+    };
+
+    const soiva = Array.from(document.querySelectorAll('audio')).find(a => !a.paused && !a.ended);
+    if (soiva) {
+      soiva.addEventListener('ended', () => setTimeout(sanoKerran, 250), { once: true });
+      setTimeout(sanoKerran, 15000);
+    } else {
+      setTimeout(sanoKerran, 600);
+    }
+  }, 500);
+
+
   mykista.addEventListener('click', () => {
     puhePaalla = !puhePaalla;
     mykista.textContent = puhePaalla ? '🔊' : '🔇';
