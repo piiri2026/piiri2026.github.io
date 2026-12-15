@@ -3769,6 +3769,23 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   let jouluPiilotettu = false;
   let jouluKuplaAjastin = null;
   let jouluAudioCtx = null;
+  let kayttajaKlikannut = false;
+  let odottavaAani = null;
+
+  const merkitseKlikkaus = () => {
+    kayttajaKlikannut = true;
+    if (jouluAudioCtx && jouluAudioCtx.state === 'suspended') {
+      jouluAudioCtx.resume().catch(() => {});
+    }
+    if (odottavaAani) {
+      const fn = odottavaAani;
+      odottavaAani = null;
+      fn();
+    }
+  };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => {
+    window.addEventListener(ev, merkitseKlikkaus, { once: true, passive: true });
+  });
 
   if (mykistaBtn) {
     mykistaBtn.addEventListener('click', () => {
@@ -3787,8 +3804,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     });
   }
 
-  // 1. Punainen tonttulakki antennin tilalle (#pbPaa-ryhmään)
-  const svgNs = 'http://w3.org';
+  // 1. Punainen tonttulakki antennin tilalle suoraan SVG:n omasta nimiavaruudesta
+  const svgNs = pbPaa.namespaceURI || ('http://' + 'www.w3.org' + '/2000/svg');
   const teeSvg = (tagi, attr) => {
     const el = document.createElementNS(svgNs, tagi);
     Object.entries(attr).forEach(([k, v]) => el.setAttribute(k, v));
@@ -3831,6 +3848,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   pbPaa.appendChild(lakki);
 
   function lopetaJouluAani() {
+    odottavaAani = null;
     if (jouluAudioCtx) {
       try { jouluAudioCtx.close(); } catch (e) {}
       jouluAudioCtx = null;
@@ -3858,10 +3876,15 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
   function puhuJoulu(teksti, pitch = 1.24, rate = 1.04) {
     if (jouluPiilotettu || !jouluAaniPaalla || !('speechSynthesis' in window)) return;
-    if (window.speechSynthesis.speaking) return;
     const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
     if (audioSoi) return;
+    if (!kayttajaKlikannut) {
+      odottavaAani = () => puhuJoulu(teksti, pitch, rate);
+      return;
+    }
     try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.resume();
       const u = new SpeechSynthesisUtterance(teksti);
       u.lang = 'fi-FI';
       u.pitch = pitch;
@@ -3898,14 +3921,18 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   function vihellaKulkuset() {
     if (jouluPiilotettu || !jouluAaniPaalla) return;
     const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
-    const puheSoi = ('speechSynthesis' in window) && window.speechSynthesis.speaking;
-    if (audioSoi || puheSoi) return;
+    if (audioSoi) return;
+    if (!kayttajaKlikannut) {
+      odottavaAani = () => vihellaKulkuset();
+      return;
+    }
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       if (jouluAudioCtx) try { jouluAudioCtx.close(); } catch (e) {}
       const ctx = new Ctx();
       jouluAudioCtx = ctx;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       const nuotit = [
         [659.25, 1], [659.25, 1], [659.25, 2],
         [659.25, 1], [659.25, 1], [659.25, 2],
@@ -3948,9 +3975,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       naytaJouluKupla(k, 4500);
       puhuJoulu(k, 1.24, 1.04);
     } else if (mod === 1) {
-      const tervehdys = 'Hou, hou, hou! Hyvää joulua Piiriltä!';
-      naytaJouluKupla('🎅 ' + tervehdys, 4500);
-      puhuJoulu(tervehdys, 0.62, 0.88);
+      naytaJouluKupla('🎅 Hou, hou, hou! Hyvää joulua Piiriltä!', 4500);
+      puhuJoulu('Hou, hou, hou! Hyvää joulua, Piiriltää.', 0.65, 0.86);
     } else {
       naytaJouluKupla('🎶 Vihelletähän vähä Kulkusia...', 3600);
       vihellaKulkuset();
@@ -4012,6 +4038,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   requestAnimationFrame(piirraLumi);
 })();
 </script>
+
 
 
 </body>
