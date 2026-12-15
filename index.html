@@ -3369,7 +3369,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   lomake.addEventListener('submit', nollaaHiljaisuus);
 
     let puhekuplaAjastin = null;
-    function naytaPuhekupla(teksti, kestoMs = 3000) {
+      function naytaPuhekupla(teksti, kestoMs = 3000) {
     if (bottiPiilotettu) return;
     let kupla = document.getElementById('pbPuhekupla');
     if (!kupla) {
@@ -3379,11 +3379,27 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
     kupla.textContent = teksti;
     kupla.style.display = 'block';
+    const ym = document.getElementById('yhteysModal');
+    if (ym && ym.classList.contains('avoin')) {
+      const nr = nappi.getBoundingClientRect();
+      kupla.style.zIndex = '10045';
+      kupla.style.right = 'auto';
+      kupla.style.bottom = 'auto';
+      kupla.style.left = Math.min(window.innerWidth - 220, nr.right + 10) + 'px';
+      kupla.style.top = Math.max(10, nr.top + nr.height / 2 - 22) + 'px';
+    } else {
+      kupla.style.zIndex = '992';
+      kupla.style.left = '';
+      kupla.style.top = '';
+      kupla.style.right = '';
+      kupla.style.bottom = '';
+    }
     clearTimeout(puhekuplaAjastin);
     puhekuplaAjastin = setTimeout(() => {
       kupla.style.display = 'none';
     }, kestoMs);
   }
+
   function puhuBottina(teksti) {
     if (bottiPiilotettu || !puhePaalla || !('speechSynthesis' in window)) return;
     try {
