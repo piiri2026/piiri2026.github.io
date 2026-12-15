@@ -3758,53 +3758,65 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   if (Date.now() >= JOULU_PAATTYY.getTime()) return;
 
   const nappi = document.getElementById('piiriBottiNappi');
+  const ikkuna = document.getElementById('piiriBottiIkkuna');
   const pbPaa = document.getElementById('pbPaa');
   const pbAntenni = document.getElementById('pbAntenni');
   const mykistaBtn = document.getElementById('pbMykista');
   const piilotaBtn = document.getElementById('pbPiilotaKuva');
+  const pbLomake = document.getElementById('pbLomake');
   const etusivu = document.getElementById('etusivuNakyma');
   if (!nappi || !pbPaa) return;
 
+  const MIN_VALI_MS = 45000;
   let jouluAaniPaalla = true;
   let jouluPiilotettu = false;
   let jouluKuplaAjastin = null;
   let jouluAudioCtx = null;
   let kayttajaKlikannut = false;
-  let odottavaAani = null;
+  let viimeToimintoMs = Date.now();
 
-  const merkitseKlikkaus = () => {
-    kayttajaKlikannut = true;
-    if (jouluAudioCtx && jouluAudioCtx.state === 'suspended') {
-      jouluAudioCtx.resume().catch(() => {});
-    }
-    if (odottavaAani) {
-      const fn = odottavaAani;
-      odottavaAani = null;
-      fn();
-    }
-  };
   ['pointerdown', 'keydown', 'touchstart'].forEach(ev => {
-    window.addEventListener(ev, merkitseKlikkaus, { once: true, passive: true });
+    window.addEventListener(ev, () => {
+      kayttajaKlikannut = true;
+      if (jouluAudioCtx && jouluAudioCtx.state === 'suspended') {
+        jouluAudioCtx.resume().catch(() => {});
+      }
+    }, { once: true, passive: true });
   });
+
+  function hiljennaJoulu(nollaaAjastin = true) {
+    clearTimeout(jouluKuplaAjastin);
+    const kupla = document.getElementById('pbPuhekupla');
+    if (kupla && kupla.dataset.joulu === '1') {
+      kupla.style.display = 'none';
+      delete kupla.dataset.joulu;
+    }
+    if (jouluAudioCtx) {
+      try { jouluAudioCtx.close(); } catch (e) {}
+      jouluAudioCtx = null;
+    }
+    if (nollaaAjastin) viimeToimintoMs = Date.now();
+  }
+
+  nappi.addEventListener('click', () => hiljennaJoulu(true), true);
+  if (pbLomake) pbLomake.addEventListener('submit', () => hiljennaJoulu(true), true);
 
   if (mykistaBtn) {
     mykistaBtn.addEventListener('click', () => {
       setTimeout(() => {
         jouluAaniPaalla = (mykistaBtn.textContent || '').includes('🔊');
-        if (!jouluAaniPaalla) lopetaJouluAani();
+        if (!jouluAaniPaalla) hiljennaJoulu(false);
       }, 20);
     });
   }
   if (piilotaBtn) {
     piilotaBtn.addEventListener('click', () => {
       jouluPiilotettu = true;
-      lopetaJouluAani();
-      const k = document.getElementById('pbPuhekupla');
-      if (k) k.style.display = 'none';
+      hiljennaJoulu(false);
     });
   }
 
-  // 1. Punainen tonttulakki antennin tilalle suoraan SVG:n omasta nimiavaruudesta
+  // 1. Punainen tonttulakki antennin tilalle (#pbPaa-ryhmään)
   const svgNs = pbPaa.namespaceURI || ('http://' + 'www.w3.org' + '/2000/svg');
   const teeSvg = (tagi, attr) => {
     const el = document.createElementNS(svgNs, tagi);
@@ -3847,19 +3859,16 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   }));
   pbPaa.appendChild(lakki);
 
-  function lopetaJouluAani() {
-    odottavaAani = null;
-    if (jouluAudioCtx) {
-      try { jouluAudioCtx.close(); } catch (e) {}
-      jouluAudioCtx = null;
-    }
-    if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
+  function onkoVapaa() {
+    if (jouluPiilotettu || getComputedStyle(nappi).display === 'none') return false;
+    if (ikkuna && getComputedStyle(ikkuna).display === 'flex') return false;
+    if (Date.now() - viimeToimintoMs < MIN_VALI_MS) return false;
+    if (Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended)) return false;
+    if (('speechSynthesis' in window) && window.speechSynthesis.speaking) return false;
+    return true;
   }
 
   function naytaJouluKupla(teksti, kestoMs = 4500) {
-    if (jouluPiilotettu || getComputedStyle(nappi).display === 'none') return;
     let kupla = document.getElementById('pbPuhekupla');
     if (!kupla) {
       kupla = document.createElement('div');
@@ -3867,21 +3876,19 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       document.body.appendChild(kupla);
     }
     kupla.textContent = teksti;
+    kupla.dataset.joulu = '1';
     kupla.style.display = 'block';
     clearTimeout(jouluKuplaAjastin);
     jouluKuplaAjastin = setTimeout(() => {
-      kupla.style.display = 'none';
+      if (kupla.dataset.joulu === '1') {
+        kupla.style.display = 'none';
+        delete kupla.dataset.joulu;
+      }
     }, kestoMs);
   }
 
   function puhuJoulu(teksti, pitch = 1.24, rate = 1.04) {
-    if (jouluPiilotettu || !jouluAaniPaalla || !('speechSynthesis' in window)) return;
-    const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
-    if (audioSoi) return;
-    if (!kayttajaKlikannut) {
-      odottavaAani = () => puhuJoulu(teksti, pitch, rate);
-      return;
-    }
+    if (!kayttajaKlikannut || !jouluAaniPaalla || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       window.speechSynthesis.resume();
@@ -3919,13 +3926,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
   // 3. Kulkuset-vihellys (Web Audio) & Joulupukin tervehdys
   function vihellaKulkuset() {
-    if (jouluPiilotettu || !jouluAaniPaalla) return;
-    const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
-    if (audioSoi) return;
-    if (!kayttajaKlikannut) {
-      odottavaAani = () => vihellaKulkuset();
-      return;
-    }
+    if (!kayttajaKlikannut || !jouluAaniPaalla) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -3966,8 +3967,9 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   }
 
   let jouluVuoro = 0;
-  function suoritaJouluHetki() {
-    if (jouluPiilotettu || getComputedStyle(nappi).display === 'none') return;
+  setInterval(() => {
+    if (!onkoVapaa()) return;
+    viimeToimintoMs = Date.now();
     const mod = jouluVuoro % 3;
     jouluVuoro++;
     if (mod === 0) {
@@ -3981,10 +3983,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       naytaJouluKupla('🎶 Vihelletähän vähä Kulkusia...', 3600);
       vihellaKulkuset();
     }
-  }
-
-  setTimeout(suoritaJouluHetki, 5000);
-  setInterval(suoritaJouluHetki, 48000);
+  }, 5000);
 
   // 4. Kevyt lumisade vain etusivulla (#etusivuNakyma näkyvissä)
   const canvas = document.createElement('canvas');
