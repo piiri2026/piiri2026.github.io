@@ -293,7 +293,8 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
   }
 }
 
-#piiriBottiNappi{position:fixed;right:18px;bottom:18px;z-index:990;width:54px;height:54px;border-radius:50%;border:2px solid #e2c9af;background:#11161d;color:#fff;font-size:1.55rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+#piiriBottiNappi{position:fixed;right:18px;bottom:18px;z-index:990;width:74px;height:74px;padding:0;border:none;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:visible}
+#piiriBottiNappi img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.65))}
 #piiriBottiIkkuna{position:fixed;right:18px;bottom:82px;z-index:991;width:330px;max-width:calc(100vw - 24px);height:430px;max-height:70vh;background:#141b24;border:1px solid #b49b82;border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.65);display:none;flex-direction:column;overflow:hidden;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif}
 .pb-yla{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#1d2633;border-bottom:1px solid rgba(180,155,130,.35);color:#fff;font-weight:700;font-size:.92rem}
 .pb-napit{display:flex;gap:6px}
@@ -305,7 +306,8 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
 .pb-ala{display:flex;gap:6px;padding:8px;border-top:1px solid rgba(180,155,130,.3);background:#11161d}
 #pbSyote{flex:1;background:#1d2633;border:1px solid rgba(180,155,130,.4);border-radius:8px;color:#fff;padding:8px 10px;font-size:.85rem}
 .pb-ala button{background:#b49b82;border:none;border-radius:8px;color:#11161d;font-weight:700;padding:0 12px;cursor:pointer}
-@media(max-width:900px){#piiriBottiNappi{right:12px;bottom:12px;width:46px;height:46px;font-size:1.3rem}#piiriBottiIkkuna{right:12px;bottom:66px}}
+@media(max-width:900px){#piiriBottiNappi{right:12px;bottom:12px;width:46px;height:46px}#piiriBottiIkkuna{right:12px;bottom:64px}}
+
 
 
 </style>
@@ -2959,7 +2961,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 </script>
 <script data-goatcounter="https://piiri2026.goatcounter.com/count"
         async src="https://zgo.at"></script>
-<button type="button" id="piiriBottiNappi" aria-label="Avaa Piiri-Botti" title="Piiri-Botti">🤖</button>
+<button type="button" id="piiriBottiNappi" aria-label="Avaa Piiri-Botti" title="Piiri-Botti"><img src="piiri_botti.png" alt="Piiri-Botti"></button>
 <div id="piiriBottiIkkuna" aria-label="Piiri-Botti">
   <div class="pb-yla">
     <span>🤖 Piiri-Botti</span>
