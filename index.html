@@ -3751,6 +3751,240 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   });
 })();
 </script>
+
+<script>
+(() => {
+  const JOULU_PAATTYY = new Date('2027-02-01T00:00:00');
+  if (Date.now() >= JOULU_PAATTYY.getTime()) return;
+
+  const nappi = document.getElementById('piiriBottiNappi');
+  const pbPaa = document.getElementById('pbPaa');
+  const pbAntenni = document.getElementById('pbAntenni');
+  const mykistaBtn = document.getElementById('pbMykista');
+  const piilotaBtn = document.getElementById('pbPiilotaKuva');
+  const etusivu = document.getElementById('etusivuNakyma');
+  if (!nappi || !pbPaa) return;
+
+  let jouluAaniPaalla = true;
+  let jouluPiilotettu = false;
+  let jouluKuplaAjastin = null;
+  let jouluAudioCtx = null;
+
+  if (mykistaBtn) {
+    mykistaBtn.addEventListener('click', () => {
+      setTimeout(() => {
+        jouluAaniPaalla = (mykistaBtn.textContent || '').includes('🔊');
+        if (!jouluAaniPaalla) lopetaJouluAani();
+      }, 20);
+    });
+  }
+  if (piilotaBtn) {
+    piilotaBtn.addEventListener('click', () => {
+      jouluPiilotettu = true;
+      lopetaJouluAani();
+      const k = document.getElementById('pbPuhekupla');
+      if (k) k.style.display = 'none';
+    });
+  }
+
+  // 1. Punainen tonttulakki antennin tilalle (#pbPaa-ryhmään)
+  const svgNs = 'http://w3.org';
+  const antenniViiva = pbPaa.querySelector('line[y2="8"]');
+  if (antenniViiva) antenniViiva.style.display = 'none';
+  if (pbAntenni) pbAntenni.style.display = 'none';
+
+  const lakki = document.createElementNS(svgNs, 'g');
+  lakki.setAttribute('id', 'pbTonttulakki');
+  lakki.innerHTML =
+    '<path d="M 19 25 Q 48 -14 82 14 Q 88 19 90 25 Q 74 22 68 18 Q 48 16 21 25 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.8" stroke-linejoin="round"/>' +
+    '<rect x="16" y="19" width="68" height="9" rx="4.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>' +
+    '<circle cx="90" cy="25" r="5.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>';
+  pbPaa.appendChild(lakki);
+
+  function lopetaJouluAani() {
+    if (jouluAudioCtx) {
+      try { jouluAudioCtx.close(); } catch (e) {}
+      jouluAudioCtx = null;
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  function naytaJouluKupla(teksti, kestoMs = 4200) {
+    if (jouluPiilotettu || getComputedStyle(nappi).display === 'none') return;
+    let kupla = document.getElementById('pbPuhekupla');
+    if (!kupla) {
+      kupla = document.createElement('div');
+      kupla.id = 'pbPuhekupla';
+      document.body.appendChild(kupla);
+    }
+    kupla.textContent = teksti;
+    kupla.style.display = 'block';
+    clearTimeout(jouluKuplaAjastin);
+    jouluKuplaAjastin = setTimeout(() => {
+      kupla.style.display = 'none';
+    }, kestoMs);
+  }
+
+  function puhuJoulu(teksti, pitch = 1.24, rate = 1.04) {
+    if (jouluPiilotettu || !jouluAaniPaalla || !('speechSynthesis' in window)) return;
+    if (window.speechSynthesis.speaking) return;
+    const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
+    if (audioSoi) return;
+    try {
+      const u = new SpeechSynthesisUtterance(teksti);
+      u.lang = 'fi-FI';
+      u.pitch = pitch;
+      u.rate = rate;
+      const suomi = window.speechSynthesis.getVoices().find(a => a.lang && a.lang.toLowerCase().startsWith('fi'));
+      if (suomi) u.voice = suomi;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  // 2. Joulukysymykset
+  const jouluKysymykset = [
+    'Ookko sää ollu kiltisti?',
+    'Onko tonttuja näkyny tai jäläkiä lumis?',
+    'Oottako te jo päässy kinkun kimppuhun?',
+    'Mistä metästä te näin komian kuusen löysittä?',
+    'Onko siälä teirän perällä yhtää lunta maas?',
+    'Käyttäkö te aattona hautausmaalla viämäs kynttilöitä?',
+    'Teittäkö te laatikot itte vai hainko kaupasta valamiina?'
+  ];
+  let kysymysJono = [];
+  function seuraavaJouluKysymys() {
+    if (!kysymysJono.length) {
+      kysymysJono = jouluKysymykset.slice();
+      for (let i = kysymysJono.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [kysymysJono[i], kysymysJono[j]] = [kysymysJono[j], kysymysJono[i]];
+      }
+    }
+    return kysymysJono.pop();
+  }
+
+  // 3. Kulkuset-vihellys (Web Audio) & Joulupukin tervehdys
+  function vihellaKulkuset() {
+    if (jouluPiilotettu || !jouluAaniPaalla) return;
+    const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
+    const puheSoi = ('speechSynthesis' in window) && window.speechSynthesis.speaking;
+    if (audioSoi || puheSoi) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (jouluAudioCtx) try { jouluAudioCtx.close(); } catch (e) {}
+      const ctx = new Ctx();
+      jouluAudioCtx = ctx;
+      const nuotit = [
+        [659.25, 1], [659.25, 1], [659.25, 2],
+        [659.25, 1], [659.25, 1], [659.25, 2],
+        [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 3], [0, 0.5],
+        [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+        [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+        [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1], [587.33, 2], [783.99, 2]
+      ];
+      const isku = 0.23;
+      let t = ctx.currentTime + 0.05;
+      nuotit.forEach(([hz, kesto]) => {
+        const sek = kesto * isku;
+        if (hz > 0) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(hz * 0.985, t);
+          osc.frequency.exponentialRampToValueAtTime(hz, t + 0.03);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.07, t + 0.025);
+          gain.gain.setValueAtTime(0.06, Math.max(t + 0.03, t + sek - 0.03));
+          gain.gain.exponentialRampToValueAtTime(0.001, t + sek - 0.008);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + sek);
+        }
+        t += sek;
+      });
+    } catch (e) {}
+  }
+
+  let jouluVuoro = 0;
+  function suoritaJouluHetki() {
+    if (jouluPiilotettu || getComputedStyle(nappi).display === 'none') return;
+    const mod = jouluVuoro % 3;
+    jouluVuoro++;
+    if (mod === 0) {
+      const k = seuraavaJouluKysymys();
+      naytaJouluKupla(k, 4500);
+      puhuJoulu(k, 1.24, 1.04);
+    } else if (mod === 1) {
+      const tervehdys = 'Hou, hou, hou! Hyvää joulua Piiriltä!';
+      naytaJouluKupla('🎅 ' + tervehdys, 4500);
+      puhuJoulu(tervehdys, 0.62, 0.88);
+    } else {
+      naytaJouluKupla('🎶 Vihelletähän vähä Kulkusia...', 3600);
+      vihellaKulkuset();
+    }
+  }
+
+  setTimeout(suoritaJouluHetki, 14000);
+  setInterval(suoritaJouluHetki, 48000);
+
+  // 4. Kevyt lumisade vain etusivulla (#etusivuNakyma näkyvissä)
+  const canvas = document.createElement('canvas');
+  canvas.id = 'piiriLumisade';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2';
+  document.body.appendChild(canvas);
+  const ctx2d = canvas.getContext('2d');
+  let leveys = 0, korkeus = 0;
+  function sovitaKoko() {
+    leveys = canvas.width = window.innerWidth;
+    korkeus = canvas.height = window.innerHeight;
+  }
+  sovitaKoko();
+  window.addEventListener('resize', sovitaKoko, { passive: true });
+
+  const hiutaleMaara = window.innerWidth <= 900 ? 28 : 48;
+  const hiutaleet = Array.from({ length: hiutaleMaara }, () => ({
+    x: Math.random() * leveys,
+    y: Math.random() * korkeus,
+    r: 1.1 + Math.random() * 2.2,
+    vy: 0.35 + Math.random() * 0.65,
+    vx: (Math.random() - 0.5) * 0.35,
+    vaihe: Math.random() * Math.PI * 2,
+    alfa: 0.35 + Math.random() * 0.45
+  }));
+
+  function piirraLumi() {
+    const etusivuNakyvissa = etusivu && getComputedStyle(etusivu).display !== 'none';
+    if (!etusivuNakyvissa) {
+      if (canvas.style.display !== 'none') canvas.style.display = 'none';
+      requestAnimationFrame(piirraLumi);
+      return;
+    }
+    if (canvas.style.display !== 'block') canvas.style.display = 'block';
+    ctx2d.clearRect(0, 0, leveys, korkeus);
+    for (const h of hiutaleet) {
+      h.vaihe += 0.012;
+      h.y += h.vy;
+      h.x += h.vx + Math.sin(h.vaihe) * 0.25;
+      if (h.y > korkeus + 6) { h.y = -6; h.x = Math.random() * leveys; }
+      if (h.x > leveys + 6) h.x = -6;
+      else if (h.x < -6) h.x = leveys + 6;
+      ctx2d.beginPath();
+      ctx2d.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+      ctx2d.fillStyle = `rgba(248, 250, 252, ${h.alfa})`;
+      ctx2d.fill();
+    }
+    requestAnimationFrame(piirraLumi);
+  }
+  requestAnimationFrame(piirraLumi);
+})();
+</script>
+
+
 </body>
 </html>
 
