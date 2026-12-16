@@ -4323,7 +4323,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
   }, 5000);
 
-          const vanhaKuusi = document.getElementById('piiriJoulukuusi');
+            const vanhaKuusi = document.getElementById('piiriJoulukuusi');
   if (vanhaKuusi) vanhaKuusi.remove();
 
   const kuusiBtn = document.createElement('button');
@@ -4369,30 +4369,32 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   kuusiBtn.appendChild(svg);
   document.body.appendChild(kuusiBtn);
 
+  function pysaytaKuusiOma() {
+    if (window.__kuusiAudio) {
+      try { window.__kuusiAudio.pause(); window.__kuusiAudio.currentTime = 0; } catch (e) {}
+    }
+    if (typeof pysaytaHyraily === 'function') pysaytaHyraily();
+  }
+
   const kuusiBiisit = ['joulupukki.m4a', 'punakuono.m4a'];
   let kuusiVuoro = 0;
   function soitaKuusiBiisi() {
-    if (!jouluAaniPaalla) return;
+    if (typeof jouluAaniPaalla !== 'undefined' && !jouluAaniPaalla) return;
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
     }
-    pysaytaJouluBiisit();
-    pysaytaHyraily();
+    pysaytaKuusiOma();
     const tiedosto = kuusiBiisit[kuusiVuoro % kuusiBiisit.length];
     kuusiVuoro++;
-    kuusiAudio = new Audio('./' + tiedosto);
-    kuusiAudio.volume = 0.65;
-    kuusiAudio.onerror = () => {
-      naytaJouluKupla('Tiedostoa ei löytynyt: ' + tiedosto, 4500);
-    };
-    kuusiAudio.play().catch(() => {
-      naytaJouluKupla('Ei voitu toistaa: ' + tiedosto, 4500);
-    });
+    const soitin = new Audio('./' + tiedosto);
+    soitin.volume = 0.65;
+    window.__kuusiAudio = soitin;
+    soitin.play().catch(() => {});
   }
 
   kuusiBtn.addEventListener('click', () => {
-    kayttajaKlikannut = true;
-    viimeToimintoMs = Date.now();
+    if (typeof kayttajaKlikannut !== 'undefined') kayttajaKlikannut = true;
+    if (typeof viimeToimintoMs !== 'undefined') viimeToimintoMs = Date.now();
     pallot.forEach((c, i) => {
       c.getAnimations().forEach(a => a.cancel());
       const dx = (i % 2 === 0 ? -1 : 1) * (5 + i * 2);
@@ -4435,14 +4437,13 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   let oliEtusivulla = true;
   function piirraLumi() {
     const alasivuAuki = !!document.querySelector('.alasivu.aktiivinen');
-    const nakyy = !alasivuAuki && !!etusivu && getComputedStyle(etusivu).display !== 'none';
+    const nakyy = !alasivuAuki;
     kuusiBtn.style.display = nakyy ? 'block' : 'none';
     if (!nakyy) {
       if (canvas.style.display !== 'none') canvas.style.display = 'none';
       if (oliEtusivulla) {
         oliEtusivulla = false;
-        pysaytaJouluBiisit();
-        pysaytaHyraily();
+        pysaytaKuusiOma();
       }
       requestAnimationFrame(piirraLumi);
       return;
