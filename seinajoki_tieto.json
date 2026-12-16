@@ -230,8 +230,34 @@
     "otsikko": "Kahvilat ja konditoriat Törnävällä ja keskussairaalalla",
     "avainsanat": ["kahvila", "kahvi", "kaffi", "konditoria", "leivonnainen", "pulla", "munkki", "hanna", "kerttu", "kartano", "törnävä", "lounas"],
     "teksti": "Törnävän Kartanon kahvila (Törnäväntie 23, 60200 Seinäjoki; itse leivottuja perinne- ja kartanoleivonnaisia oikeasta kermasta ja voista; avoinna sesonki- ja tapahtumakohtaisesti, tila ei ole esteetön). Kahvila-konditoria Hanna & Kerttu (Seinäjoen keskussairaala, Hanneksenrinne 7, D-osa, 2. krs, 60220 Seinäjoki; arkisin keitto- ja salaattilounasta sekä tuoreita suolaisia ja makeita leipomotuotteita)."
+  },
+  {
+    "otsikko": "Muutto ja asuminen Seinäjoella",
+    "avainsanat": ["muutto", "uusi asukas", "dvv", "posti", "avaruusasukas", "käsikirja", "asuminen", "sähkö", "kotivakuutus", "netti", "asuinalue"],
+    "teksti": "Muuton yhteydessä tehdään muuttoilmoitus Digi- ja väestötietovirastolle (DVV) ja Postille, ja sähkösopimus, kotivakuutus sekä nettiyhteys kannattaa tarkistaa hyvissä ajoin. Seinäjoen kaupunki lähettää uusille asukkaille maksuttoman Avaruusasukkaan käsikirjan kotiutumisvinkkeineen. Keskeisiä asuinalueita ovat tiivis keskusta, Jouppi, Pruukinranta, Kärki, Törnävä sekä Nurmo, Ylistaro ja Peräseinäjoki."
+  },
+  {
+    "otsikko": "Junat, maantiet, lentoasemat ja paikallisbussit Seinäjoella",
+    "avainsanat": ["juna", "tampere", "helsinki", "oulu", "valtatie", "18", "19", "lentoasema", "rengonharju", "vaasa", "bussi", "komia liikenne", "cityapp", "koulukatu", "palveluliikenne"],
+    "teksti": "Seinäjoki on pääradan solmukohta: junat Helsinkiin kulkevat lähes tunnin välein, ja matka-aika on Tampereelle n. 1 t 5 min, Helsinkiin n. 2 t 50 min ja Ouluun n. 3 t. Kaupunki sijaitsee valtateiden 18 ja 19 risteyksessä. Seinäjoen lentoasemalle (Rengonharju) on n. 10 km ja Vaasan lentoasemalle sekä satamaan n. 80 km. Kaupunkibusseja ajaa Komia Liikenne (keskustan lähtöpysäkit Koulukadulla välillä Kirkkokatu-Torikatu ja Torikatu-Kauppakatu), ja aikataulut, reitit, liput sekä reaaliaikainen seuranta löytyvät maksuttomasta CityApp-sovelluksesta. Palveluliikenne toimii keskustan, Nurmon, Peräseinäjoen ja Ylistaron alueilla."
+  },
+  {
+    "otsikko": "Ideapark Seinäjoki ja keskustan palvelut",
+    "avainsanat": ["ideapark", "suupohjantie", "jouppi", "citymarket", "kärkkäinen", "pysäköinti", "katsastus", "autopesula", "suutari", "päiväkoti", "shoppailu", "keskusta"],
+    "teksti": "Seinäjoen keskusta on tiivis ja tasainen, joten kivijalkaliikkeet, kahvilat ja peruspalvelut hoituvat kävellen tai pyörällä. Ideapark Seinäjoki (Suupohjantie 57, Jouppi, n. 2 km keskustasta valtatie 67:n ja Suupohjantien risteyksessä) on Etelä-Pohjanmaan suurin yksitasoinen kauppakeskus: yli 100 liikettä (mm. K-Citymarket ja Kärkkäinen), lähes 20 ravintolaa ja kahvilaa, maksuton pysäköinti sekä katsastusasema, 24/7-autopesula, suutari ja päiväkoti."
+  },
+  {
+    "otsikko": "Uimahalli, liikuntahallit ja sisäaktiviteetit",
+    "avainsanat": ["uimahalli", "kirkkokatu", "vesiliukumäki", "höyrysauna", "kuntosali", "nurmohalli", "ritolahalli", "kirmaushalli", "duudsonit", "dap", "hollywood", "keilaus", "minigolf", "vr", "pakohuone", "harrastus"],
+    "teksti": "Seinäjoen Uimahalli-Urheilutalo (Kirkkokatu 15) tarjoaa uima-altaat, vesiliukumäen, höyrysaunan, kuntosalin ja ison palloilusalin (arvotavarat kannattaa lukita pukukaappiin). Muita isoja halleja ovat Nurmohalli, Ritolahalli ja Kirmaushalli. Ideaparkin yhteydessä toimivat Duudsonit Activity Park (trampoliinit, skeittiparkki, kiipeily, peliareena) ja Viihdekeskus Hollywood (hohtokeilaus, minigolf, VR-pelit, pakohuoneet). Koululaisille järjestetään maksutonta harrastustoimintaa koulupäivän yhteydessä."
+  },
+  {
+    "otsikko": "Kulttuurikohteet ja kesätapahtumat Seinäjoella",
+    "avainsanat": ["solar sound", "provinssi", "tangomarkkinat", "vauhtiajot", "rytmikorjaamo", "areena", "omasp", "kaupunginteatteri", "taidehalli", "museo", "festivaali", "keikka"],
+    "teksti": "Kulttuuria ja tapahtumia tarjoavat Seinäjoen kaupunginteatteri, Seinäjoen taidehalli ja Etelä-Pohjanmaan museo, ja keikkoja sekä tapahtumia järjestetään Rytmikorjaamolla, Seinäjoki Areenalla ja OmaSp Stadionilla. Kesän isoja tapahtumia ovat Provinssi, Tangomarkkinat, Vauhtiajot ja Solar Sound Festival."
   }
 ]
+
 
 
 
