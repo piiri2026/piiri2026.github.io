@@ -1,0 +1,42 @@
+[
+  {
+    "otsikko": "Seinäjoki perustiedot",
+    "avainsanat": ["seinäjoki", "kaupunki", "etelä-pohjanmaa", "maakuntakeskus", "historia", "perustettu"],
+    "teksti": "Seinäjoki on Etelä-Pohjanmaan maakuntakeskus. Seinäjoen kunta perustettiin vuonna 1868, kauppalaksi se tuli vuonna 1931 ja kaupungiksi vuonna 1960. Kaupunkiin ovat liittyneet Seinäjoen maalaiskunta (1959), Peräseinäjoki (2005) sekä Nurmo ja Ylistaro (2009)."
+  },
+  {
+    "otsikko": "Piirin alue (ent. Törnävän sairaala-alue)",
+    "avainsanat": ["piiri", "törnävä", "sairaala-alue", "vesitorni", "seurala", "kirkko", "tori"],
+    "teksti": "Piiri on vehreä ja historiallinen alue entisen Törnävän piirimielisairaalan ympäristössä Seinäjoella. Alueen tunnettuja rakennuksia ovat punatiilinen vanha vesitorni (1928), arkkitehti Axel Mörnen suunnittelema Seurala (1928) ja Piirin kirkko (vihitty kirkoksi 1964). Piirin tori toimii tapahtuma- ja kohtaamisaukiona Ravintola Verstaan ja vanhan vesitornin vieressä."
+  },
+  {
+    "otsikko": "Piirintie 11 ja lähipalvelut",
+    "avainsanat": ["piirintie", "sevas", "asunto", "kerrostalo", "koskenala", "kauppa", "apteekki", "keskussairaala", "y-talo"],
+    "teksti": "Piirintie 11 (60220 Seinäjoki) on Sevas Kodit Oy:n kuusikerroksinen kerrostalokohde (73 asuntoa), joka valmistui vuoden 2025 lopussa. Kävelymatkoja Piirintie 11:stä: Seinäjoen keskussairaalan pääsisäänkäynti n. 0,4 km, Y-talo n. 0,6 km, Kyrkösjärven uimaranta n. 0,9 km, K-Supermarket Koskenala n. 1,1 km, S-market Törnävä n. 1,4 km sekä S-market Kivistö ja Kivistön apteekki n. 1,7 km."
+  },
+  {
+    "otsikko": "Sairaalamuseo, Ravintola Verstas ja Teatteri Hysteria",
+    "avainsanat": ["sairaalamuseo", "museo", "verstas", "lounas", "ravintola", "hysteria", "teatteri", "seuralantie"],
+    "teksti": "Piirin alueella toimiva Sairaalamuseo esittelee suomalaisen mielenterveystyön ja eteläpohjalaisen terveydenhuollon historiaa noin 40 näyttelyhuoneessa ja yli 15 000 esineen kokoelmalla. Osoitteessa Seuralantie 25 toimivat saman katon alla Ravintola Verstas (lounas arkisin ma-pe klo 10.30-14.00 sekä teatteri- ja illallispalvelut) ja ammattiteatteri Teatteri Hysteria."
+  },
+  {
+    "otsikko": "Kyrkösjärvi, Käpälikkö ja ulkoilureitit",
+    "avainsanat": ["kyrkösjärvi", "käpälikkö", "sirius", "oravapolku", "luontopolku", "esteetön", "järvilaavu", "talvireitti", "kalastus", "uimaranta", "frisbeegolf"],
+    "teksti": "Kyrkösjärvi on suosittu ulkoilu- ja virkistysalue Piirin kupeessa. Osoitteessa Kyrkösvuorentie 26 sijaitsevat esteetön Luontotalo Käpälikkö (reittikarttoja, kalastuslupia ja vuokrattavia tiloja) sekä Sirius-kota. Reittejä: Kyrkösjärven luontopolku (3,8 km ja 6 km), esteetön luontopolku (2,2 km suuntaansa Järvilaavulle), talvireitti Järvilaavulle (n. 1 km suuntaansa) ja lasten esteetön Oravapolku (n. 600-650 m). Alueella on myös uimaranta, frisbeegolfratoja ja kalastusmahdollisuuksia."
+  },
+  {
+    "otsikko": "Aalto-keskus, Lakeuden Risti ja Apila-kirjasto",
+    "avainsanat": ["aalto", "alvar aalto", "lakeuden risti", "kirkko", "apila", "kirjasto", "kaupungintalo", "keskusta"],
+    "teksti": "Seinäjoen keskustan arkkitehtoninen sydän on Alvar Aallon suunnittelema hallinto- ja kulttuurikeskus (Aalto-keskus), johon kuuluvat muun muassa Lakeuden Risti -kirkko, kaupungintalo, vanha kirjasto, kaupunginteatteri ja virastotalo. Kokonaisuutta täydentää JKMM Arkkitehtien suunnittelema pääkirjasto Apila."
+  },
+  {
+    "otsikko": "Suurtapahtumat Seinäjoella",
+    "avainsanat": ["provinssi", "tangomarkkinat", "vauhtiajot", "tapahtuma", "festivaali", "törnävänsaari"],
+    "teksti": "Seinäjoki tunnetaan kesän suurtapahtumistaan, kuten Törnävänsaaressa järjestettävästä Provinssi-festivaalista, Seinäjoen Tangomarkkinoista ja Vauhtiajot Race & Rock -tapahtumasta. Tarkat vuosittaiset päivämäärät, ohjelmat ja lippuhinnat kannattaa aina tarkistaa tapahtumien omilta sivuilta."
+  },
+  {
+    "otsikko": "Liikenne ja rautatieasema",
+    "avainsanat": ["juna", "rautatieasema", "matkakeskus", "vr", "bussi", "paikallisliikenne", "liikenne"],
+    "teksti": "Seinäjoki on merkittävä rautateiden risteysasema pääradan varrella, ja sieltä on suorat junayhteydet muun muassa Tampereelle, Helsinkiin, Vaasaan ja Ouluun. Ajantasaiset juna- ja bussivuorot kannattaa tarkistaa VR:n ja paikallisliikenteen reittioppaista."
+  }
+]
