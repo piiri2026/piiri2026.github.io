@@ -3352,11 +3352,17 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
 
 
-  function nollaaHiljaisuus() {
+    function nollaaHiljaisuus() {
     clearTimeout(hiljaisuusAjastin);
     if (ikkuna.style.display !== 'flex') return;
     hiljaisuusAjastin = setTimeout(() => {
       if (ikkuna.style.display !== 'flex') return;
+      const puheSoi = ('speechSynthesis' in window) && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
+      const audioSoi = Array.from(document.querySelectorAll('audio')).some(a => !a.paused && !a.ended);
+      if (puheSoi || audioSoi) {
+        nollaaHiljaisuus();
+        return;
+      }
       if (puhePaalla) {
         if (tylsaVuoro % 2 === 0) vihella();
         else puhu('Tylsää.');
@@ -3365,6 +3371,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       nollaaHiljaisuus();
     }, 20000);
   }
+
 
   nappi.addEventListener('click', () => setTimeout(nollaaHiljaisuus, 30));
   sulje.addEventListener('click', () => clearTimeout(hiljaisuusAjastin));
