@@ -255,8 +255,121 @@
     "otsikko": "Kulttuurikohteet ja kesätapahtumat Seinäjoella",
     "avainsanat": ["solar sound", "provinssi", "tangomarkkinat", "vauhtiajot", "rytmikorjaamo", "areena", "omasp", "kaupunginteatteri", "taidehalli", "museo", "festivaali", "keikka"],
     "teksti": "Kulttuuria ja tapahtumia tarjoavat Seinäjoen kaupunginteatteri, Seinäjoen taidehalli ja Etelä-Pohjanmaan museo, ja keikkoja sekä tapahtumia järjestetään Rytmikorjaamolla, Seinäjoki Areenalla ja OmaSp Stadionilla. Kesän isoja tapahtumia ovat Provinssi, Tangomarkkinat, Vauhtiajot ja Solar Sound Festival."
+  }  ,
+  {
+    "otsikko": "Lasten alkeisryhmät ja aikuisten matalan kynnyksen liikunta",
+    "avainsanat": ["alkeisryhmä", "perhefutis", "snadikerho", "temppukoulu", "ninjagym", "sirkus", "muudi", "tuuri sport", "4h", "partio", "seurakuntakerho", "höntsäfutis", "virusmäen wushu", "avantouinti"],
+    "teksti": "Lasten alkeisryhmiä: SJK-junioreiden perhefutis (2-4 v) ja Snadikerho, S-Kiekko Junioreiden luistelu ja kiekko (3-8 v, esimerkki 100 eur/kausi), Seinäjoen Taitoluistelijat (3-7 v, 99 eur/kausi), Seinäjoen Voimistelijat (Tähtiseura; perhevoimistelu, temppukoulu 3-4 v, telinevoimistelu ja Ninjagym 5-6 v sekä 7-17 v ryhmät, yksi maksuton kokeilukerta), Sirkus Muudi (1-6 v), Tuuri Sport, 4H, partio (Tasangon Talvikit, Sarka-Versot, Lakeuden Eräpartio) ja maksuttomat seurakuntakerhot (0-6 v). Aikuisille matalan kynnyksen liikuntaa tarjoavat Seinäjoen Sisu (höntsäfutis, keilailu, mailapelit, voimailu, retkeily, myös +55 v), SJK-junioreiden kuntofutis, Virusmäen Wushu (Kirkkokatu 15), Tuuri Sport, MMA Seinäjoki, DGCP (frisbeegolf), Botafogo, Samba Tropical, Kyrönjoen Koskihäjyt ja Lakeuden avantouimarit."
+  },
+  {
+    "otsikko": "Talvikausi: hiihtoladut, Joupiska, pulkkamäet ja avannot",
+    "avainsanat": ["hiihto", "latu", "ensilumenlatu", "joupiska", "laskettelu", "pulkkamäki", "tanelinlampi", "sahanlampi", "avanto", "retkiluistelu", "talvimaastopyöräily", "snowcard"],
+    "teksti": "Hiihtolatuja on Jouppilanvuorella (Jouppilanvuorentie 83), Hallilanvuorella, Honkakylässä ja Kyrkösjärven jäällä (7,5-7,8 km); laduilla kävely ja pulkkailu on kielletty. Jouppilanvuoren ensilumenlatu (1,8 km, josta 1,2 km lumetettu; päivälippu 5 eur, kausilippu 30 eur / perhe 50 eur Cycli Seinäjoelta, alle 12 v maksutta, valot 6.30-22.30); maksuton perhehiihto klo 10-13 la 19.12.2026 ja su 27.12.2026 rajatulla alueella. Joupiskan laskettelukeskuksessa (118 m mpy) on rinteet, parkit, vuokraamo ja Ravintola Nappo (Snowcard; kausikortti 2026-2027 269 eur, norm. 320 eur). Lisäksi 8 km talvimaastopyöräreitti, Kalajärven 1,5 km valaistu retkiluistelurata (tammi-maaliskuu klo 12-21), pulkkamäet Jouppilanvuorella ja Tanelinlammella (Lampitie 10) sekä avannot Sahanlammella (kulkukoodi 10 eur/kausi Uimahalli-Urheilutalolta), Tanelinlammella ja Veneskosken louhoksella."
+  },
+  {
+    "otsikko": "Julkiset terveyspalvelut, päivystys ja OmaEP",
+    "avainsanat": ["päivystys", "116117", "omaep", "y-talo", "kiirevastaanotto", "keskussairaala", "laboratorio", "hammaspäivystys", "mielenterveys", "terapianavigaattori", "kriisipäivystys", "synnytys"],
+    "teksti": "Hätänumero 112, Päivystysapu (24/7) 116 117, Myrkytystietokeskus 0800 147 111, Sosiaali- ja kriisipäivystys 044 470 0444, Synnytysvastaanotto 06 415 4726 ja digiasiointi omaep.fi. Sote-keskus Y-talo (Koskenalantie 18, ovi Y7 ma-pe 6.30-19, la-su 10-19, vaihde 06 415 4111): vastaanotot tiimeittäin, kiirevastaanotto (ajanvarauksella; la-su klo 9-18 ovi Y9), ensiapu (24 h), laboratorio (06 415 8813), röntgen, fysioterapia ja apuvälineet (044 418 1888); bussi 10 kulkee tunnin välein. Keskussairaala (Hanneksenrinne 7, ovi C1 ma-pe 6.30-20, la-su 10-20): yhteispäivystys 24 h (omaiset 06 415 3077). Suun terveydenhuollon ilta- ja viikonloppupäivystys Y-talossa 044 425 5915 (ma-to 15.30-21, pe/aatot 14-21, la-su/pyhät 8-21). Mielenterveyden perustaso (18+, maksuton, ilman lähetettä) Terapianavigaattorin kautta, OmaEP-chat (ma-to 9-15, pe 9-14) tai 06 230 7930 (ma-pe 9-12); psykiatrian päivystys 24 h 06 415 4313."
+  },
+  {
+    "otsikko": "Perhekeskus, Ikäkeskus, omaishoito ja yksityiset lääkärikeskukset",
+    "avainsanat": ["perhekeskus", "neuvola", "ikäkeskus", "kotihoito", "omaishoito", "terveystalo", "mehiläinen", "pihlajalinna", "ruukintie"],
+    "teksti": "Seinäjoen perhekeskus (Ruukintie 2, ma-pe 7.30-16.30, info 044 470 0406): äitiys-, lasten- ja perhesuunnitteluneuvolat 06 230 7900 (ma-to 7-14, pe 7-13), maksuton asiakasohjaus 06 230 7850 ja OmaEP-chat (ma-pe 9-15) sekä perheoikeudelliset palvelut 040 677 2900. Ikäkeskus (Ruukintie 2, ma-pe 9-12, ikakeskus@hyvaep.fi) neuvoo ikäihmisten palveluista; kotihoidon päivystys 06 230 7920 (klo 7-21.45) ja omaishoidon tuen palkkiot 2026 luokissa I-IV ovat 530,00, 787,10, 933,17 ja 2 197,67 eur/kk (tiedustelut 06 230 7550). Yksityiset keskustassa: Terveystalo (Vapaudentie 24-26, ma-to 7.15-20, pe 7.15-18, la-su 9-16, 4 h maksuton pysäköinti), Mehiläinen (Kauppakatu 1, 010 414 00, ma-to 7.30-19, pe 7.30-16, la 9-16) ja Pihlajalinna (Keskuskatu 5, 010 312 010, ma-to 7.30-19, pe 7.30-17, la 10-14)."
+  },
+  {
+    "otsikko": "Seinäjoen 14 suuraluetta, väkiluku, naapurit ja paikallinen naljailu",
+    "avainsanat": ["suuralue", "väkiluku", "uppa", "alakylä", "itikka", "marttila", "ruuhikoski", "kuoras", "kihniä", "lapua", "naljailu", "naapurikunta", "maakunta"],
+    "teksti": "Seinäjoki jakautuu 14 suuralueeseen (väkiluku 67 404 heinäkuun 2026 ennakkotiedossa; suurimpia kaupunginosia Hyllykallio 4 380, Uppa 3 504 ja Alakylä 3 271). Suuralueita ovat mm. Kantakaupunki (Keskusta, Uppa, Itikka, Pohja, Marttila), Läntinen (Jouppi, Jouppila, Huhtala, Pruukinranta, Kärki), Östermyra, Kasperi, Hyllykallio, Nurmo, Keskiseinäjoki, Lakeus, Ruuhikoski, Kuoras, Ylistaro, Kylänpää, Peräseinäjoki ja Kihniä. Naapurikuntia ovat Lapua, Kuortane, Alavus, Virrat, Kurikka, Ilmajoki ja Isokyrö. Hyväntahtoisessa naljailussa nurmolaisia kiusoitellaan oman kunnan ja Jymyn identiteetistä (vastakuitti: Seinäjoki kasvoi kiinni Nurmon tontteihin) ja lapualaisia jääräpäisyydestä (vastakuitti: Seinäjoki on vasta eilen rakennettu risteysasema)."
+  }  ,
+  {
+    "otsikko": "Asuinalueiden vertailu elämäntilanteen mukaan",
+    "avainsanat": ["asuinaluevertailu", "lapsiperhe", "opiskelija", "yksinasuva", "etätyö", "maaseutu", "tanelinranta", "kertunlaakso", "karhuvuori", "pajuluoma", "ritamäki"],
+    "teksti": "Lapsiperheille sopivat pientalo- ja kouluvaltaiset Hyllykallio, Tanelinranta, Kertunlaakso, Karhuvuori, läntinen Seinäjoki (Jouppi, Jouppila, Pruukinranta, Kärki, Huhtala), Törnävä ja Nurmon keskus. Opiskelijoille ja autottomille helpoin on kantakaupunki (Keskusta, Uppa, Itikka, Pohja, Marttila), ja rauhallisempia lähialueita ovat Jouppi ja Huhtala. Yksinasuvalle tai etätyöläiselle sopivat keskusta palveluineen tai luonnonläheisemmät Pajuluoma ja Hallilanvuoren ympäristö. Isoa tonttia ja maaseudun rauhaa etsivälle sopivat Peräseinäjoki ja Kalajärvi, Ylistaro (esim. Ritamäki Ookilassa) sekä Nurmon Koura."
+  },
+  {
+    "otsikko": "Eteläpohjalaisen murteen pronominit, sanasto ja sanonnat",
+    "avainsanat": ["moon", "soot", "moomma", "tootta", "kropsu", "ankkastukki", "umpelooset", "lavitta", "hantuuki", "piskotikku", "joppari", "peräloosteri", "träillä", "kuusalla", "kissit"],
+    "teksti": "Olla-verbi murteessa: moon (minä olen), soot (sinä olet), son (hän/se on), moomma (me olemme), tootta (te olette), non (he ovat). Sanoja: lavitta = tuoli, soutulavitta = keinutuoli, karteekit = verhot, hantuuki = käsipyyhe, markki = piha, kropsu = uunipannukakku, ankkastukki = pullapitko, umpelooset = perunat, muru = karkki, peräruoka = jälkiruoka, sosimet = aterimet, piskotikku = sateenvarjo, joppari = tarakka, lesta = satula, peräloosteri = tavaratila, pöröttää = peruuttaa, holotna = kylmä, lipoonen = liukas, toimittaa = puhua, kehua = kertoa, tormoottaa = kiiruhtaa. Sanontoja: Notta he! = ole hyvä; Oho! = anteeksi törmätessä; olla träillä / kuusalla = olla ajan tasalla; Kyllä kissit tiätää = kuiva väistelevä vastaus."
+  },
+  {
+    "otsikko": "Työmarkkinat, suurimmat työnantajat ja Into Seinäjoki",
+    "avainsanat": ["työpaikka", "työnantaja", "atria", "eepee", "valio", "finn-power", "käyttöauto", "rinta-jouppi", "jucat", "ferrum", "into seinäjoki", "toihinseinajoelle"],
+    "teksti": "Seinäjoella on noin 32 000 työpaikkaa ja lähes 5 000 yritystä; pääsektoreita ovat sote, teollisuus (elintarvike ja metalli), kauppa ja autokauppa, rakentaminen ja koulutus. Suurimpia työnantajia (noin-lukuja): Hyvaep (n. 11 000 koko alueella), Seinäjoen kaupunki (n. 3 000), Atria (n. 1 700), Eepee (n. 1 300), Sedu (n. 750), Valio (n. 450), Finn-Power (n. 410), SeAMK (n. 400-470), Käyttöauto (n. 260) ja J. Rinta-Jouppi (n. 230), sekä mm. Jucat ja Ferrum Steel. Avoimia paikkoja kokoaa toihinseinajoelle.fi ja yrityspalveluita tarjoaa Into Seinäjoki (intoseinajoki.fi)."
+  },
+  {
+    "otsikko": "Perinneruoat, Mallaskosken panimo ja keskustan ravintolaklassikot",
+    "avainsanat": ["leipäjuusto", "narskujuusto", "klimppisoppa", "mallaskoski", "panimo", "alma", "juurella", "valkoinen puu", "äärellä", "perinneruoka"],
+    "teksti": "Etelä-Pohjanmaa tuottaa n. 14 % Suomen ruoasta; perinneherkkuja ovat leipäjuusto (narskujuusto), klimppisoppa, kropsu, ohraryyni- ja rusinamakkara, veriropsu ja makea makaronilaatikko. Mallaskosken panimo (Vesitorninkatu 1, per. 1921, tehdas 1928) tarjoaa kesäisin koskenrantaterassin ja talvisin ryhmätilauksia, panimokierroksia sekä myymälän (to-pe klo 15-18). Keskustan klassikoita: Ravintola Alma (rautatieaseman vieressä, v. 1909 talo), lähiruokaravintola Juurella (Kauppakatu 19, ke-pe klo 16-, la klo 15-), Valkoinen Puu Café & Shop (Kauppakatu 6B, ma-pe 11-19, la 11-18, su 12-17) sekä Kalevan Navetan Äärellä Kuppi + Kattila (Nyykoolinkatu 25, lounas ti-la 11-14)."
+  },
+  {
+    "otsikko": "Historia ja Aalto-keskus Unescon maailmanperintökohteena",
+    "avainsanat": ["unesco", "maailmanperintö", "wasastjerna", "tikkakoski", "nassakka", "nyykoolinmäki", "oikorata", "elissa aalto", "kansalaistori", "lassila", "oopeaa"],
+    "teksti": "Abraham Falander (aateloitu Wasastjernaksi 1808) perusti Östermyran ruukin Tikkakoskelle 1798, ja Gustaf Adolf Wasastjerna ruutitehtaan 1825 (ruutimakasiinista tuli Törnävän kirkko). Vaasan rata avattiin 1883 Yli-Marttilan maille (etäälle ruutitehtaasta), Oulun rata 1886, kauppala perustettiin 1931, kaupunki 1.1.1960 ja Tampere-Parkano-oikorata 1971. Alvar Aallon nuoruudentyö suojeluskuntatalo on vuosilta 1924-1926. Kuuden rakennuksen ja Kansalaistorin (1988) Aalto-keskus (Lakeuden Risti 65,2 m vihitty 10.4.1960, kaupungintalo 1961-62, kirjasto 1964-65, seurakuntakeskus 1964-66, virastotalo 1966-68, kaupunginteatteri 1986-87) liitettiin osana Aalto Works -kokonaisuutta Unescon maailmanperintöluetteloon 26.7.2026. Apila valmistui 2012 ja uusi rautatieasema (OOPEAA) 4.12.2024."
+  },
+  {
+    "otsikko": "Vaakuna, Avaruuden pääkaupunki, ystävyyskaupungit ja kuriositeetit",
+    "avainsanat": ["vaakuna", "avaruuden pääkaupunki", "ystävyyskaupunki", "schweinfurt", "koszalin", "sopron", "melitopol", "patsaskierros", "cityhirvi", "pinaattilätty", "kivenneva", "datakeskus", "pinta-ala"],
+    "teksti": "Olof Erikssonin suunnittelema puhuva vaakuna (vahvistettu 16.5.1951; sininen sakaraharjainen aaltokoroinen muuri hopeakilvessä) säilytettiin kuntaliitoksessa valtuuston äänin 32-18 (15.12.2008). Iskulause Avaruuden pääkaupunki (22.8.2018) viittaa avaraan lakeuteen. Ystävyyskaupunkeja ovat Schweinfurt, Koszalin, Sopron, Chongqingin Jiangjin ja Melitopol (yhteistyökaupunki Changsha). Keskustan n. 4 km patsaskierros kattaa mm. Katkenneen taipaleen, Heimotulet, Elämän lähteellä, Klemetti-Kuulan patsaan, Cityhirven (Kalevankatu 9) ja Silja Selosen Linnut-muraalit. Pinta-ala on 1 469,23 km2 (kunnallisvero 2025: 9,2 %); Atria tekee Seinäjoella miljoonia pinaattilättyjä vuodessa, ja huhtikuussa 2026 tehtiin Kivennevan datakeskuksen tonttikauppa Pure DC Projects Oy:n kanssa (n. 1,2 mrd. eur hanke)."
+  }  ,
+  {
+    "otsikko": "Arjen perussanat ja asiointifraasit (suomi, englanti, ruotsi)",
+    "avainsanat": ["englanti", "ruotsi", "käännös", "tervehdys", "kiitos", "anteeksi", "rautatieasema", "lasku", "apteekki"],
+    "teksti": "Hei = Hello = Hej; Hyvää huomenta = Good morning = God morgon; Kiitos = Thank you = Tack; Ole hyvä = Here you go = Varsågod; Anteeksi = Excuse me / Sorry = Ursäkta / Förlåt; Mitä kuuluu? = How are you? = Hur mår du?; Asun Seinäjoella = I live in Seinäjoki = Jag bor i Seinäjoki; Missä on rautatieasema? = Where is the railway station? = Var ligger järnvägsstationen?; Voinko maksaa kortilla? = Can I pay by card? = Kan jag betala med kort?; Lasku, kiitos = The bill, please = Notan, tack; Tarvitsen lääkäriä = I need a doctor = Jag behöver en läkare; Soita 112 = Call 112 = Ring 112."
+  },
+  {
+    "otsikko": "Työelämän sanasto ja haastattelufraasit (suomi, englanti, ruotsi)",
+    "avainsanat": ["työsopimus", "koeaika", "palkkalaskelma", "verokortti", "esityslista", "pöytäkirja", "työhaastattelu", "ansioluettelo", "cv", "käännös"],
+    "teksti": "Työsopimus = Employment contract = Anställningsavtal; Koeaika = Probation period = Provanställning / prövotid; Esihenkilö = Supervisor = Närmaste chef; Vuosiloma = Annual leave = Semester; Sairauspoissaolo = Sick leave = Sjukfrånvaro; Palkkalaskelma = Payslip = Lönebesked; Verokortti = Tax card = Skattekort; Esityslista = Agenda = Dagordning; Pöytäkirja = Meeting minutes = Protokoll; Määräaika = Deadline = Deadline; Etätyö = Remote work = Distansarbete; Olet mykistyksellä = You are on mute = Du har mikrofonen avstängd; Ansioluettelo = Resume / CV = Meritförteckning / CV; Palkkatoive = Salary expectation = Löneanspråk."
+  },
+  {
+    "otsikko": "Eteläpohjalainen murre englanniksi ja ruotsiksi",
+    "avainsanat": ["murrekäännös", "moon", "porstua", "kropsu", "piskotikku", "komia", "kökkä", "englanti", "ruotsi"],
+    "teksti": "Moon = I am = Jag är; Soot = You are = Du är; Son = He/she/it is = Han/hon/det är; Porstua = Entrance hall = Farstu; Lavitta = Chair = Stol; Kranni = Neighbor = Granne; Kökkä = Community work bee = Talko; Kropsu = Oven-baked pancake = Ugnspannkaka; Piskotikku = Umbrella = Paraply; Komia = Grand / handsome = Ståtlig; Holotna = Freezing cold = Iskallt; Olla träillä = To be in the loop = Att vara med i svängarna; Notta he! = Here you go, then! = Varsågod då!."
+  },
+  {
+    "otsikko": "Nuorten, 30-vuotiaiden ja 50-vuotiaiden menopaikat ja yöelämä",
+    "avainsanat": ["jojo", "sauma", "yöelämä", "baari", "pubi", "wilson", "bar 15", "wäinö", "karma", "still standing", "kultainen kulaus", "ursa", "kainasto"],
+    "teksti": "Nuorille (maksuton ja päihteetön) toimivat mm. Nuorten kohtaamispaikka JOJO (13-28 v), Skeittihalli Sauma ja ke klo 15-16.30 maksuton palloiluvuoro Uimahalli-Urheilutalossa (13-17 v). 30-vuotiaiden suosikkeja ovat padel, Jouppilanvuori, keskustan ravintolat (Juurella, Talriikki, Vinola, Alma, Juku), Wilson Pub (Torikatu 2), Bar 15 (Kauppakatu 15), Ale Pub Wäinö & Galaxie (Kalevankatu 2), Karma (Kauppatori 3, auki 04.30 asti) ja Rytmikorjaamo (Vaasantie 11). 50-vuotiaiden iltoihin sopivat avantouinti, Ruuhikoski Golf, kansalaisopisto, Lakeuden Ursan observatorio, Culture Club Still Standing (Torikatu 9), Kultainen Kulaus (Kalevankatu 10) ja Kainaston kesäteatteri."
+  },
+  {
+    "otsikko": "Opiskelijoiden (SAMO, haalaribileet) ja eläkeläisten (+65 v) Seinäjoki",
+    "avainsanat": ["samo", "skimbalot", "wapu", "appro", "kide.app", "kismus", "ohjaamo", "tolkku", "preppaamo", "eläkeliitto", "eläkkeensaajat", "päivätoiminta", "k65"],
+    "teksti": "Framin kampuksella (Kampusranta 11F) toimii opiskelijakunta SAMO (samo.fi, @samobailaa). Maksuton opiskelijailta tiistaisin klo 17-19 nuorisokahvila Kismuksessa (Kalevankatu 12 B), ja alle 30-vuotiaille Ohjaamo, Nuorten Tolkku (18-29 v) ja Preppaamo (16-29 v). Opiskelijatapahtumia (liput Kide.app): haalarikaste, approt (etkot Keskustorilla, Kalevankatu 7), SAMOn Pikkujoulut, Skimbalot (20.1.2027, 19 leimapaikkaa) ja Wapu. Eläkeläisille (+65 v) on K65 Kulttuuritoimintaa, Kahvikekkerit, Seniorisinkkuklubi, Hyvän mielen yhteislenkki, Eläkeliiton Seinäjoen yhdistys, Seinäjoen Eläkkeensaajat (Jouppilantie 23), Seinäjoen Eläkeläiset, Iki-Virkut sekä Hyvaepin kuntouttava päivätoiminta (neuvonta Ikäkeskus, Ruukintie 2)."
+  }  ,
+  {
+    "otsikko": "Koirapuistot, koiran uittopaikat ja eläinlääkäripäivystys",
+    "avainsanat": ["koira", "koirapuisto", "uittopaikka", "brykäri", "tikspac", "eläinlääkäri", "evidensia", "eläinsairaala", "päivystys"],
+    "teksti": "Koirapuistoja (6 kpl): Kasperi (Vuoritie 155, kaksiosainen), Nurmo (Keski-Nurmontie 3, kaksiosainen), Hyllykallio/Kertunlaakso (Kivisaarentie 34, yksiosainen), Huhtala/Sahalampi (Koskenalantie 4, kaksiosainen), Ylistaron Halkosaari (Santintien päässä, yksiosainen) ja Kalajärvi (kaksiosainen). Sallitut uittopaikat: Kyrkösjärven Jalasjärventien puoli (voimalaitoksen jälkeen), Kyrkösvuorentien veneenlaskupaikka (ei yleinen uimaranta), Törnävän Brykärin puisto ja Kalajärven Veneraitti; yleiset uimarannat sekä Tanelinrannan, Veneskosken ja Kiikun tekolammet ovat kiellettyjä sakon uhalla. Kunnallinen päivystävä eläinlääkäri: 0600 399 001 (3,13 eur/min). Seinäjoen Eläinsairaala (Evidensia, Ravitie 8 B): ma-la 8-21, su 9.30-18, päivystys 0600 418 823, ajanvaraus 0300 484 655."
+  },
+  {
+    "otsikko": "Pysäköinti, sähköauton lataus, talvikunnossapito ja Pajuluoman sillat",
+    "avainsanat": ["seipark", "p-torikeskus", "toriparkki", "p-asema", "moovy", "lataus", "sähköauto", "auraus", "talvipäivystys", "ainonsola", "pultrantie"],
+    "teksti": "Seiparkin hallit: Toriparkki, P-Torikeskus (Kauppatori 1-3, 220 paikkaa, korkeusraja 210 cm, ma-pe 6-21, la-su 9-20; 2 eur/h ekat 3 h, sitten 1 eur/h, 12 eur/vrk, 69 eur/kk Moovylla) ja P-Asema. Seinäjoella on 296 julkista sähköauton latauspistettä (Ideaparkissa 40; Apilan, Jääurheilukeskuksen ja Uimahalli-Urheilutalon edessä 60 kW pikalataus; Torikeskuksessa 80 kW Monta Charge 0,30 eur/kWh; Seiparkissa eParking). Kiireellinen talvipäivystys (9.10.2026-16.4.2027, Kantakaupunki ja Nurmo): 040 034 1057 (ei tekstiviestejä). Pajuluoman kunnostuksen yhteydessä uusitaan Ainonsola-Sampsansolan ja Pultrantien kevyen liikenteen sillat."
+  },
+  {
+    "otsikko": "Seinäjoen mediat, alueradio ja Facebookin puskaradiot",
+    "avainsanat": ["ilkka-pohjalainen", "epari", "radio suomi", "seinäjokinen", "seinäjokinet", "puskaradio", "lehti", "uutiset"],
+    "teksti": "Alueen päälehti Ilkka-Pohjalainen (ilkkapohjalainen.fi/seinajoki, Koulukatu 10, asiakaspalvelu 020 7120 211) ilmestyy ma-la. Maksuton kaupunkilehti Epari (epari.fi, per. 1926) ilmestyy keskiviikkoisin n. 1 000 noutopisteeseen. Yle Radio Suomi Seinäjoki (Marttilantie 24; 93,1 MHz Lapua ja 96,6 MHz Ähtäri) lähettää alueohjelmaa arkisin klo 13-16; verkkojulkaisuja ovat myös Seinäjokinen ja Seinäjokinet. Facebookissa toimivat Seinäjoen Puskaradio (julkinen, ei myynti-ilmoituksia), Puskaradio Seinäjoki (yksityinen, paikkakunta näkyvissä profiilissa) ja Avoin Puskaradio Seinäjoki (oikea nimi, kasvokuva ja side Seinäjokeen)."
+  },
+  {
+    "otsikko": "Vuodenajat: kesärannat, syksyn klubit ja kevään kelirikko",
+    "avainsanat": ["uimaranta", "epop wake", "ilmiöiden yö", "kelirikko", "kevättapahtuma", "kesä", "syksy", "kevät", "citysaukko"],
+    "teksti": "Uimarantojen vedenlaatua valvotaan 15.6.-31.8.: Tanelinranta (Epop Wake -vesilautailu), Kyrkösjärvi (esteetön), Sahanlampi, Pruukinranta ja Kalajärvi (100 m vesiliukumäki ja SUP-lautailu). Syksyllä käynnistyy Rytmikorjaamon ja Kalevan Navetan klubikausi (mm. Ilmiöiden yö 4.9.), ja Sahanlammen avantokoppi tuodaan paikalle viikolla 40. Maalis-huhtikuun kelirikossa kuivimpia reittejä ovat asfaltoidut jokirantareitit (joilla voi nähdä citysaukkoja), Jouppilanvuoren esteetön reitti ja Paukanevan pitkospuut; kansalaisopiston kevättapahtuma on la 24.4.2027 klo 10-15."
+  },
+  {
+    "otsikko": "Valmiit sade- ja pakkaspäivän ohjelmat ja siirtymät",
+    "avainsanat": ["sadepäivä", "pakkaspäivä", "päiväohjelma", "lapsiperhe", "pariskunta", "taito shop", "parsi", "siirtymä"],
+    "teksti": "Lapsiperheen sisäpäivä (klo 10-18): 10-12 Duudsonit Activity Park ja 12-13.15 lounas Ideaparkissa (maksuton pysäköinti), 13.30-15 pääkirjasto Apila ja Apila-verstas (ajomatka 5-8 min) sekä 15.15-17 Uimahalli-Urheilutalo (2-4 min tai kävellen). Pariskunnan sisäpäivä (klo 11-21): 11-12.30 Kalevan Navetta (Nyykoolinkatu 25; Taidehalli, Taito Shop, Taidelainaamo Parsi, 2 h kiekkopysäköinti), 12.30-13.45 lounas Äärellä Kuppi + Kattilassa, 14.15-15.45 Valkoinen Puu (Kauppakatu 6B) tai Hollywood, 16.15-17.30 Sahanlammen/Tanelinlammen avanto tai höyrysauna ja 18.30-21 illallinen Juurellassa tai Almassa sekä lasillinen Still Standingissa (auto P-Torikeskukseen)."
+  },
+  {
+    "otsikko": "Piirin alueen nykytilanne, Paviljonki 2027 ja tapahtumat",
+    "avainsanat": ["piirille", "rakennus k. karhu", "paviljonki", "kakkukeidas", "maatilatori", "bjorkenheim", "luhtalemmikki", "kallio", "niittyleinikki", "pajkka", "piirin aula", "lemmikkikellari"],
+    "teksti": "Piiri on n. 20 ha:n RKY-suojeltu puisto- ja kulttuurialue Törnävällä (Seuralantie 3, 60220 Seinäjoki, puh. 040 587 0830, piirille.fi, @piirille), jota kehittää Rakennus K. Karhu Oy; alueella toimii jo n. 300 yritystä ja järjestöä. Kohteita: Teatteri Hysteria, Ravintola Verstas, Seurala (jopa 120 hlö), Pajkka, Piirin Aula (Piirintie 3), Sairaalamuseo, Hostel Bjorkenheim (1923), Luhtalemmikin 6 kalustettua huoneistoa, Sevas Kodit Piirintie 11 (73 asuntoa, valmistui 1.1.2026) ja Palvelukoti Kallio (Axel Mörnen katu 2, avattu lokakuussa 2026). Axel Mörnen kadulle valmistuu kesäkuussa 2027 n. 1 460 k-m2 Piirin Paviljonki (tislaamo, KakkuKeidas, Maatilatori, eläinklinikka), ja suunnitteilla on As Oy Niittyleinikki (53 asuntoa). Kausitapahtumia: laskiaissunnuntai, kesälauantai, kekri ja joulunavaus."
   }
 ]
+
+
+
 
 
 
