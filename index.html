@@ -3983,7 +3983,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       puhuJoulu(k.puhe, 1.24, 1.04);
     } else if (mod === 1) {
       naytaKupla('🎅 Hou, hou, hou! Hyvää joulua Piiriltä!', 4500);
-      puhuJoulu('Hou, hou, hou! Hyvää joulua, Piiriltää.', 0.65, 0.86);
+            puhuJoulu('Hou, hou, hou! Hyvää joulua Piiriltä!', 0.65, 0.86);
     } else if (mod === 2) {
       naytaKupla('🎶 Vihelletähän vähä Kulkusia...', 3600);
       vihellaKulkuset();
@@ -3992,7 +3992,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       if (aktiivinen() && jouluAaniPaalla) {
         pysaytaBiisit();
         bottiAudio = new Audio('./tiptap.m4a');
-        bottiAudio.volume = 0.65;
+        bottiAudio.volume = 0.50;
         bottiAudio.play().catch(() => {});
       }
     }
