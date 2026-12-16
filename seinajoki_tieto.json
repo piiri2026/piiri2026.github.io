@@ -58,5 +58,55 @@
     "otsikko": "Liikenne ja rautatieasema",
     "avainsanat": ["juna", "rautatieasema", "matkakeskus", "vr", "bussi", "paikallisliikenne", "liikenne"],
     "teksti": "Seinäjoki on merkittävä rautateiden risteysasema pääradan varrella, ja sieltä on suorat junayhteydet muun muassa Tampereelle, Helsinkiin, Vaasaan ja Ouluun. Ajantasaiset juna- ja bussivuorot kannattaa tarkistaa VR:n ja paikallisliikenteen reittioppaista."
+  },
+  {
+    "otsikko": "Uimahalli, areenat ja liikuntapaikat",
+    "avainsanat": ["uimahalli", "urheilutalo", "seinäjoki areena", "omasp stadion", "stadion", "jäähalli", "liikunta", "uinti"],
+    "teksti": "Seinäjoen keskeisiä liikunta- ja tapahtumapaikkoja ovat Seinäjoen uimahalli-urheilutalo Kirkkokadulla, monitoimihalli Seinäjoki Areena, jalkapallostadion OmaSp Stadion sekä jäähallit. Aukioloajat ja vuorot kannattaa tarkistaa kaupungin ja hallien omilta sivuilta."
+  },
+  {
+    "otsikko": "Urheiluseurat ja palloilulajit",
+    "avainsanat": ["urheilu", "seura", "sjk", "jalkapallo", "spv", "salibandy", "pesäpallo", "maila-jussit", "jymyjussit", "crocodiles"],
+    "teksti": "Seinäjoki on vahva urheilukaupunki. Tunnettuja paikallisia seuroja ovat muun muassa jalkapalloseura SJK, salibandyseura SPV (Seinäjoen Peliveljet), pesäpalloseurat Seinäjoen Maila-Jussit ja JymyJussit sekä amerikkalaisen jalkapallon Seinäjoki Crocodiles."
+  },
+  {
+    "otsikko": "Koulutus, lukiot, Sedu ja SeAMK",
+    "avainsanat": ["koulu", "lukio", "ammattiopisto", "sedu", "seamk", "ammattikorkeakoulu", "opiskelu", "yliopistokeskus"],
+    "teksti": "Seinäjoella voi opiskella peruskoulusta korkeakoulutasolle: kaupungissa toimivat muun muassa Seinäjoen lukio, koulutuskuntayhtymä Sedu (ammatillinen koulutus), Seinäjoen ammattikorkeakoulu (SeAMK) sekä Seinäjoen yliopistokeskus."
+  },
+  {
+    "otsikko": "Kulttuuri, Kalevan Navetta ja teatteri",
+    "avainsanat": ["kalevan navetta", "taidehalli", "kulttuuri", "kaupunginteatteri", "rytmikorjaamo", "keikka", "taide"],
+    "teksti": "Kulttuuritarjontaa kokoavat historiallisessa punatiilirakennuksessa toimiva taide- ja kulttuurikeskus Kalevan Navetta (mm. Seinäjoen taidehalli ja tapahtumatiloja), Seinäjoen kaupunginteatteri sekä elävän musiikin klubi Rytmikorjaamo."
+  },
+  {
+    "otsikko": "Ostospaikat ja kauppakeskukset",
+    "avainsanat": ["kauppa", "ostokset", "ideapark", "torikeskus", "epstori", "keskustori", "jouppi"],
+    "teksti": "Ostoksille pääsee sekä Seinäjoen keskustassa (mm. Keskustori, Torikeskus ja Epstori) että Joupin alueella sijaitsevassa suuressa Ideapark Seinäjoki -kauppakeskuksessa. Piirintie 11:tä lähin ruokakauppa on K-Supermarket Koskenala (n. 1,1 km)."
+  },
+  {
+    "otsikko": "Entiset liitoskunnat: Nurmo, Ylistaro ja Peräseinäjoki",
+    "avainsanat": ["nurmo", "ylistaro", "peräseinäjoki", "liitoskunta", "kuntaliitos", "kalajärvi", "kyrönjoki"],
+    "teksti": "Seinäjoen laajaan kaupunkialueeseen kuuluvat entiset kunnat Peräseinäjoki (liittyi 2005, tunnettu mm. Kalajärven matkailualueesta), Nurmo (liittyi 2009) sekä Kyrönjoen halkoma Ylistaro (liittyi 2009)."
+  },
+  {
+    "otsikko": "Vesistöt ja joet",
+    "avainsanat": ["joki", "järvi", "vesistö", "kyrönjoki", "seinäjoki", "kalajärvi", "tekojärvi"],
+    "teksti": "Seinäjoen alueen keskeisiä vesistöjä ovat kaupungin halki virtaava Seinäjoki, Ylistaron halki kulkeva Kyrönjoki sekä rakennetut tekojärvet Kyrkösjärvi ja Kalajärvi, jotka palvelevat sekä vesistönsuojelua että virkistyskäyttöä."
+  },
+  {
+    "otsikko": "Terveydenhuolto ja hyvinvointialue",
+    "avainsanat": ["terveys", "sairaala", "keskussairaala", "hyvinvointialue", "päivystys", "y-talo", "m-talo", "116117"],
+    "teksti": "Seinäjoen keskussairaala (Hanneksenrinne 7) sekä viereiset Y-talo ja M-talo sijaitsevat aivan Piirin ja Huhtalan tuntumassa. Kiireellisissä terveysasioissa ennen päivystykseen lähtöä neuvotaan soittamaan Päivystysapuun (116 117), ja hätätilanteessa soitetaan aina 112."
+  },
+  {
+    "otsikko": "Eteläpohjalainen murresanasto A–L",
+    "avainsanat": ["murre", "sanasto", "sana", "eteläpohjalainen", "komia", "notta", "fiini", "kloppi", "kökkä"],
+    "teksti": "Eteläpohjalaisia sanoja: komia = komea tai hieno; notta = että; fiini = hieno tai siisti; kloppi = nuori poika; kökkä = talkoot; flikka = tyttö; häjy = rämäpää tai entisajan puukkojunkkari; kranni = naapuri."
+  },
+  {
+    "otsikko": "Eteläpohjalainen murresanasto M–Ö",
+    "avainsanat": ["murre", "sanasto", "sana", "pohojalaanen", "ooppua", "pläkkipelti", "rööri", "syrän", "tierän"],
+    "teksti": "Lisää eteläpohjalaisia sanoja ja piirteitä: d-kirjain ääntyy usein r-äänteenä (esim. tierän = tiedän, syrän = sydän, meirän = meidän), ja sanoihin lisätään välivokaaleja (esim. ilima = ilma, jalaka = jalka, pohojalaanen = pohjalainen). Muita sanoja: ooppua = ehtiä tai joutaa; pläkkipelti = ohut pelti; piisaa = riittää."
   }
 ]
