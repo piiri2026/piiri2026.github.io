@@ -4469,6 +4469,37 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 })();
 </script>
 
+<script>
+(() => {
+  document.querySelectorAll('link[href="https://googleapis.com"], link[href="https://gstatic.com"], script[src="https://zgo.at"]').forEach(el => el.remove());
+
+  const pre1 = document.createElement('link');
+  pre1.rel = 'preconnect';
+  pre1.href = 'https://googleapis.com';
+  document.head.appendChild(pre1);
+
+  const pre2 = document.createElement('link');
+  pre2.rel = 'preconnect';
+  pre2.href = 'https://gstatic.com';
+  pre2.crossOrigin = 'anonymous';
+  document.head.appendChild(pre2);
+
+  const fontit = document.createElement('link');
+  fontit.rel = 'stylesheet';
+  fontit.href = 'https://googleapis.com';
+  document.head.appendChild(fontit);
+
+  const gc = document.createElement('script');
+  gc.async = true;
+  gc.setAttribute('data-goatcounter', 'https://goatcounter.com');
+  gc.src = 'https://zgo.at';
+  document.body.appendChild(gc);
+
+  document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+    if (!img.style.aspectRatio) img.style.aspectRatio = '16 / 9';
+  });
+})();
+</script>
 
 
 </body>
