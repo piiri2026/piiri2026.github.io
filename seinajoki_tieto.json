@@ -5,6 +5,11 @@
     "teksti": "Seinäjoki on Etelä-Pohjanmaan maakuntakeskus. Seinäjoen kunta perustettiin vuonna 1868, kauppalaksi se tuli vuonna 1931 ja kaupungiksi vuonna 1960. Kaupunkiin ovat liittyneet Seinäjoen maalaiskunta (1959), Peräseinäjoki (2005) sekä Nurmo ja Ylistaro (2009)."
   },
   {
+    "otsikko": "Seinäjoki-nimen alkuperä",
+    "avainsanat": ["nimi", "alkuperä", "mistä", "seinä", "joki", "uoma", "penkka"],
+    "teksti": "Seinäjoki on saanut nimensä kaupungin halki virtaavasta Seinäjoesta. Nimen taustalla pidetään joen jyrkkiä, seinämäisiä savipenkkoja ja paikoin suoraseinäistä uomaa, joka erottuu tasaisesta lakeusmaastosta."
+  },
+  {
     "otsikko": "Piirin alue (ent. Törnävän sairaala-alue)",
     "avainsanat": ["piiri", "törnävä", "sairaala-alue", "vesitorni", "seurala", "kirkko", "tori"],
     "teksti": "Piiri on vehreä ja historiallinen alue entisen Törnävän piirimielisairaalan ympäristössä Seinäjoella. Alueen tunnettuja rakennuksia ovat punatiilinen vanha vesitorni (1928), arkkitehti Axel Mörnen suunnittelema Seurala (1928) ja Piirin kirkko (vihitty kirkoksi 1964). Piirin tori toimii tapahtuma- ja kohtaamisaukiona Ravintola Verstaan ja vanhan vesitornin vieressä."
@@ -28,6 +33,21 @@
     "otsikko": "Aalto-keskus, Lakeuden Risti ja Apila-kirjasto",
     "avainsanat": ["aalto", "alvar aalto", "lakeuden risti", "kirkko", "apila", "kirjasto", "kaupungintalo", "keskusta"],
     "teksti": "Seinäjoen keskustan arkkitehtoninen sydän on Alvar Aallon suunnittelema hallinto- ja kulttuurikeskus (Aalto-keskus), johon kuuluvat muun muassa Lakeuden Risti -kirkko, kaupungintalo, vanha kirjasto, kaupunginteatteri ja virastotalo. Kokonaisuutta täydentää JKMM Arkkitehtien suunnittelema pääkirjasto Apila."
+  },
+  {
+    "otsikko": "Kaupunginosat ja asuinalueet",
+    "avainsanat": ["kaupunginosa", "asuinalue", "huhtala", "törnävä", "kivistö", "jouppila", "pohja", "kasperi", "pruukinranta", "hyllykallio"],
+    "teksti": "Seinäjoen tunnettuja kaupunginosia ja asuinalueita ovat muun muassa Keskusta, Huhtala, Törnävä, Kivistö, Jouppila, Pruukinranta, Pohja, Kasperi, Kärki, Simuna ja Hyllykallio. Piirintie 11 sijaitsee Huhtalan puolella aivan Törnävän ja historiallisen Piirin alueen kupeessa."
+  },
+  {
+    "otsikko": "Jouppilanvuori ja Paukaneva",
+    "avainsanat": ["jouppilanvuori", "paukaneva", "luonto", "pitkospuut", "kuntoportaat", "hiihto", "latu", "suo", "retkeily"],
+    "teksti": "Kyrkösjärven lisäksi Seinäjoen suosituimpia ulkoilualueita ovat Jouppilanvuoren kuntoradat, kuntoportaat, esteetön elämyspolku ja talviset hiihtoladut sekä Paukanevan laaja suoalue pitkospuineen ja lintutorneineen."
+  },
+  {
+    "otsikko": "Törnävän kartanoalue ja museot",
+    "avainsanat": ["kartano", "etelä-pohjanmaan museo", "kivimakasiini", "ruutipuisto", "museoalue", "nähtävyys"],
+    "teksti": "Törnävän kartanon ja puiston historiallisessa miljöössä toimii Etelä-Pohjanmaan museo, jonka näyttelyt esittelevät maakunnan historiaa ja kulttuuriperintöä. Alueella on myös vanhoja kivimakasiineja ja vehreitä puistoreittejä."
   },
   {
     "otsikko": "Suurtapahtumat Seinäjoella",
