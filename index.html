@@ -3654,10 +3654,47 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const ots = (item.teksti || gal).replace(/</g, '&lt;');
       return `<button type="button" onclick="avaaLightbox('${gal}',${idx})" style="display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.75rem;line-height:1.25"><img src="${kuvaSrc}" alt="${ots}" onerror="this.onerror=null;this.src='${item.tiedosto}'" style="width:68px;height:50px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${ots}</span></button>`;
     }).join('');
-    return `Tarkoititko jotakin näistä sivuston kuvista?<div style="display:flex;flex-direction:column;gap:5px;margin-top:6px">${kortit}</div>`;
+        return `Tarkoititko jotakin näistä sivuston kuvista?<div style="display:flex;flex-direction:column;gap:5px;margin-top:6px">${kortit}</div>`;
   }
-
+  const huumoriKuvat = [
+    { sanat: ['liikenne', 'ruuhka', 'rinki', 'kortteliralli', 'auto'], tiedosto: 'botti_liikenne.png', teksti: 'Liikennetunnelmaa Seinäjoelta' },
+    { sanat: ['liikenne', 'risteys', 'parkki', 'kaista', 'autoilu'], tiedosto: 'botti_liikenne2.png', teksti: 'Lisää liikennetunnelmaa' },
+    { sanat: ['ideapark', 'torikeskus', 'ostoksilla', 'kauppakeskus'], tiedosto: 'botti_ideapark_torikeskus.png', teksti: 'Ideapark vs. Torikeskus' },
+    { sanat: ['keskusta', 'keskuskadulla', 'kauppakatu', 'ydinkeskusta'], tiedosto: 'botti_keskusta.png', teksti: 'Seinäjoen keskustassa' },
+    { sanat: ['nurmo', 'nurmossa', 'nurmon', 'nurmoon'], tiedosto: 'botti_nurmo.png', teksti: 'Terveisiä Nurmosta' },
+    { sanat: ['jouppiska', 'jouppilanvuor', 'joupissa', 'rinne'], tiedosto: 'botti_jouppiska.png', teksti: 'Jouppiskan tunnelmia' },
+    { sanat: ['nuoret', 'nuoriso', 'teini', 'yläkoulu', 'skeitti'], tiedosto: 'botti_nuoret.png', teksti: 'Nuorison menoa' },
+    { sanat: ['maakunta', 'ilmajoki', 'lapua', 'kurikka', 'kauhava'], tiedosto: 'botti_maakunnat.png', teksti: 'Maakuntien vertailua' },
+    { sanat: ['ruoka', 'nälkä', 'lounas', 'syömään', 'grilli'], tiedosto: 'botti_ruoka.png', teksti: 'Evästä pöytään' },
+    { sanat: ['ruoka', 'pizza', 'burger', 'hampurilais', 'kahvi'], tiedosto: 'botti_ruoka2.png', teksti: 'Herkkuhetki' },
+    { sanat: ['kyrkkäri', 'kyrkösjärv'], tiedosto: 'botti_kyrkkäri.png', teksti: 'Kyrkkärin tunnelmia' },
+    { sanat: ['kyrkkäri', 'kyrkösjärv', 'uimaranta', 'laavu'], tiedosto: 'botti_kyrkkäri2.png', teksti: 'Lisää Kyrkkäriltä' },
+    { sanat: ['työ', 'töissä', 'työpaikka', 'duuni', 'ammatti'], tiedosto: 'botti_työ.png', teksti: 'Työelämän meininkiä' },
+    { sanat: ['etelä-pohjanmaa', 'pohjanmaa', 'pohjalaan', 'lakeus'], tiedosto: 'botti_etelä-pohjanmaa.png', teksti: 'Etelä-Pohjanmaan henkeä' },
+    { sanat: ['lapua', 'lapualla', 'lapuan', 'lapualle'], tiedosto: 'botti_lapua.png', teksti: 'Naapurikunta Lapua' },
+    { sanat: ['kasperi', 'kasperissa', 'kasperin', 'hallilanvuor'], tiedosto: 'botti_kasperi.png', teksti: 'Kasperin kulmilta' },
+    { sanat: ['törnävä', 'törnävällä', 'törnävän', 'östermyra'], tiedosto: 'botti_törnävä.png', teksti: 'Törnävän tunnelmia' },
+    { sanat: ['seinäjoki', 'seinäjoella', 'seinäjoen'], tiedosto: 'botti_seinajoki2.png', teksti: 'Seinäjoen menoa' },
+    { sanat: ['seinäjoki', 'seinäjoella', 'seinäjoelle'], tiedosto: 'botti_seinäjoki3.png', teksti: 'Lisää Seinäjoelta' },
+    { sanat: ['50v', 'viisikympp', 'keski-ikä', 'eläke', 'seniori'], tiedosto: 'botti_yli50v.png', teksti: 'Kokemuksen syvällä rintaäänellä' },
+    { sanat: ['provinssi', 'festari', 'törnävänsaari', 'keikka'], tiedosto: 'botti_provinssi.png', teksti: 'Provinssitunnelmaa' },
+    { sanat: ['patikointi', 'vaellus', 'luontopolku', 'lenkki', 'kävely'], tiedosto: 'botti_patkointi.png', teksti: 'Polulle mars' }
+  ];
+  let viestiLaskuriHuumori = 0;
+  let viimeHuumoriViesti = -10;
+  function poimiHuumoriKuva(teksti, estetty) {
+    viestiLaskuriHuumori++;
+    if (estetty || viestiLaskuriHuumori - viimeHuumoriViesti < 4) return '';
+    const q = teksti.toLowerCase();
+    const osumat = huumoriKuvat.filter(h => h.sanat.some(s => q.includes(s)));
+    if (!osumat.length || Math.random() > 0.4) return '';
+    const osuma = osumat[Math.floor(Math.random() * osumat.length)];
+    viimeHuumoriViesti = viestiLaskuriHuumori;
+    const turva = osuma.teksti.replace(/'/g, "\\'");
+    return `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(180,155,130,.35);font-size:.78rem">Ootkos nähäny tätä kuvaa? Heh!<button type="button" onclick="avaaYksittainenKuva('${osuma.tiedosto}','${turva}')" style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.74rem"><img src="${osuma.tiedosto}" alt="${turva}" style="width:68px;height:50px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${osuma.teksti}</span></button></div>`;
+  }
   lomake.addEventListener('submit', async e => {
+
     e.preventDefault();
         const teksti = syote.value.trim();
     if (!teksti) return;
@@ -3710,11 +3747,15 @@ const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lo
         const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
           : d.vastaus.replace(/</g, '&lt;');
-        const kokoHtml = kuvaHtml
+                const huumoriEstetty = Boolean(kuvaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
+        const huumoriHtml = poimiHuumoriKuva(teksti, huumoriEstetty);
+        const kokoHtml = (kuvaHtml
           ? (onRuuhkaVirhe ? kuvaHtml : `${kuvaHtml}<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.28)">Lisätietoa ja muita lähteitä: ${loppuTeksti}</div>`)
-          : loppuTeksti;
-        lisaaViesti(kokoHtml, 'botti', kuvaHtml ? (onRuuhkaVirhe ? 'Tarkoititko jotakin näistä sivuston kuvista?' : 'Tarkoititko jotakin näistä sivuston kuvista? ' + d.vastaus) : loppuTeksti);
+          : loppuTeksti) + huumoriHtml;
+        const perusAani = kuvaHtml ? (onRuuhkaVirhe ? 'Tarkoititko jotakin näistä sivuston kuvista?' : 'Tarkoititko jotakin näistä sivuston kuvista? ' + d.vastaus) : loppuTeksti;
+        lisaaViesti(kokoHtml, 'botti', huumoriHtml ? `${perusAani} Ootkos nähäny tätä kuvaa? Heh heh!` : perusAani);
         return;
+
       }
 
       if (kuvaHtml) {
