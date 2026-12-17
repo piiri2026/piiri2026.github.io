@@ -3608,8 +3608,55 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     if (!puhePaalla && 'speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
   });
 
-            const BOTTIPOLKU = 'https://' + 'piiri-botti.markus-pellonpaa.workers' + '.dev/';
+              const BOTTIPOLKU = 'https://' + 'piiri-botti.markus-pellonpaa.workers' + '.dev/';
   const chatHistoria = [];
+  function etsiSivustonKuvat(teksti) {
+    if (typeof galleriat !== 'object' || !galleriat) return [];
+    const turhat = ['mikä', 'missä', 'kuva', 'kuvia', 'kuvaa', 'hieno', 'jossa', 'onko', 'mistä', 'tämä', 'tuota', 'näytä', 'etsi', 'löytyykö', 'löytyy', 'miltä', 'näyttää', 'haluan', 'nähdä', 'piirin', 'seinäjoen'];
+    const sanat = teksti.toLowerCase().replace(/[^a-zåäö0-9\s]/gi, '').split(/\s+/).filter(s => s.length >= 4 && !turhat.includes(s));
+    if (!sanat.length) return [];
+    const sallitut = ['piirintie11', 'piirintieIlta', 'ymparisto', 'ymparistoIlta', 'joulunavaus2026', 'sairaalamuseo', 'seurala', 'nukketeatteri', 'piirikehittyy', 'verstas', 'tekoaly', 'kapalikko', 'oravapolku', 'luontopolku', 'esteeton', 'talvireitti'];
+    if (typeof henkAvattu !== 'undefined' && henkAvattu) sallitut.push('vili', 'omatupa', 'vieraat', 'muksut', 'mina');
+    const osumat = [];
+    const nahdyt = new Set();
+    sallitut.forEach(gal => {
+      const lista = galleriat[gal];
+      if (!Array.isArray(lista)) return;
+      lista.forEach((item, idx) => {
+        const puhdas = (item.tiedosto || '').replace(/\?.*$/, '');
+        if (!puhdas || nahdyt.has(puhdas)) return;
+        const hakuTeksti = ((item.teksti || '') + ' ' + gal + ' ' + puhdas).toLowerCase();
+                const piste = sanat.reduce((sum, s) => {
+          const alku = s.slice(0, 5);
+          if (hakuTeksti.includes(alku)) return sum + 1;
+          if (alku.length >= 5) {
+            for (let i = 0; i < alku.length; i++) {
+              const malli = alku.slice(0, i) + '.' + alku.slice(i + 1);
+              if (new RegExp(malli).test(hakuTeksti)) return sum + 1;
+            }
+          }
+          return sum;
+        }, 0);
+
+        if (piste > 0) {
+          nahdyt.add(puhdas);
+          osumat.push({ gal, idx, item, piste });
+        }
+      });
+    });
+    return osumat.sort((a, b) => b.piste - a.piste).slice(0, 3);
+  }
+  function teeKuvaEhdotusHtml(osumat) {
+    if (!osumat.length) return '';
+    const kortit = osumat.map(({ gal, idx, item }) => {
+      const puhdas = item.tiedosto.replace(/\?.*$/, '');
+      const kuvaSrc = puhdas === 'sairaalamuseo15.JPG' ? 'peini_sairaalamuseo15.JPG' : (gal === 'tekoaly' || puhdas === 'piirintie7.JPG' ? item.tiedosto : 'pieni_' + puhdas);
+      const ots = (item.teksti || gal).replace(/</g, '&lt;');
+      return `<button type="button" onclick="avaaLightbox('${gal}',${idx})" style="display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.75rem;line-height:1.25"><img src="${kuvaSrc}" alt="${ots}" onerror="this.onerror=null;this.src='${item.tiedosto}'" style="width:68px;height:50px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${ots}</span></button>`;
+    }).join('');
+    return `Tarkoititko jotakin näistä sivuston kuvista?<div style="display:flex;flex-direction:column;gap:5px;margin-top:6px">${kortit}</div>`;
+  }
+
   lomake.addEventListener('submit', async e => {
     e.preventDefault();
         const teksti = syote.value.trim();
@@ -3643,16 +3690,27 @@ const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lo
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kysymys: teksti, konteksti, historia: chatHistoria.slice(-8).join('\n') })
       });
+            const kuvaOsumat = /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti) ? etsiSivustonKuvat(teksti) : [];
+      const kuvaHtml = teeKuvaEhdotusHtml(kuvaOsumat);
       const d = await r.json();
       if (d && d.vastaus) {
         chatHistoria.push('Käyttäjä: ' + teksti);
         chatHistoria.push('Botti: ' + d.vastaus);
-        lisaaViesti(d.vastaus.replace(/</g, '&lt;'), 'botti');
+        const loppuTeksti = d.vastaus.replace(/</g, '&lt;');
+        const kokoHtml = kuvaHtml
+          ? `${kuvaHtml}<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.28)">Lisätietoa ja muita lähteitä: ${loppuTeksti}</div>`
+          : loppuTeksti;
+        lisaaViesti(kokoHtml, 'botti', kuvaHtml ? 'Tarkoititko jotakin näistä sivuston kuvista? ' + d.vastaus : d.vastaus);
+        return;
+      }
+      if (kuvaHtml) {
+        lisaaViesti(kuvaHtml, 'botti', 'Tarkoititko jotakin näistä sivuston kuvista?');
         return;
       }
     } catch (err) {}
+        const varaOsumat = /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti) ? etsiSivustonKuvat(teksti) : [];
+        lisaaViesti(varaOsumat.length ? teeKuvaEhdotusHtml(varaOsumat) : vastaa(teksti), 'botti');
 
-        lisaaViesti(vastaa(teksti), 'botti');
   });
     const pbPaa = document.getElementById('pbPaa');
   const pbPupilliV = document.getElementById('pbPupilliV');
