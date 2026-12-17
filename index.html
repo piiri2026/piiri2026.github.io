@@ -271,10 +271,10 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
 @media(min-width:901px){
   header nav{gap:28px!important}
   header nav > a,header nav > button,header nav > div > button,header .ota-yhteytta,
-  [id^="btn-p11-"],[id^="btn-tek-"]{
+    [id^="btn-p11-"],[id^="btn-tek-"]{
     position:relative;display:inline-flex;align-items:center;justify-content:center;justify-self:center;
     width:fit-content!important;background:none!important;border:none!important;box-shadow:none!important;
-    border-radius:0!important;padding:8px 0!important;color:#e2e8f0
+    border-radius:0!important;padding:12px 10px!important;font-size:1.05rem!important;color:#e2e8f0
   }
   .viiva-teksti{position:relative;display:inline-block}
   .viiva-teksti::after{
@@ -515,7 +515,7 @@ img[loading="lazy"]{aspect-ratio:16/9}
 
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:540px;margin:18px auto 10px;scroll-margin-top:75px">
         <button type="button" id="btn-p11-piirintie11" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="avaaPiirinAlueRyhma('piirintie11')">Piirintie 11</button>
-        <button type="button" id="btn-p11-ymparisto" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="avaaPiirinAlueRyhma('ymparisto')">Ympäristö</button>
+                <button type="button" id="btn-p11-ymparisto" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="avaaPiirinAlueRyhma('ymparisto')">Piirin ympäristö</button>
         <button type="button" id="btn-p11-joulunavaus2026" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="vaihdaPiirintieKansio('joulunavaus2026')">🎄 Joulunavaus 2026</button>
         <button type="button" id="btn-p11-vertailu" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="vaihdaPiirintieKansio('vertailu')">🌓 Päivä vs. Ilta</button>
       </div>
@@ -894,7 +894,7 @@ const galleriat = {
     { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
     { tiedosto: 'ilta6.JPG', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' },
     { tiedosto: 'ilta7.JPG', teksti: 'Seurala on historiallinen juhla- ja tapahtumarakennus' },
-    { tiedosto: 'ilta8.jpg', teksti: 'Piirin kirkko on vuonna 1964 kirkoksi vihitty suojeltu kirkkorakennus' },
+    { tiedosto: 'ilta8.jpg', teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964' },
     { tiedosto: 'ilta9.JPG?v=2', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
     { tiedosto: 'kaarisilta2.JPG', teksti: 'Puinen kaarisilta' },
     { tiedosto: 'ilta10_uusi.JPG', teksti: 'Kartanoalueen huolto- tai varastorakennus' },
@@ -2246,7 +2246,7 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
         hero.src = 'piirintie11_paa.jpg.JPG';
         hero.alt = 'Piirintie 11, Seinäjoki';
       }
-      if (ots) ots.textContent = onYmp ? 'Ympäristö' : 'Piirintie 11';
+      if (ots) ots.textContent = onYmp ? 'Piirin ympäristö' : 'Piirintie 11';
       if (kuv) kuv.style.display = '';
     }
   } else {
@@ -2384,7 +2384,7 @@ function alustaPiiriKartta() {
     {
       nimi: 'Piirin kirkko',
       lat: 62.769222, lon: 22.827636,
-      teksti: 'Seinäjoen seurakunnan historiallinen kirkko vuodelta 1950.',
+      teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
       kuva: 'ilta8.jpg', gal: 'ymparistoIlta', idx: 3, audio: 'opas_kirkko.m4a'
 
     },
@@ -2841,8 +2841,8 @@ function haeAutomaattisetJulkiset() {
   const kansioNimet = {
         piirintie11: { nimi: 'Piirintie 11 (Päivällä)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('piirintie11', true); } },
     piirintieIlta: { nimi: 'Piirintie 11 (Iltaloisteessa)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('piirintieIlta', true); } },
-    ymparisto: { nimi: 'Ympäristö (Päivällä)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('ymparisto', true); } },
-    ymparistoIlta: { nimi: 'Ympäristö (Iltaloisteessa)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('ymparistoIlta', true); } },
+    ymparisto: { nimi: 'Piirin ympäristö (Päivällä)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('ymparisto', true); } },
+    ymparistoIlta: { nimi: 'Piirin ympäristö (Iltaloisteessa)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('ymparistoIlta', true); } },
     joulunavaus2026: { nimi: 'Piirin joulunavaus 2026', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('joulunavaus2026', true); } },
     sairaalamuseo: { nimi: 'Sairaalamuseo', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); } },
     verstas: { nimi: 'Ravintola Verstas', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); } },
