@@ -3684,10 +3684,11 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   let viimeHuumoriViesti = -10;
   function poimiHuumoriKuva(teksti, estetty) {
     viestiLaskuriHuumori++;
-        if (estetty || viestiLaskuriHuumori - viimeHuumoriViesti < 1) return '';
+    if (estetty || viestiLaskuriHuumori - viimeHuumoriViesti < 4) return '';
     const q = teksti.toLowerCase();
     const osumat = huumoriKuvat.filter(h => h.sanat.some(s => q.includes(s)));
-    if (!osumat.length) return '';
+    if (!osumat.length || Math.random() > 0.4) return '';
+
 
     const osuma = osumat[Math.floor(Math.random() * osumat.length)];
     viimeHuumoriViesti = viestiLaskuriHuumori;
