@@ -1118,7 +1118,7 @@ function avaaLightbox(gal, idx, kartalta) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Sairaalamuseosta →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = true; avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); };
-        } else if ((gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_11.JPG') || (gal === 'piirintieIlta' && k.tiedosto === 'ilta7.JPG')) {
+                } else if ((gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_11.JPG') || (gal === 'ymparistoIlta' && k.tiedosto === 'ilta7.JPG')) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Seuralasta →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => avaaSivu('seurala');
@@ -2371,31 +2371,35 @@ function alustaPiiriKartta() {
       nimi: 'Vanha vesitorni (1928)',
       lat: 62.770193, lon: 22.828992,
       teksti: 'Entisen Törnävän piirimielisairaalan historiallinen vesitorni.',
-      kuva: 'piirintie8.JPG', gal: 'piirintie11', idx: 7, audio: 'opas_vesitorni.m4a'
+      kuva: 'piirintie8.JPG', gal: 'ymparisto', idx: 3, audio: 'opas_vesitorni.m4a'
+
     },
     {
       nimi: 'Seurala',
       lat: 62.769196, lon: 22.833422,
       teksti: 'Piirin portilla sijaitseva historiallinen juhla- ja tapahtumatila.',
-      kuva: 'ilta7.JPG', gal: 'piirintieIlta', idx: 7, audio: 'opas_seurala.m4a'
+      kuva: 'ilta7.JPG', gal: 'ymparistoIlta', idx: 2, audio: 'opas_seurala.m4a'
+
     },
     {
       nimi: 'Piirin kirkko',
       lat: 62.769222, lon: 22.827636,
       teksti: 'Seinäjoen seurakunnan historiallinen kirkko vuodelta 1950.',
-      kuva: 'ilta8.jpg', gal: 'piirintieIlta', idx: 8, audio: 'opas_kirkko.m4a'
+      kuva: 'ilta8.jpg', gal: 'ymparistoIlta', idx: 3, audio: 'opas_kirkko.m4a'
+
     },
             {
       nimi: 'Palvelukoti Kallio',
       lat: 62.770754, lon: 22.826986,
       teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille.',
-      kuva: 'ilta6.JPG', gal: 'piirintieIlta', idx: 6, audio: 'opas_kallio.m4a'
+      kuva: 'ilta6.JPG', gal: 'ymparistoIlta', idx: 1, audio: 'opas_kallio.m4a'
+
     },
     {
       nimi: 'Ravintola Verstas & Teatteri Hysteria',
       lat: 62.771184, lon: 22.829299,
       teksti: 'Tunnelmallinen lounas- ja illallisravintola sekä ammattiteatteri.',
-      kuva: 'piirintie7.JPG', gal: 'piirintie11', idx: 6, audio: 'opas_verstas.m4a'
+      kuva: 'piirintie7.JPG', gal: 'ymparisto', idx: 2, audio: 'opas_verstas.m4a'
     },
     {
       nimi: 'Piirin tori',
@@ -2835,12 +2839,13 @@ function tarkistaSalattuMuistutus() {
 // 2. AUTOMAATTINEN HAKU JULKISISTA GALLERIOISTA (tiedostonimen _VVVV-KK-PP perusteella)
 function haeAutomaattisetJulkiset() {
   const kansioNimet = {
-    piirintie11: { nimi: 'Piirintie 11 (Pihapiiriä)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('piirintie11', true); } },
+        piirintie11: { nimi: 'Piirintie 11 (Päivällä)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('piirintie11', true); } },
     piirintieIlta: { nimi: 'Piirintie 11 (Iltaloisteessa)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('piirintieIlta', true); } },
+    ymparisto: { nimi: 'Ympäristö (Päivällä)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('ymparisto', true); } },
+    ymparistoIlta: { nimi: 'Ympäristö (Iltaloisteessa)', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('ymparistoIlta', true); } },
     joulunavaus2026: { nimi: 'Piirin joulunavaus 2026', avaa: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('joulunavaus2026', true); } },
     sairaalamuseo: { nimi: 'Sairaalamuseo', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); } },
     verstas: { nimi: 'Ravintola Verstas', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); } },
-    kapalikko: { nimi: 'Luontotalo Käpälikkö', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('kapalikko'); } },
     kapalikko: { nimi: 'Luontotalo Käpälikkö', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('kapalikko'); } },
     oravapolku: { nimi: 'Lastenreitti Oravapolku', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); setTimeout(() => avaaReittiInfo('oravapolku'), 120); } },
     luontopolku: { nimi: 'Kyrkösjärven luontopolku', avaa: () => { avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); setTimeout(() => avaaReittiInfo('luontopolku'), 120); } },
