@@ -3685,8 +3685,9 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
   function poimiHuumoriKuva(teksti, estetty) {
     viestiLaskuriHuumori++;
     if (estetty || viestiLaskuriHuumori - viimeHuumoriViesti < 4) return '';
-    const q = teksti.toLowerCase();
-    const osumat = huumoriKuvat.filter(h => h.sanat.some(s => q.includes(s)));
+        const siisti = t => t.toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/å/g, 'a').replace(/[^a-z0-9]/g, '');
+    const q = siisti(teksti);
+    const osumat = huumoriKuvat.filter(h => h.sanat.some(s => q.includes(siisti(s))));
     if (!osumat.length || Math.random() > 0.4) return '';
 
 
@@ -3722,7 +3723,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       window.viimeksiOliVitsi = false;
     }
     try {
-const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (1928, Axel Mörne). Piirin kirkko (valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km). Älä oleta kysyjän sukupuolta.';
+const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (1928, Axel Mörne). Piirin kirkko (valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km). Älä oleta kysyjän sukupuolta. Ymmärrä kirjoitusvirheet, yhteen pötköön ilman välilyöntejä kirjoitetut viestit, yleiset lyhenteet (esim. sjk, spv, semi, kesk, prkl, v, kk, km) sekä eteläpohjalainen murre (esim. notta, tierä, flikka, köppä, kyrkkäri, joupiska, vartti). Jos käyttäjä vastaa pelkällä numerolla (kuten 15) iän kysymisen jälkeen tai keskustelun osana, tulkitse se iäksi vuosina.';
+
 
 
             const pyyntoRunko = JSON.stringify({ kysymys: teksti, konteksti, historia: chatHistoria.slice(-8).join('\n') });
