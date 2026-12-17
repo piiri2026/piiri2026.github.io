@@ -3693,19 +3693,22 @@ const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lo
             const kuvaOsumat = /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti) ? etsiSivustonKuvat(teksti) : [];
       const kuvaHtml = teeKuvaEhdotusHtml(kuvaOsumat);
       const d = await r.json();
-      if (d && d.vastaus) {
-        chatHistoria.push('Käyttäjä: ' + teksti);
-        chatHistoria.push('Botti: ' + d.vastaus);
-                const onRuuhkaVirhe = /high demand|try again later/i.test(d.vastaus);
+            if (d && d.vastaus) {
+        const onRuuhkaVirhe = /high demand|try again later|gemini-3\.5-flash-lite:/i.test(d.vastaus);
+        if (!onRuuhkaVirhe) {
+          chatHistoria.push('Käyttäjä: ' + teksti);
+          chatHistoria.push('Botti: ' + d.vastaus);
+        }
         const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
           : d.vastaus.replace(/</g, '&lt;');
         const kokoHtml = kuvaHtml
-          ? (onRuuhkaVirhe ? kuvaHtml : `${kuvaHtml}<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.28)">Lisätietoa ja muita lähteitä: ${loppuTeksti}        </div>`)
+          ? (onRuuhkaVirhe ? kuvaHtml : `${kuvaHtml}<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.28)">Lisätietoa ja muita lähteitä: ${loppuTeksti}</div>`)
           : loppuTeksti;
-        lisaaViesti(kokoHtml, 'botti', kuvaHtml ? 'Tarkoititko jotakin näistä sivuston kuvista? ' + d.vastaus : d.vastaus);
+        lisaaViesti(kokoHtml, 'botti', kuvaHtml ? (onRuuhkaVirhe ? 'Tarkoititko jotakin näistä sivuston kuvista?' : 'Tarkoititko jotakin näistä sivuston kuvista? ' + d.vastaus) : loppuTeksti);
         return;
       }
+
       if (kuvaHtml) {
         lisaaViesti(kuvaHtml, 'botti', 'Tarkoititko jotakin näistä sivuston kuvista?');
         return;
@@ -3878,7 +3881,7 @@ const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lo
       lause = 'Kattokkaa tarkasti opastehet, ettettä eksy';
     } else if (id === 'btn-p11-piirintieIlta' || oc.includes('piirintieIlta')) {
       lause = 'Komiasti loistaa, ei oo yhtää pimiää.';
-    } else if (txt.includes('Piirintie 11 -kuvat')) {
+        } else if (txt.includes('Piirin alue -kuvat')) {
       lause = 'Täälä on palio katteltavaa, kato ny rauhas ympärilles.';
     } else if (oc.includes('yhteysModal') && oc.includes("add('avoin')")) {
       lause = 'Nyttä sää täytät lomakkehen tarkasti.';
