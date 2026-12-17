@@ -236,7 +236,7 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
   .sulje:hover{color:#e2c9af;transform:rotate(-45deg)}
 }
 @media(max-width:900px){
-  #ruudukko-piirintie11,#ruudukko-piirintieIlta,#ruudukko-joulunavaus2026{
+  #ruudukko-piirintie11,#ruudukko-piirintieIlta,#ruudukko-ymparisto,#ruudukko-ymparistoIlta,#ruudukko-joulunavaus2026{
     grid-template-columns:none;
     grid-auto-flow:column;
     grid-auto-columns:72%;
@@ -245,7 +245,7 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
     padding-bottom:8px;
     -webkit-overflow-scrolling:touch
   }
-  #ruudukko-piirintie11 .kuva-kortti,#ruudukko-piirintieIlta .kuva-kortti,#ruudukko-joulunavaus2026 .kuva-kortti{
+  #ruudukko-piirintie11 .kuva-kortti,#ruudukko-piirintieIlta .kuva-kortti,#ruudukko-ymparisto .kuva-kortti,#ruudukko-ymparistoIlta .kuva-kortti,#ruudukko-joulunavaus2026 .kuva-kortti{
     scroll-snap-align:start
   }
 }
@@ -369,7 +369,7 @@ img[loading="lazy"]{aspect-ratio:16/9}
       <button type="button" class="nav-nappi" onclick="document.getElementById('piiriValikko').classList.toggle('auki')">PIIRIN ALUE ▾</button>
       <div class="alavalikko">
         <button type="button" onclick="avaaSivu('kartat')">KARTAT</button>
-        <button type="button" onclick="avaaSivu('piirintie11')">PIIRINTIE 11</button>
+        <button type="button" onclick="avaaSivu('piirintie11')">PIIRIN ALUE -KUVAT</button>
         <button type="button" onclick="avaaSivu('tekoaly')">TEKOÄLYKUVIA</button>
         <button type="button" onclick="avaaSivu('tekemista')">TEKEMISEN PUUTETTA?</button>
       </div>
@@ -412,7 +412,7 @@ img[loading="lazy"]{aspect-ratio:16/9}
     <p class="esittely" style="margin-bottom:20px">Vehreä Piirin kaupunginosa (ent. Törnävän sairaala-alue) Seinäjoella. Tutustu alueen interaktiiviseen karttaan sekä kuviin historiallisista rakennuksista ja Piirintie 11 -kotikorttelista.</p>
         <div class="etusivu-napit" style="gap:10px;margin-bottom:10px">
       <button type="button" class="nappi nappi-toinen" style="padding:10px 14px;font-size:.82rem" onclick="avaaSivu('kartat')">🗺️ Alueen kartta</button>
-      <button type="button" class="nappi nappi-toinen" style="padding:10px 14px;font-size:.82rem" onclick="avaaSivu('piirintie11')">📷 Piirintie 11 -kuvat</button>
+      <button type="button" class="nappi nappi-toinen" style="padding:10px 14px;font-size:.82rem" onclick="avaaSivu('piirintie11')">📷 Piirin alue -kuvat</button>
     </div>
   </div>
 
@@ -513,16 +513,23 @@ img[loading="lazy"]{aspect-ratio:16/9}
       <h2 id="piirintieOtsikko">Piirintie 11</h2>
       <p id="piirintieKuvaus" class="alasivu-kuvaus" style="line-height:1.7;text-align:left;margin-top:12px">Piirintie 11 (60220 Seinäjoki) on <a id="sevasLinkki" href="#" target="_blank" rel="noopener" style="color:#b49b82;font-weight:700;text-decoration:underline">Sevas Kodit Oy:n</a> kerrostalovuokrakohde Huhtalan kaupunginosassa, Törnävän ja Piirin alueen kupeessa. Kohteessa on yhteensä 73 asuntoa kerroksissa 1–6, ja se on valmistunut vuoden 2025 lopussa.</p>
 
-       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:540px;margin:18px auto;scroll-margin-top:75px">
-        <button type="button" id="btn-p11-piirintie11" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="vaihdaPiirintieKansio('piirintie11')">Pihapiiriä</button>
-        <button type="button" id="btn-p11-piirintieIlta" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="vaihdaPiirintieKansio('piirintieIlta')">Iltaloisteessa</button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:540px;margin:18px auto 10px;scroll-margin-top:75px">
+        <button type="button" id="btn-p11-piirintie11" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="avaaPiirinAlueRyhma('piirintie11')">Piirintie 11</button>
+        <button type="button" id="btn-p11-ymparisto" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="avaaPiirinAlueRyhma('ymparisto')">Ympäristö</button>
         <button type="button" id="btn-p11-joulunavaus2026" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="vaihdaPiirintieKansio('joulunavaus2026')">🎄 Joulunavaus 2026</button>
         <button type="button" id="btn-p11-vertailu" class="nappi nappi-toinen" style="padding:10px 8px;font-size:.82rem;white-space:normal;line-height:1.25" onclick="vaihdaPiirintieKansio('vertailu')">🌓 Päivä vs. Ilta</button>
       </div>
+      <div id="p11-aika-valikko" style="display:none;gap:8px;justify-content:center;flex-wrap:wrap;max-width:540px;margin:0 auto 18px;padding:10px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(180,155,130,0.3)">
+        <button type="button" id="btn-p11-aika-paiva" class="nappi nappi-toinen" style="padding:8px 14px;font-size:.8rem" onclick="valitsePiirinAlueAika('paiva')">☀️ Päivällä</button>
+        <button type="button" id="btn-p11-aika-ilta" class="nappi nappi-toinen" style="padding:8px 14px;font-size:.8rem" onclick="valitsePiirinAlueAika('ilta')">🌙 Iltaloisteessa</button>
+      </div>
       <div class="kuva-ruudukko" id="ruudukko-piirintie11" style="display:none"></div>
       <div class="kuva-ruudukko" id="ruudukko-piirintieIlta" style="display:none"></div>
+      <div class="kuva-ruudukko" id="ruudukko-ymparisto" style="display:none"></div>
+      <div class="kuva-ruudukko" id="ruudukko-ymparistoIlta" style="display:none"></div>
       <div class="kuva-ruudukko" id="ruudukko-joulunavaus2026" style="display:none"></div>
       <div id="vertailu-piirintie11" style="display:none;margin-bottom:24px;text-align:left"></div>
+
 
       
       <button type="button" class="nappi" onclick="palaaEtusivulle()">← Takaisin etusivulle</button>
@@ -860,27 +867,30 @@ const SALATTU_MUSA5 = {"s":"iy++YdbvX1fWSGrYY/XgPQ==","i":"Qj5Q581OCBpD6TiB","d"
 
 const galleriat = {
 
-                piirintie11: [
+                  piirintie11: [
     { tiedosto: 'piirintie1.JPG', teksti: 'Piirintie 11 kerrostalo, valmistunut vuoden 2025 lopussa' },
     { tiedosto: 'piirintie2.JPG', teksti: 'Piirintie 11 julkisivu pihalta' },
-    { tiedosto: 'piirintie3.JPG', teksti: 'Piirin lasten puisto' },
-    { tiedosto: 'piirintie4.JPG', teksti: 'Piirin lasten puisto' },
     { tiedosto: 'piirintie5.jpg', teksti: 'Sisäpiha ja oleskelualue' },
     { tiedosto: 'piirintie6.jpg', teksti: 'Sisäpihaa' },
-    { tiedosto: 'piirintie7.JPG', teksti: 'Teatteri Hysteria ja Ravintola Verstas' },
-    { tiedosto: 'piirintie8.JPG', teksti: 'Piirin vanha vesitorni, rakennettu noin 1928' },
-    { tiedosto: 'piirintie9.jpg', teksti: 'Verstaan terassia' },
-    { tiedosto: 'piirintie10.jpg', teksti: 'Verstas menu' },
-    { tiedosto: 'piirintie11.JPG', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
     { tiedosto: 'piirintie12.JPG', teksti: 'Opastekyltti' }
   ],
-
-    piirintieIlta: [
+  piirintieIlta: [
     { tiedosto: 'ilta1.JPG', teksti: 'Pyöräkatos ja sallittu tupakointipaikka' },
     { tiedosto: 'ilta2.JPG', teksti: 'Iltatunnelmaa pihapiirissä' },
     { tiedosto: 'ilta13.JPG', teksti: 'Sisäpihaa, pyöräkatos ja portaat kolmannelle tasanteelle' },
     { tiedosto: 'ilta3.JPG', teksti: 'Valaistu pääovi hämärässä' },
-    { tiedosto: 'ilta4.JPG', teksti: 'Etupihan parkkialuetta' },
+    { tiedosto: 'ilta4.JPG', teksti: 'Etupihan parkkialuetta' }
+  ],
+  ymparisto: [
+    { tiedosto: 'piirintie3.JPG', teksti: 'Piirin lasten puisto' },
+    { tiedosto: 'piirintie4.JPG', teksti: 'Piirin lasten puisto' },
+    { tiedosto: 'piirintie7.JPG', teksti: 'Teatteri Hysteria ja Ravintola Verstas' },
+    { tiedosto: 'piirintie8.JPG', teksti: 'Piirin vanha vesitorni, rakennettu noin 1928' },
+    { tiedosto: 'piirintie9.jpg', teksti: 'Verstaan terassia' },
+    { tiedosto: 'piirintie10.jpg', teksti: 'Verstas menu' },
+    { tiedosto: 'piirintie11.JPG', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' }
+  ],
+  ymparistoIlta: [
     { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
     { tiedosto: 'ilta6.JPG', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' },
     { tiedosto: 'ilta7.JPG', teksti: 'Seurala on historiallinen juhla- ja tapahtumarakennus' },
@@ -892,6 +902,7 @@ const galleriat = {
     { tiedosto: 'ilta11.JPG?v=2', teksti: 'Verstaan terassia' },
     { tiedosto: 'ilta12.JPG', teksti: 'Valaistu huvimaja talvi-iltana' }
   ],
+
 
       joulunavaus2026: [
     { tiedosto: 'joulu2026_1.JPG', teksti: 'Joulutontut auttamassa Joulupukkia' },
@@ -1289,12 +1300,11 @@ function avaaSivu(id, ohitaHistoria) {
     if (hero) { delete hero.dataset.kokeiltu; hero.className = 'alasivu-hero'; hero.src = 'piirintie11_paa.jpg.JPG'; hero.alt = 'Piirintie 11, Seinäjoki'; }
     if (ots) ots.textContent = 'Piirintie 11';
     if (kuv) kuv.style.display = '';
-        document.getElementById('ruudukko-piirintie11').style.display = 'none';
-    document.getElementById('ruudukko-piirintieIlta').style.display = 'none';
-    document.getElementById('ruudukko-joulunavaus2026').style.display = 'none';
-    const vertEl = document.getElementById('vertailu-piirintie11');
-    if (vertEl) vertEl.style.display = 'none';
-    ['piirintie11', 'piirintieIlta', 'joulunavaus2026', 'vertailu'].forEach(k => {
+            ['ruudukko-piirintie11', 'ruudukko-piirintieIlta', 'ruudukko-ymparisto', 'ruudukko-ymparistoIlta', 'ruudukko-joulunavaus2026', 'vertailu-piirintie11', 'p11-aika-valikko'].forEach(elId => {
+      const el = document.getElementById(elId);
+      if (el) el.style.display = 'none';
+    });
+    ['piirintie11', 'ymparisto', 'joulunavaus2026', 'vertailu', 'aika-paiva', 'aika-ilta'].forEach(k => {
       const b = document.getElementById('btn-p11-' + k);
       if (b) b.classList.add('nappi-toinen');
     });
@@ -2140,23 +2150,56 @@ function vastaaVisa(valittuIdx) {
 
 
 
+let nykyinenPiirinAlueRyhma = 'piirintie11';
+function avaaPiirinAlueRyhma(ryhma) {
+  const aikaValikko = document.getElementById('p11-aika-valikko');
+  const joAuki = aikaValikko && aikaValikko.style.display === 'flex' && nykyinenPiirinAlueRyhma === ryhma;
+  nykyinenPiirinAlueRyhma = ryhma;
+  if (joAuki) {
+    vaihdaPiirintieKansio(ryhma === 'ymparisto' ? 'ymparisto' : 'piirintie11', false);
+    if (aikaValikko) aikaValikko.style.display = 'none';
+    return;
+  }
+  valitsePiirinAlueAika('paiva');
+}
+function valitsePiirinAlueAika(aika) {
+  const kohdeId = nykyinenPiirinAlueRyhma === 'ymparisto'
+    ? (aika === 'ilta' ? 'ymparistoIlta' : 'ymparisto')
+    : (aika === 'ilta' ? 'piirintieIlta' : 'piirintie11');
+  vaihdaPiirintieKansio(kohdeId, true);
+}
 function vaihdaPiirintieKansio(id, pakotaAuki) {
   const piha = document.getElementById('ruudukko-piirintie11');
   const ilta = document.getElementById('ruudukko-piirintieIlta');
+  const ymp = document.getElementById('ruudukko-ymparisto');
+  const ympIlta = document.getElementById('ruudukko-ymparistoIlta');
   const joulu = document.getElementById('ruudukko-joulunavaus2026');
   const vert = document.getElementById('vertailu-piirintie11');
+  const aikaValikko = document.getElementById('p11-aika-valikko');
   const hero = document.getElementById('piirintieHeroKuva');
   const ots = document.getElementById('piirintieOtsikko');
   const kuv = document.getElementById('piirintieKuvaus');
-  const kohteet = { piirintie11: piha, piirintieIlta: ilta, joulunavaus2026: joulu, vertailu: vert };
+  const kohteet = {
+    piirintie11: piha,
+    piirintieIlta: ilta,
+    ymparisto: ymp,
+    ymparistoIlta: ympIlta,
+    joulunavaus2026: joulu,
+    vertailu: vert
+  };
   const kohde = kohteet[id];
   if (!kohde) return;
   const auki = !pakotaAuki && (kohde.style.display === 'grid' || kohde.style.display === 'block');
-  [piha, ilta, joulu, vert].forEach(el => { if (el) el.style.display = 'none'; });
-  ['piirintie11', 'piirintieIlta', 'joulunavaus2026', 'vertailu'].forEach(k => {
+  [piha, ilta, ymp, ympIlta, joulu, vert].forEach(el => { if (el) el.style.display = 'none'; });
+  ['piirintie11', 'ymparisto', 'joulunavaus2026', 'vertailu'].forEach(k => {
     const b = document.getElementById('btn-p11-' + k);
     if (b) b.classList.add('nappi-toinen');
   });
+  ['paiva', 'ilta'].forEach(k => {
+    const b = document.getElementById('btn-p11-aika-' + k);
+    if (b) b.classList.add('nappi-toinen');
+  });
+  if (aikaValikko) aikaValikko.style.display = 'none';
   if (!auki) {
     if (id === 'vertailu') {
       alustaVertailuLiukuri();
@@ -2165,8 +2208,18 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
       paivitaRuudukot(id);
       kohde.style.display = 'grid';
     }
-    const aktBtn = document.getElementById('btn-p11-' + id);
+    const onYmp = id === 'ymparisto' || id === 'ymparistoIlta';
+    const onP11 = id === 'piirintie11' || id === 'piirintieIlta';
+    const paaAvain = onYmp ? 'ymparisto' : (onP11 ? 'piirintie11' : id);
+    const aktBtn = document.getElementById('btn-p11-' + paaAvain);
     if (aktBtn) aktBtn.classList.remove('nappi-toinen');
+    if (onP11 || onYmp) {
+      nykyinenPiirinAlueRyhma = paaAvain;
+      if (aikaValikko) aikaValikko.style.display = 'flex';
+      const aikaAvain = (id === 'piirintieIlta' || id === 'ymparistoIlta') ? 'ilta' : 'paiva';
+      const aikaBtn = document.getElementById('btn-p11-aika-' + aikaAvain);
+      if (aikaBtn) aikaBtn.classList.remove('nappi-toinen');
+    }
     if (window.innerWidth <= 900 && aktBtn) {
       setTimeout(() => {
         aktBtn.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2193,7 +2246,7 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
         hero.src = 'piirintie11_paa.jpg.JPG';
         hero.alt = 'Piirintie 11, Seinäjoki';
       }
-      if (ots) ots.textContent = 'Piirintie 11';
+      if (ots) ots.textContent = onYmp ? 'Ympäristö' : 'Piirintie 11';
       if (kuv) kuv.style.display = '';
     }
   } else {
@@ -2209,6 +2262,7 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
     if (kuv) kuv.style.display = '';
   }
 }
+
 
 function alustaVertailuLiukuri() {
   const el = document.getElementById('vertailu-piirintie11');
