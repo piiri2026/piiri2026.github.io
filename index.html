@@ -3707,15 +3707,65 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2', 'lobotomia'], nimi: 'Sairaalamuseo (TD-talo)', lat: 62.768706, lon: 22.831108 },
     { sanat: ['käpälikkö', 'oravapolku'], nimi: 'Luontotalo Käpälikkö & Oravapolku', lat: 62.769711, lon: 22.813703 }
   ];
-  function teePiiriKarttaKortti(teksti) {
-    const q = teksti.toLowerCase();
-    const p = piiriKarttaPisteet.find(x => x.sanat.some(s => q.includes(s)));
-    if (!p) return '';
-    const dLat = 0.0022, dLon = 0.0046;
-    const bbox = `${(p.lon - dLon).toFixed(5)}%2C${(p.lat - dLat).toFixed(5)}%2C${(p.lon + dLon).toFixed(5)}%2C${(p.lat + dLat).toFixed(5)}`;
+    window.avaaIsoPiiriKartta = function(nimi, lat, lon) {
+    const dLat = 0.0032, dLon = 0.0062;
+    const bbox = `${(lon - dLon).toFixed(5)}%2C${(lat - dLat).toFixed(5)}%2C${(lon + dLon).toFixed(5)}%2C${(lat + dLat).toFixed(5)}`;
     const src = 'https://www.openstreetmap.' + 'org/export/embed.html?bbox=' + bbox + '&layer=mapnik';
-    return `<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.3);font-size:.76rem">Ahaa, sehän on justihin tuolla kohdin:<div style="position:relative;margin-top:5px;width:100%;height:125px;border-radius:8px;overflow:hidden;border:1px solid rgba(180,155,130,.5)"><iframe src="${src}" title="${p.nimi}" loading="lazy" style="width:100%;height:100%;border:0;pointer-events:none"></iframe><span style="position:absolute;left:50%;top:50%;width:14px;height:14px;background:#ef4444;border:2.5px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px rgba(0,0,0,.75);pointer-events:none"></span></div></div>`;
+    const vanha = document.getElementById('isoPiiriKarttaModal');
+    if (vanha) vanha.remove();
+    const modal = document.createElement('div');
+    modal.id = 'isoPiiriKarttaModal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:10080;background:rgba(6,8,12,.92);display:flex;flex-direction:column;padding:12px';
+    modal.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#fff;font-size:.92rem;font-weight:700"><span>📍 ${nimi}</span><button type="button" onclick="this.closest('#isoPiiriKarttaModal').remove()" style="background:#b49b82;color:#11161d;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">✕ Sulje</button></div><div style="position:relative;flex:1;border-radius:12px;overflow:hidden;border:1px solid rgba(180,155,130,.6)"><iframe src="${src}" title="${nimi}" style="width:100%;height:100%;border:0"></iframe><span style="position:absolute;left:50%;top:50%;width:18px;height:18px;background:#ef4444;border:3px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(0,0,0,.85);pointer-events:none"></span></div>`;
+    document.body.appendChild(modal);
+  };
+    const sivunKarttaKohteet = [
+    { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11', lat: 62.771398, lon: 22.826077 },
+    { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
+    { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala', lat: 62.769196, lon: 22.833422 },
+    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769222, lon: 22.827636 },
+    { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
+    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771184, lon: 22.829299 },
+    { sanat: ['piirin tori', 'piirintie 3'], nimi: 'Piirin tori', lat: 62.771162, lon: 22.828843 },
+    { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2'], nimi: 'Törnävän Sairaalamuseo', lat: 62.768706, lon: 22.831108 },
+    { sanat: ['keskussairaala'], nimi: 'Seinäjoen keskussairaala', lat: 62.771529, lon: 22.822291 },
+    { sanat: ['y-talo', 'ytalo'], nimi: 'Y-talo', lat: 62.771662, lon: 22.818107 },
+    { sanat: ['m-talo', 'mtalo'], nimi: 'M-talo', lat: 62.768126, lon: 22.819309 },
+    { sanat: ['kyrkösjärven uimaranta', 'uimarannan leikkipaikka'], nimi: 'Kyrkösjärven uimarannan leikkipaikka', lat: 62.769280, lon: 22.813517 },
+    { sanat: ['käpälikkö'], nimi: 'Luontotalo Käpälikkö', lat: 62.769711, lon: 22.813703 },
+    { sanat: ['oravapolku'], nimi: 'Lastenreitti Oravapolku', lat: 62.769632, lon: 22.813706 },
+    { sanat: ['koskenala', 'vuoromyllynkatu 2'], nimi: 'K-Supermarket Koskenala', lat: 62.778040, lon: 22.833917 },
+    { sanat: ['s-market törnävä', 'törnäväntie 20'], nimi: 'S-market Törnävä', lat: 62.763954, lon: 22.840000 },
+    { sanat: ['kivistön apteekki', 's-market kivistö', 'ruukintie 81'], nimi: 'Kivistön apteekki & S-market Kivistö', lat: 62.776292, lon: 22.850838 }
+  ];
+  function piirraPieniKarttaKortti(nimi, lat, lon, otsikkoTeksti) {
+    const dLat = 0.0022, dLon = 0.0046;
+    const bbox = `${(lon - dLon).toFixed(5)}%2C${(lat - dLat).toFixed(5)}%2C${(lon + dLon).toFixed(5)}%2C${(lat + dLat).toFixed(5)}`;
+    const src = 'https://www.openstreetmap.' + 'org/export/embed.html?bbox=' + bbox + '&layer=mapnik';
+    const turvaNimi = nimi.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    return `<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.3);font-size:.76rem">${otsikkoTeksti}<button type="button" onclick="avaaIsoPiiriKartta('${turvaNimi}',${lat},${lon})" style="position:relative;display:block;margin-top:5px;padding:0;width:100%;height:135px;border-radius:8px;overflow:hidden;border:1px solid rgba(180,155,130,.55);background:#0f172a;cursor:pointer"><iframe src="${src}" title="${turvaNimi}" loading="lazy" style="width:100%;height:100%;border:0;pointer-events:none"></iframe><span style="position:absolute;left:50%;top:50%;width:14px;height:14px;background:#ef4444;border:2.5px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px rgba(0,0,0,.75);pointer-events:none"></span><span style="position:absolute;right:6px;bottom:6px;background:rgba(15,20,28,.88);color:#fff;padding:3px 7px;border-radius:6px;font-size:.68rem;font-weight:700">🔍 Suurenna</span></button></div>`;
   }
+  async function teePiiriKarttaKortti(teksti, vastausTeksti = '') {
+    const q = (teksti + ' ' + vastausTeksti).toLowerCase();
+    const oma = sivunKarttaKohteet.find(x => x.sanat.some(s => q.includes(s)));
+    if (oma) return piirraPieniKarttaKortti(oma.nimi, oma.lat, oma.lon, 'Tämä löytyy suoraan sivuston omalta kartalta:');
+    const p = piiriKarttaPisteet.find(x => x.sanat.some(s => q.includes(s)));
+    if (p) return piirraPieniKarttaKortti(p.nimi, p.lat, p.lon, 'Ahaa, sehän on justihin tuolla kohdin:');
+    const osoiteOsuma = (vastausTeksti + ' ' + teksti).match(/\b([A-ZÅÄÖ][a-zåäö\-]+(?:katu|tie|kuja|raitti|väylä|polku|rinne|kaari|tori|puistotie)\s+\d+[a-zA-Z]?)\b/);
+    if (!osoiteOsuma) return '';
+    const osoite = osoiteOsuma[1];
+    try {
+      const url = 'https://nominatim.openstreetmap.' + 'org/search?format=json&limit=1&q=' + encodeURIComponent(osoite + ', Seinäjoki, Finland');
+      const res = await fetch(url);
+      const data = await res.json();
+      if (Array.isArray(data) && data[0] && data[0].lat && data[0].lon) {
+        return piirraPieniKarttaKortti(osoite, parseFloat(data[0].lat), parseFloat(data[0].lon), 'Ahaa, sehän on justihin tuolla kohdin:');
+      }
+    } catch (e) {}
+    return '';
+  }
+
+
   lomake.addEventListener('submit', async e => {
 
 
@@ -3775,7 +3825,7 @@ const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lo
         const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
           : d.vastaus.replace(/</g, '&lt;');
-                        const karttaHtml = teePiiriKarttaKortti(teksti);
+        const karttaHtml = await teePiiriKarttaKortti(teksti, d.vastaus);
         const huumoriEstetty = Boolean(kuvaHtml) || Boolean(karttaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
         const huumoriHtml = poimiHuumoriKuva(teksti, huumoriEstetty);
         const kokoHtml = (kuvaHtml
