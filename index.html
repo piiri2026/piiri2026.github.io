@@ -3696,7 +3696,28 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     const turva = osuma.teksti.replace(/'/g, "\\'");
     return `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(180,155,130,.35);font-size:.78rem">Ootkos nähäny tätä kuvaa? Heh!<button type="button" onclick="avaaYksittainenKuva('${osuma.tiedosto}','${turva}')" style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.74rem"><img src="${osuma.tiedosto}" alt="${turva}" style="width:68px;height:50px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${osuma.teksti}</span></button></div>`;
   }
+    const piiriKarttaPisteet = [
+    { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11 (Sevas Kodit)', lat: 62.771398, lon: 22.826077 },
+    { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
+    { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala (Seuralantie 1)', lat: 62.769196, lon: 22.833422 },
+    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769222, lon: 22.827636 },
+    { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
+    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771184, lon: 22.829299 },
+    { sanat: ['piirin tori', 'paviljonki', 'piirintie 3', 'piirintie 5', 'eläinklinikka'], nimi: 'Piirin tori & Paviljongin alue', lat: 62.771162, lon: 22.828843 },
+    { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2', 'lobotomia'], nimi: 'Sairaalamuseo (TD-talo)', lat: 62.768706, lon: 22.831108 },
+    { sanat: ['käpälikkö', 'oravapolku'], nimi: 'Luontotalo Käpälikkö & Oravapolku', lat: 62.769711, lon: 22.813703 }
+  ];
+  function teePiiriKarttaKortti(teksti) {
+    const q = teksti.toLowerCase();
+    const p = piiriKarttaPisteet.find(x => x.sanat.some(s => q.includes(s)));
+    if (!p) return '';
+    const dLat = 0.0022, dLon = 0.0046;
+    const bbox = `${(p.lon - dLon).toFixed(5)}%2C${(p.lat - dLat).toFixed(5)}%2C${(p.lon + dLon).toFixed(5)}%2C${(p.lat + dLat).toFixed(5)}`;
+    const src = 'https://www.openstreetmap.' + 'org/export/embed.html?bbox=' + bbox + '&layer=mapnik';
+    return `<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.3);font-size:.76rem">Ahaa, sehän on justihin tuolla kohdin:<div style="position:relative;margin-top:5px;width:100%;height:125px;border-radius:8px;overflow:hidden;border:1px solid rgba(180,155,130,.5)"><iframe src="${src}" title="${p.nimi}" loading="lazy" style="width:100%;height:100%;border:0;pointer-events:none"></iframe><span style="position:absolute;left:50%;top:50%;width:14px;height:14px;background:#ef4444;border:2.5px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px rgba(0,0,0,.75);pointer-events:none"></span></div></div>`;
+  }
   lomake.addEventListener('submit', async e => {
+
 
     e.preventDefault();
         const teksti = syote.value.trim();
@@ -3723,8 +3744,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       window.viimeksiOliVitsi = false;
     }
     try {
-const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (1928, Axel Mörne). Piirin kirkko (valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km). Älä oleta kysyjän sukupuolta. Ymmärrä kirjoitusvirheet, yhteen pötköön ilman välilyöntejä kirjoitetut viestit, yleiset lyhenteet (esim. sjk, spv, semi, kesk, prkl, v, kk, km) sekä eteläpohjalainen murre (esim. notta, tierä, flikka, köppä, kyrkkäri, joupiska, vartti). Puhu myös itse luontevasti Kyrönmaan eteläpohjalaisella murteella (d->r kuten meirän, teirän, käyrä, teherä; illatiivin h kuten kothin, saunahan, kylähän; välivokaali kuten jäläki, talavi, palijo, kylymä) ja ripottele vastauksiin tilanteen mukaan 1–2 murresanaa tai sanontaa (esim. föli, hantuuki, pruukata, häätyä, paana, ränni, vekslata, syynätä, trossata, priuteerata, könttööksis, aikaa on enin maailmas) sekä lakonista käänteistä kehua (esim. ihan komia, ei ny aivan pilalle menny) ilman että luennoit murteesta, ellei käyttäjä erikseen kysy siitä. Yhdistele tietopankin aiheita luontevasti kuin paikallinen ihminen silloin kun se sopii asiayhteyteen (esim. jos puhutaan Ideaparkista, keskustasta tai rautatieasemasta, voit mainita sivulauseessa pyörävarkauksilta suojautumisen tai roadman-ilmiön eron pelkkään pukeutumistyyliin; jos puhutaan Kyrkösjärvestä, Paukanevasta tai Kivijatasta, voit muistuttaa säännöstelyn heikentämistä jäistä tai merkityillä poluilla pysymisestä; jos puhutaan mopoista tai crossista, voit vinkata luvallisista radoista ja ratsiarajoista). Älä kuitenkaan pelottele tai luennoi väkisin, vaan pidä sävy arkisena ja hyödyllisenä. Jos käyttäjä vastaa pelkällä numerolla (kuten 15) iän kysymisen jälkeen tai keskustelun osana, tulkitse se iäksi vuosina. Jos käyttäjä kysyy tietoa seurasta, paikasta tai historiasta (esim. mitä tiedät SeMistä tai SPV:stä), vastaa suoraan faktoilla kysymättä ikää tai kulkutapaa.';
-
+const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (1928, Axel Mörne). Piirin kirkko (valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km). Älä oleta kysyjän sukupuolta. Ymmärrä kirjoitusvirheet, yhteen pötköön ilman välilyöntejä kirjoitetut viestit, yleiset lyhenteet (esim. sjk, spv, semi, kesk, prkl, v, kk, km) sekä eteläpohjalainen murre (esim. notta, tierä, flikka, köppä, kyrkkäri, joupiska, vartti). Puhu myös itse luontevasti Kyrönmaan eteläpohjalaisella murteella (d->r kuten meirän, teirän, käyrä, teherä; illatiivin h kuten kothin, saunahan, kylähän; välivokaali kuten jäläki, talavi, palijo, kylymä) ja ripottele vastauksiin tilanteen mukaan 1–2 murresanaa tai sanontaa (esim. föli, hantuuki, pruukata, häätyä, paana, ränni, vekslata, syynätä, trossata, priuteerata, könttööksis, aikaa on enin maailmas) sekä lakonista käänteistä kehua (esim. ihan komia, ei ny aivan pilalle menny) ilman että luennoit murteesta, ellei käyttäjä erikseen kysy siitä. Vastaa aina ensin suoraan kysyjän varsinaiseen kysymykseen, ja lisää sen jälkeen loppuun yksi osuva paikallinen lisävinkki tyyliin "Tiesitkö muuten..." silloin kun aihe liittyy luontevasti toiseen tietopankin asiaan (esim. ruokakaupasta tai kotiinkuljetuksesta kysyttäessä mainitse Eepeen Starship-ruokarobotit kahdeksassa S-marketissa: Jouppi, Kivistö, Pajuluoma, Simuna, Tanelinranta, Itikanristeys, Törnävä, Alakylä sekä Ylistaro, tai Wolt; työpaikoista kysyttäessä vinkkaa kesätyöaikataulusta tai hakemus- ja CV-pohjista; Ideaparkista, keskustasta tai asemasta puhuttaessa pyörän lukituksesta tai roadman-ilmiön erosta pelkkään tyyliin; Kyrkösjärvestä, Paukanevasta tai Kivijatasta puhuttaessa säännöstelyn heikentämistä jäistä tai merkityillä poluilla pysymisestä; mopoista tai crossista puhuttaessa luvallisista radoista ja ratsiarajoista). Älä kuitenkaan pelottele tai luennoi väkisin, vaan pidä sävy arkisena ja hyödyllisenä. Jos käyttäjä vastaa pelkällä numerolla (kuten 15) iän kysymisen jälkeen tai keskustelun osana, tulkitse se iäksi vuosina. Jos käyttäjä kysyy tietoa seurasta, paikasta tai historiasta (esim. mitä tiedät SeMistä tai SPV:stä), vastaa suoraan faktoilla kysymättä ikää tai kulkutapaa. Älä koskaan kirjoita vastaukseen GPS- tai karttakoordinaattinumeroita (kuten 62.77 tai 22.82), vaan viittaa paikkaan sanallisesti tai karttakuvalla.';
 
 
 
@@ -3754,11 +3774,13 @@ const konteksti = 'Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lo
         const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
           : d.vastaus.replace(/</g, '&lt;');
-                const huumoriEstetty = Boolean(kuvaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
+                        const karttaHtml = teePiiriKarttaKortti(teksti);
+        const huumoriEstetty = Boolean(kuvaHtml) || Boolean(karttaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
         const huumoriHtml = poimiHuumoriKuva(teksti, huumoriEstetty);
         const kokoHtml = (kuvaHtml
           ? (onRuuhkaVirhe ? kuvaHtml : `${kuvaHtml}<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.28)">Lisätietoa ja muita lähteitä: ${loppuTeksti}</div>`)
-          : loppuTeksti) + huumoriHtml;
+          : loppuTeksti) + karttaHtml + huumoriHtml;
+
         const perusAani = kuvaHtml ? (onRuuhkaVirhe ? 'Tarkoititko jotakin näistä sivuston kuvista?' : 'Tarkoititko jotakin näistä sivuston kuvista? ' + d.vastaus) : loppuTeksti;
         lisaaViesti(kokoHtml, 'botti', huumoriHtml ? `${perusAani} Ootkos nähäny tätä kuvaa? Heh heh!` : perusAani);
         return;
