@@ -3703,20 +3703,22 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769222, lon: 22.827636 },
     { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
     { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771184, lon: 22.829299 },
-    { sanat: ['piirin tori', 'paviljonki', 'piirintie 3', 'piirintie 5', 'eläinklinikka'], nimi: 'Piirin tori & Paviljongin alue', lat: 62.771162, lon: 22.828843 },
+    { sanat: ['eläinklinikka', 'piirintie 5'], nimi: 'Piirin Eläinklinikka (nykyinen)', lat: 62.77118, lon: 22.82955 },
+    { sanat: ['piirin tori', 'paviljonki', 'piirintie 3'], nimi: 'Piirin tori & Paviljongin alue', lat: 62.771162, lon: 22.828843 },
     { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2', 'lobotomia'], nimi: 'Sairaalamuseo (TD-talo)', lat: 62.768706, lon: 22.831108 },
     { sanat: ['käpälikkö', 'oravapolku'], nimi: 'Luontotalo Käpälikkö & Oravapolku', lat: 62.769711, lon: 22.813703 }
   ];
     window.avaaIsoPiiriKartta = function(nimi, lat, lon) {
     const dLat = 0.0032, dLon = 0.0062;
     const bbox = `${(lon - dLon).toFixed(5)}%2C${(lat - dLat).toFixed(5)}%2C${(lon + dLon).toFixed(5)}%2C${(lat + dLat).toFixed(5)}`;
-    const src = 'https://www.openstreetmap.' + 'org/export/embed.html?bbox=' + bbox + '&layer=mapnik';
+        const src = 'https://www.openstreetmap.' + 'org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat.toFixed(6) + '%2C' + lon.toFixed(6);
     const vanha = document.getElementById('isoPiiriKarttaModal');
     if (vanha) vanha.remove();
     const modal = document.createElement('div');
     modal.id = 'isoPiiriKarttaModal';
     modal.style.cssText = 'position:fixed;inset:0;z-index:10080;background:rgba(6,8,12,.92);display:flex;flex-direction:column;padding:12px';
-    modal.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#fff;font-size:.92rem;font-weight:700"><span>📍 ${nimi}</span><button type="button" onclick="this.closest('#isoPiiriKarttaModal').remove()" style="background:#b49b82;color:#11161d;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">✕ Sulje</button></div><div style="position:relative;flex:1;border-radius:12px;overflow:hidden;border:1px solid rgba(180,155,130,.6)"><iframe src="${src}" title="${nimi}" style="width:100%;height:100%;border:0"></iframe><span style="position:absolute;left:50%;top:50%;width:18px;height:18px;background:#ef4444;border:3px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(0,0,0,.85);pointer-events:none"></span></div>`;
+    modal.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#fff;font-size:.92rem;font-weight:700"><span>📍 ${nimi}</span><button type="button" onclick="this.closest('#isoPiiriKarttaModal').remove()" style="background:#b49b82;color:#11161d;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">✕ Sulje</button></div><div style="position:relative;flex:1;border-radius:12px;overflow:hidden;border:1px solid rgba(180,155,130,.6)"><iframe src="${src}" title="${nimi}" style="width:100%;height:100%;border:0"></iframe></div>`;
+
     document.body.appendChild(modal);
   };
     const sivunKarttaKohteet = [
@@ -3741,12 +3743,13 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     function piirraPieniKarttaKortti(nimi, lat, lon, otsikkoTeksti, omaTab = '') {
     const dLat = 0.0022, dLon = 0.0046;
     const bbox = `${(lon - dLon).toFixed(5)}%2C${(lat - dLat).toFixed(5)}%2C${(lon + dLon).toFixed(5)}%2C${(lat + dLat).toFixed(5)}`;
-    const src = 'https://www.openstreetmap.' + 'org/export/embed.html?bbox=' + bbox + '&layer=mapnik';
+        const src = 'https://www.openstreetmap.' + 'org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat.toFixed(6) + '%2C' + lon.toFixed(6);
     const turvaNimi = nimi.replace(/'/g, "\\'").replace(/"/g, '&quot;');
     const omaKarttaNappi = omaTab
       ? `<button type="button" onclick="document.getElementById('piiriBottiIkkuna').style.display='none';avaaSivu('kartat');setTimeout(()=>vaihdaKarttaTab('${omaTab}'),140)" style="margin-top:6px;width:100%;padding:7px 9px;background:#b49b82;color:#11161d;border:none;border-radius:7px;font-size:.74rem;font-weight:800;cursor:pointer">🗺️ Avaa sivuston oma kartta</button>`
       : '';
-    return `<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.3);font-size:.76rem">${otsikkoTeksti}${omaKarttaNappi}<button type="button" onclick="avaaIsoPiiriKartta('${turvaNimi}',${lat},${lon})" style="position:relative;display:block;margin-top:6px;padding:0;width:100%;height:135px;border-radius:8px;overflow:hidden;border:1px solid rgba(180,155,130,.55);background:#0f172a;cursor:pointer"><iframe src="${src}" title="${turvaNimi}" loading="lazy" style="position:absolute;left:0;top:-32px;width:100%;height:calc(100% + 76px);border:0;pointer-events:none"></iframe><span style="position:absolute;left:50%;top:50%;width:14px;height:14px;background:#ef4444;border:2.5px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px rgba(0,0,0,.75);pointer-events:none"></span><span style="position:absolute;right:6px;bottom:6px;background:rgba(15,20,28,.88);color:#fff;padding:3px 7px;border-radius:6px;font-size:.68rem;font-weight:700">🔍 Suurenna</span></button></div>`;
+    return `<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.3);font-size:.76rem">${otsikkoTeksti}${omaKarttaNappi}<button type="button" onclick="avaaIsoPiiriKartta('${turvaNimi}',${lat},${lon})" style="position:relative;display:block;margin-top:6px;padding:0;width:100%;height:135px;border-radius:8px;overflow:hidden;border:1px solid rgba(180,155,130,.55);background:#0f172a;cursor:pointer"><iframe src="${src}" title="${turvaNimi}" loading="lazy" style="position:absolute;left:0;top:-32px;width:100%;height:calc(100% + 76px);border:0;pointer-events:none"></iframe><span style="position:absolute;right:6px;bottom:6px;background:rgba(15,20,28,.88);color:#fff;padding:3px 7px;border-radius:6px;font-size:.68rem;font-weight:700">🔍 Suurenna</span></button></div>`;
+
   }
   async function teePiiriKarttaKortti(teksti, vastausTeksti = '') {
     const q = (teksti + ' ' + vastausTeksti).toLowerCase();
