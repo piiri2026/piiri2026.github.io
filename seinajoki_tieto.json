@@ -109,46 +109,12 @@
     "avainsanat": ["murre", "sanasto", "sana", "pohojalaanen", "ooppua", "pläkkipelti", "rööri", "syrän", "tierän"],
     "teksti": "Lisää eteläpohjalaisia sanoja ja piirteitä: d-kirjain ääntyy usein r-äänteenä (esim. tierän = tiedän, syrän = sydän, meirän = meidän), ja sanoihin lisätään välivokaaleja (esim. ilima = ilma, jalaka = jalka, pohojalaanen = pohjalainen). Muita sanoja: ooppua = ehtiä tai joutaa; pläkkipelti = ohut pelti; piisaa = riittää."
   },
-  {
-    "otsikko": "Seinäjoen kylät ja taajamat",
-    "avainsanat": ["kylä", "taajama", "halkosaari", "koura", "munakka", "kitinoja", "viitala", "kärki", "simuna"],
-    "teksti": "Keskustan ja entisten kuntakeskusten (Nurmo, Ylistaro, Peräseinäjoki) lisäksi Seinäjoella on useita vireitä kyliä ja reuna-alueita, kuten Halkosaari, Koura, Munakka, Kitinoja ja Viitala."
-  },
-  {
-    "otsikko": "Rautatiehistoria ja risteysasema",
-    "avainsanat": ["rautatie", "historia", "rata", "österbotten", "pohjanmaan rata", "1883", "asema", "risteys"],
-    "teksti": "Seinäjoen kasvu pikkukylästä maakuntakeskukseksi alkoi rautateistä: Pohjanmaan rata (Tampere–Vaasa) valmistui vuonna 1883, ja Seinäjoesta muodostui tärkeä risteysasema, kun rata jatkui pohjoiseen Ouluun sekä myöhemmin itään Haapamäen ja Jyväskylän suuntaan."
-  },
-  {
-    "otsikko": "Östermyra ja Törnävän ruukin historia",
-    "avainsanat": ["östermyra", "ruukki", "ruutitehdas", "rautaruukki", "wasastjerna", "1798", "törnävä", "historia"],
-    "teksti": "Seinäjoen teollinen historia juontaa juurensa Östermyran rauta- ja ruutiruukkiin, jonka Abraham Falander (myöhemmin Wasastjerna) perusti Törnävänjoen varteen vuonna 1798. Ruukin ympärille syntynyt Törnävän kartanoalue on nykyään suosittu museo- ja puistoalue."
-  },
-  {
-    "otsikko": "Törnävän piirimielisairaalan synty",
-    "avainsanat": ["piirimielisairaala", "1923", "törnävä", "sairaala", "historia", "kuntainliitto", "mörne"],
-    "teksti": "Etelä-Pohjanmaan kuntien yhteinen Törnävän piirimielisairaala aloitti toimintansa vuonna 1923. Alue suunniteltiin omavaraiseksi puistosairaalayhteisöksi, johon kuuluivat potilasosastojen lisäksi muun muassa Seurala (1928), vanha vesitorni (1928), asuntoja henkilökunnalle sekä omaa viljely- ja puutarhatoimintaa."
-  },
-  {
-    "otsikko": "Eteläpohjalainen murresanasto: arki ja koti",
-    "avainsanat": ["murre", "sanasto", "koti", "arki", "lasi", "tupa", "porstua", "färi", "rätti", "pläkkäri"],
-    "teksti": "Arjen eteläpohjalaisia sanoja: porstua = eteinen; tupa = olohuone tai pirtti; färi = väri tai maali; lasi = ikkuna (myös juomalasi); pläkkäri = peltiseppä; kaffi = kahvi; nisu = pulla; palttoo = päällystakki."
-  },
-  {
-    "otsikko": "Eteläpohjalainen murresanasto: tekeminen ja liikkuminen",
-    "avainsanat": ["murre", "sanasto", "verbi", "tekeminen", "pröystäillä", "hötkyillä", "kölliä", "pölijä", "völjy"],
-    "teksti": "Tekemiseen liittyviä murresanoja: völjy = seura tai matka (tulla völjyyn = tulla mukaan); kölliä = loikoilla tai maata; hötkyillä = kiirehtiä turhaan; pröystäillä = leveäillä; pölijä = hölmö tai hassu; jämpti = tarkka tai luotettava."
-  },
-  {
-    "otsikko": "Eteläpohjalainen murresanasto: luonto ja sää",
-    "avainsanat": ["murre", "sanasto", "sää", "luonto", "lakeus", "neva", "luhta", "tuisku", "keli", "loska"],
-    "teksti": "Luontoon ja säähän liittyviä sanoja: neva = avoin ja vähäpuinen suo (kuten Paukaneva); luhta = tulvaniitty joen varrella; lakeus = laaja, tasainen pelto- ja jokimaisema; ilima = ilma; kylymä = kylmä; tuisku = lumipyry."
-  },
     {
     "otsikko": "Eteläpohjalainen murresanasto: sanonnat ja huudahdukset",
     "avainsanat": ["murre", "sanonta", "huudahdus", "ookko", "notta", "komiaa", "mihinä", "jotta", "sillä lailla"],
     "teksti": "Tuttuja eteläpohjalaisia ilmauksia: Ookko nää / Ookko sää = oletko sinä; mihinä = missä; jotta / notta = että; ei täs ny mitää hätää = tilanne on hallinnassa; komiaa touhua = hienoa tekemistä."
   },
+
 
   {
     "otsikko": "Pizzeriat ja kebab-paikat Törnävän ja Koskenalan suunnalla",
