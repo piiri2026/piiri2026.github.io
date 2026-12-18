@@ -116,7 +116,7 @@
   },
 
 
-  {
+    {
     "otsikko": "Pizzeriat ja kebab-paikat Törnävän ja Koskenalan suunnalla",
     "avainsanat": ["pizza", "pizzeria", "kebab", "kebuu", "rulla", "falafel", "wings", "nollaseiska", "huhta", "kotipizza", "törnävä", "koskenala", "ruoka", "nälkä"],
     "teksti": "Lähialueen pizzerioita ja kebab-paikkoja: Pizzeria Nollaseiska (Törnäväntie 2, 60200 Seinäjoki; pizzat, perhe- ja fantasiapizzat, kebabit, kana-annokset, wingsit, burgerit, pihvit, leikkeet, salaatit ja falafel; ma-su 10.30-21.00). Huhta Kebab Pizzeria (Koskenalantie 5, 60100 Seinäjoki; pizzat, kebab- ja pita-annokset, burgerit, täytetyt leivät, pihvit ja kana-annokset; ma-pe 10.00-20.00, la-su 11.00-20.00). Törnävän Kebab Pizzeria (Törnäväntie 21, 60200 Seinäjoki; pizzat, kebab, kana-annokset, hot wings, falafel ja salaatit; ma-to 11-22, pe-la 11-23, su 14-22). Kotipizza Törnävä (Törnäväntie 21, 60200 Seinäjoki; pizzat ja virvoitusjuomat)."
@@ -136,6 +136,7 @@
     "avainsanat": ["kahvila", "kahvi", "kaffi", "konditoria", "leivonnainen", "pulla", "munkki", "hanna", "kerttu", "kartano", "törnävä", "lounas"],
     "teksti": "Törnävän Kartanon kahvila (Törnäväntie 23, 60200 Seinäjoki; itse leivottuja perinne- ja kartanoleivonnaisia oikeasta kermasta ja voista; avoinna sesonki- ja tapahtumakohtaisesti, tila ei ole esteetön). Kahvila-konditoria Hanna & Kerttu (Seinäjoen keskussairaala, Hanneksenrinne 7, D-osa, 2. krs, 60220 Seinäjoki; arkisin keitto- ja salaattilounasta sekä tuoreita suolaisia ja makeita leipomotuotteita)."
   },
+
   {
     "otsikko": "Muutto ja asuminen Seinäjoella",
     "avainsanat": ["muutto", "uusi asukas", "dvv", "posti", "avaruusasukas", "käsikirja", "asuminen", "sähkö", "kotivakuutus", "netti", "asuinalue"],
