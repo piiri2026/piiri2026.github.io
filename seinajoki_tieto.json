@@ -144,51 +144,12 @@
     "avainsanat": ["murre", "sanasto", "sää", "luonto", "lakeus", "neva", "luhta", "tuisku", "keli", "loska"],
     "teksti": "Luontoon ja säähän liittyviä sanoja: neva = avoin ja vähäpuinen suo (kuten Paukaneva); luhta = tulvaniitty joen varrella; lakeus = laaja, tasainen pelto- ja jokimaisema; ilima = ilma; kylymä = kylmä; tuisku = lumipyry."
   },
-  {
+    {
     "otsikko": "Eteläpohjalainen murresanasto: sanonnat ja huudahdukset",
     "avainsanat": ["murre", "sanonta", "huudahdus", "ookko", "notta", "komiaa", "mihinä", "jotta", "sillä lailla"],
     "teksti": "Tuttuja eteläpohjalaisia ilmauksia: Ookko nää / Ookko sää = oletko sinä; mihinä = missä; jotta / notta = että; ei täs ny mitää hätää = tilanne on hallinnassa; komiaa touhua = hienoa tekemistä."
   },
-  {
-    "otsikko": "Seinäjoen kylät ja taajamat",
-    "avainsanat": ["kylä", "taajama", "halkosaari", "koura", "munakka", "kitinoja", "viitala", "kärki", "simuna"],
-    "teksti": "Keskustan ja entisten kuntakeskusten (Nurmo, Ylistaro, Peräseinäjoki) lisäksi Seinäjoella on useita vireitä kyliä ja reuna-alueita, kuten Halkosaari, Koura, Munakka, Kitinoja ja Viitala."
-  },
-  {
-    "otsikko": "Rautatiehistoria ja risteysasema",
-    "avainsanat": ["rautatie", "historia", "rata", "österbotten", "pohjanmaan rata", "1883", "asema", "risteys"],
-    "teksti": "Seinäjoen kasvu pikkukylästä maakuntakeskukseksi alkoi rautateistä: Pohjanmaan rata (Tampere–Vaasa) valmistui vuonna 1883, ja Seinäjoesta muodostui tärkeä risteysasema, kun rata jatkui pohjoiseen Ouluun sekä myöhemmin itään Haapamäen ja Jyväskylän suuntaan."
-  },
-  {
-    "otsikko": "Östermyra ja Törnävän ruukin historia",
-    "avainsanat": ["östermyra", "ruukki", "ruutitehdas", "rautaruukki", "wasastjerna", "1798", "törnävä", "historia"],
-    "teksti": "Seinäjoen teollinen historia juontaa juurensa Östermyran rauta- ja ruutiruukkiin, jonka Abraham Falander (myöhemmin Wasastjerna) perusti Törnävänjoen varteen vuonna 1798. Ruukin ympärille syntynyt Törnävän kartanoalue on nykyään suosittu museo- ja puistoalue."
-  },
-  {
-    "otsikko": "Törnävän piirimielisairaalan synty",
-    "avainsanat": ["piirimielisairaala", "1923", "törnävä", "sairaala", "historia", "kuntainliitto", "mörne"],
-    "teksti": "Etelä-Pohjanmaan kuntien yhteinen Törnävän piirimielisairaala aloitti toimintansa vuonna 1923. Alue suunniteltiin omavaraiseksi puistosairaalayhteisöksi, johon kuuluivat potilasosastojen lisäksi muun muassa Seurala (1928), vanha vesitorni (1928), asuntoja henkilökunnalle sekä omaa viljely- ja puutarhatoimintaa."
-  },
-  {
-    "otsikko": "Eteläpohjalainen murresanasto: arki ja koti",
-    "avainsanat": ["murre", "sanasto", "koti", "arki", "lasi", "tupa", "porstua", "färi", "rätti", "pläkkäri"],
-    "teksti": "Arjen eteläpohjalaisia sanoja: porstua = eteinen; tupa = olohuone tai pirtti; färi = väri tai maali; lasi = ikkuna (myös juomalasi); pläkkäri = peltiseppä; kaffi = kahvi; nisu = pulla; palttoo = päällystakki."
-  },
-  {
-    "otsikko": "Eteläpohjalainen murresanasto: tekeminen ja liikkuminen",
-    "avainsanat": ["murre", "sanasto", "verbi", "tekeminen", "pröystäillä", "hötkyillä", "kölliä", "pölijä", "völjy"],
-    "teksti": "Tekemiseen liittyviä murresanoja: völjy = seura tai matka (tulla völjyyn = tulla mukaan); kölliä = loikoilla tai maata; hötkyillä = kiirehtiä turhaan; pröystäillä = leveäillä; pölijä = hölmö tai hassu; jämpti = tarkka tai luotettava."
-  },
-  {
-    "otsikko": "Eteläpohjalainen murresanasto: luonto ja sää",
-    "avainsanat": ["murre", "sanasto", "sää", "luonto", "lakeus", "neva", "luhta", "tuisku", "keli", "loska"],
-    "teksti": "Luontoon ja säähän liittyviä sanoja: neva = avoin ja vähäpuinen suo (kuten Paukaneva); luhta = tulvaniitty joen varrella; lakeus = laaja, tasainen pelto- ja jokimaisema; ilima = ilma; kylymä = kylmä; tuisku = lumipyry."
-  },
-  {
-    "otsikko": "Eteläpohjalainen murresanasto: sanonnat ja huudahdukset",
-    "avainsanat": ["murre", "sanonta", "huudahdus", "ookko", "notta", "komiaa", "mihinä", "jotta", "sillä lailla"],
-    "teksti": "Tuttuja eteläpohjalaisia ilmauksia: Ookko nää / Ookko sää = oletko sinä; mihinä = missä; jotta / notta = että; ei täs ny mitää hätää = tilanne on hallinnassa; komiaa touhua = hienoa tekemistä."
-  },
+
   {
     "otsikko": "Pizzeriat ja kebab-paikat Törnävän ja Koskenalan suunnalla",
     "avainsanat": ["pizza", "pizzeria", "kebab", "kebuu", "rulla", "falafel", "wings", "nollaseiska", "huhta", "kotipizza", "törnävä", "koskenala", "ruoka", "nälkä"],
@@ -204,27 +165,7 @@
     "avainsanat": ["ravintola", "lounas", "buffet", "sorsanpesä", "trahteeri", "huipulla", "pihlaja", "pihvi", "burgeri", "pizza", "ruoka", "syömään"],
     "teksti": "Ravintola Sorsanpesä (Törnäväntie 27, 60200 Seinäjoki; aamiainen ja illallinen, listalla mm. burgerit, pizzat, grilliannokset, pastat, keitot, salaatit ja jälkiruoat). Huipulla Trahteeri (Huhtalantie 2, 60220 Seinäjoki, Etelä-Pohjanmaan Elinkeinotalo; kotimaisista raaka-aineista tehty arkibuffet, keittolounas, salaattipöytä ja kahvila; avoinna ma-pe 8.30-14.30, lounas 10.30-13.00). Ravintola Pihlaja (Hanneksenrinne 7, K-osa, 0. krs, 60220 Seinäjoki; kotilounasta, kasvislounasta, herkkulounasta ja buffetlounasta myös viikonloppuisin, loppuajasta hävikkimyyntiä)."
   },
-  {
-    "otsikko": "Kahvilat ja konditoriat Törnävällä ja keskussairaalalla",
-    "avainsanat": ["kahvila", "kahvi", "kaffi", "konditoria", "leivonnainen", "pulla", "munkki", "hanna", "kerttu", "kartano", "törnävä", "lounas"],
-    "teksti": "Törnävän Kartanon kahvila (Törnäväntie 23, 60200 Seinäjoki; itse leivottuja perinne- ja kartanoleivonnaisia oikeasta kermasta ja voista; avoinna sesonki- ja tapahtumakohtaisesti, tila ei ole esteetön). Kahvila-konditoria Hanna & Kerttu (Seinäjoen keskussairaala, Hanneksenrinne 7, D-osa, 2. krs, 60220 Seinäjoki; arkisin keitto- ja salaattilounasta sekä tuoreita suolaisia ja makeita leipomotuotteita)."
-  },
-  {
-    "otsikko": "Pizzeriat ja kebab-paikat Törnävän ja Koskenalan suunnalla",
-    "avainsanat": ["pizza", "pizzeria", "kebab", "kebuu", "rulla", "falafel", "wings", "nollaseiska", "huhta", "kotipizza", "törnävä", "koskenala", "ruoka", "nälkä"],
-    "teksti": "Lähialueen pizzerioita ja kebab-paikkoja: Pizzeria Nollaseiska (Törnäväntie 2, 60200 Seinäjoki; pizzat, perhe- ja fantasiapizzat, kebabit, kana-annokset, wingsit, burgerit, pihvit, leikkeet, salaatit ja falafel; ma-su 10.30-21.00). Huhta Kebab Pizzeria (Koskenalantie 5, 60100 Seinäjoki; pizzat, kebab- ja pita-annokset, burgerit, täytetyt leivät, pihvit ja kana-annokset; ma-pe 10.00-20.00, la-su 11.00-20.00). Törnävän Kebab Pizzeria (Törnäväntie 21, 60200 Seinäjoki; pizzat, kebab, kana-annokset, hot wings, falafel ja salaatit; ma-to 11-22, pe-la 11-23, su 14-22). Kotipizza Törnävä (Törnäväntie 21, 60200 Seinäjoki; pizzat ja virvoitusjuomat)."
-  },
-  {
-    "otsikko": "Pizzeriat ja kebab-paikat Ruukintiellä ja Kototiellä",
-    "avainsanat": ["pizza", "pizzeria", "kebab", "kebuu", "kanakebab", "turtles", "kototie", "drive-in", "lounasbuffet", "noutopöytä", "yöruoka", "ruoka"],
-    "teksti": "Turtles Time (Ruukintie 59, 60100 Seinäjoki; pizzat, Turtles-pizzat, kebabit, kanakebabit, grillatut kanafileet, nugetit, falafel, hot wings ja salaatit; ma-to 10.30-23.00, pe-la 11.00-01.00, su 11.00-23.00, myös nouto ja kotiinkuljetus). Pizzeria Kototie (Kototie 12, 60100 Seinäjoki; pizzat, kebabit, lämpimät ruoka-annokset sekä lounasbuffet arkisin 11.00-14.00 ja viikonloppuisin 12.00-18.00, myös Drive-In; ma-to 10.30-21.00, pe 10.30-22.00, la 11.00-22.00, su 11.00-21.00)."
-  },
-  {
-    "otsikko": "Ravintolat ja lounaspaikat Törnävällä, Huhtalassa ja keskussairaalalla",
-    "avainsanat": ["ravintola", "lounas", "buffet", "sorsanpesä", "trahteeri", "huipulla", "pihlaja", "pihvi", "burgeri", "pizza", "ruoka", "syömään"],
-    "teksti": "Ravintola Sorsanpesä (Törnäväntie 27, 60200 Seinäjoki; aamiainen ja illallinen, listalla mm. burgerit, pizzat, grilliannokset, pastat, keitot, salaatit ja jälkiruoat). Huipulla Trahteeri (Huhtalantie 2, 60220 Seinäjoki, Etelä-Pohjanmaan Elinkeinotalo; kotimaisista raaka-aineista tehty arkibuffet, keittolounas, salaattipöytä ja kahvila; avoinna ma-pe 8.30-14.30, lounas 10.30-13.00). Ravintola Pihlaja (Hanneksenrinne 7, K-osa, 0. krs, 60220 Seinäjoki; kotilounasta, kasvislounasta, herkkulounasta ja buffetlounasta myös viikonloppuisin, loppuajasta hävikkimyyntiä)."
-  },
-  {
+    {
     "otsikko": "Kahvilat ja konditoriat Törnävällä ja keskussairaalalla",
     "avainsanat": ["kahvila", "kahvi", "kaffi", "konditoria", "leivonnainen", "pulla", "munkki", "hanna", "kerttu", "kartano", "törnävä", "lounas"],
     "teksti": "Törnävän Kartanon kahvila (Törnäväntie 23, 60200 Seinäjoki; itse leivottuja perinne- ja kartanoleivonnaisia oikeasta kermasta ja voista; avoinna sesonki- ja tapahtumakohtaisesti, tila ei ole esteetön). Kahvila-konditoria Hanna & Kerttu (Seinäjoen keskussairaala, Hanneksenrinne 7, D-osa, 2. krs, 60220 Seinäjoki; arkisin keitto- ja salaattilounasta sekä tuoreita suolaisia ja makeita leipomotuotteita)."
