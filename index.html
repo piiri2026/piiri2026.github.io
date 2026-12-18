@@ -3173,7 +3173,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     if (!puhePaalla || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
-      const puhdas = teksti.replace(/<[^>]+>/g, '').replace(/[🤖🔊🔇🏛️🐿️🎭🛒🎸😂”„"–]/g, ' ').replace(/portahat/gi, 'portaat');
+      const puhdas = teksti.replace(/<[^>]+>/g, '').replace(/[*_#`~]/g, '').replace(/[🤖🔊🔇🏛️🐿️🎭🛒🎸😂”„"–]/g, ' ').replace(/portahat/gi, 'portaat');
       const u = new SpeechSynthesisUtterance(puhdas);
       u.lang = 'fi-FI';
       u.rate = 1.0;
@@ -3830,7 +3830,7 @@ const konteksti = `Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lo
         }
         const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
-          : d.vastaus.replace(/</g, '&lt;');
+                    : d.vastaus.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
                 const karttaHtml = kuvaHtml ? '' : await teePiiriKarttaKortti(teksti, d.vastaus);
         const huumoriEstetty = Boolean(kuvaHtml) || Boolean(karttaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
         const huumoriHtml = poimiHuumoriKuva(teksti, huumoriEstetty);
