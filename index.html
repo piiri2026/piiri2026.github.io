@@ -1425,20 +1425,19 @@ const tekemistaKohteet = {
     kuva: '', // Lisää tähän kesällä oman kuvan nimi, esim. 'kyrkos_frisbee.jpg'
     kuvateksti: 'Frisbeegolfia lähimaastossa'
   },
-  kapalikko: {
+    kapalikko: {
     otsikko: '🏡 Luontotalo Käpälikkö (Kyrkösvuorentie 26)',
     teksti: 'Kyrkösjärven uimarannan ja Oravapolun lähtöpisteen tuntumassa sijaitseva esteetön Luontotalo Käpälikkö on avoin kaikille ja tarjoaa luontoelämyksiä sekä tietoa ympäri vuoden. Lakeuden Elämysliikunta ry:n ylläpitämästä hirsirakenteisesta luontotalosta saa reittikarttoja ja kalastuslupia, ja tilat (jopa 65 hengelle) sekä viereinen Sirius-kota ovat myös vuokrattavissa juhliin ja kokouksiin.',
-    koordinaatit: '62.769711,22.813703',
+    koordinaatit: '62.769327,22.814370',
     galleria: 'kapalikko',
     kuva: '',
     kuvateksti: 'Luontotalo Käpälikkö Kyrkösjärvellä',
     lisalinkki: 'https://elamysliikunta.fi'
   },
-
     sairaalamuseo: {
     otsikko: '🏛️ Sairaalamuseo (Piirin alueella)',
     teksti: 'Piirin historiallisessa Y-talossa toimiva Sairaalamuseo esittelee suomalaisen mielenterveystyön ja eteläpohjalaisen terveydenhuollon historiaa. Museossa on noin 40 näyttelyhuonetta ja yli 15 000 esineen kokoelma aina sairaanhoidosta, kätilöiden työstä ja sairaala-alueen arjesta vanhoihin työvälineisiin.',
-    koordinaatit: '62.768706,22.831108',
+    koordinaatit: '62.768778,22.831166',
     galleria: 'sairaalamuseo',
     kuva: '',
     kuvateksti: 'Sairaalamuseo Piirin alueella',
@@ -1447,12 +1446,13 @@ const tekemistaKohteet = {
   verstas: {
     otsikko: '🍽️ Ravintola Verstas (Seuralantie 25)',
     teksti: 'Historiallisessa Piirin miljöössä, aivan Teatteri Hysterian yhteydessä toimiva Ravintola Verstas palvelee ympärivuotisesti arkipäivisin lounasravintolana (ma–pe klo 10.30–14.00) sekä teatterinäytösten yhteydessä väliaika- ja illallisravintolana. Kesäisin ravintolalla on myös suosittu aurinkoinen kesäterassi.',
-    koordinaatit: '62.771184,22.829299',
+    koordinaatit: '62.771373,22.829141',
     galleria: 'verstas',
     kuva: '',
     kuvateksti: 'Ravintola Verstas Piirin alueella',
     lisalinkki: 'https://ravintolaverstas.fi'
   }
+
 };
 
 const reittiTiedot = {
@@ -1587,16 +1587,16 @@ const reittiTiedot = {
       }
     ]
   },
-  oravapolku: {
+    oravapolku: {
     otsikko: '🐿️ Lastenreitti Oravapolku (n. 600–650 m)',
         teksti: 'Kyrkösjärven Oravapolku on noin 600–650 metrin pituinen, esteetön lasten luonto- ja elämyspolku Seinäjoella. Reitti lähtee Kyrkösjärven uimarannan ja esteettömän Luontotalo Käpälikön (Kyrkösvuorentie 26) tuntumasta.',
     nimi: 'Lastenreitti Oravapolku',
-    koordinaatit: '62.769632,22.813706',
+    koordinaatit: '62.769749,22.813637',
     osat: [
       {
         vari: '#a855f7',
         pisteet: [
-          [62.769632,22.813706],[62.769750,22.813520],[62.769881,22.813193],[62.770019,22.812801],
+          [62.769749,22.813637],[62.769750,22.813520],[62.769881,22.813193],[62.770019,22.812801],
           [62.770170,22.812343],[62.770223,22.812138],[62.770300,22.812045],[62.770417,22.812035],
           [62.770448,22.811983],[62.770446,22.811821],[62.770496,22.811738],[62.770611,22.811658],
           [62.770670,22.811568],[62.770706,22.811336],[62.770715,22.811201],[62.770699,22.811022],
@@ -2378,57 +2378,52 @@ function alustaPiiriKartta() {
     piiriKartta.setView(onPalvelut ? [62.7705, 22.8315] : [62.7704, 22.8255], onPalvelut ? 13 : 15);
   });
 
-    const kohteet = [
+        const kohteet = [
         {
       nimi: 'Piirintie 11',
       lat: 62.771398, lon: 22.826077,
       teksti: 'Sevas Kodit Oy:n kerrostalo (valmistunut 2025, 73 asuntoa).',
       kuva: 'piirintie1.JPG', gal: 'piirintie11', idx: 0, audio: 'opas_piirintie11.m4a'
     },
-
     {
       nimi: 'Vanha vesitorni (1928)',
       lat: 62.770193, lon: 22.828992,
       teksti: 'Entisen Törnävän piirimielisairaalan historiallinen vesitorni.',
       kuva: 'piirintie8.JPG', gal: 'ymparisto', idx: 1, audio: 'opas_vesitorni.m4a'
     },
-
     {
       nimi: 'Seurala',
-      lat: 62.769196, lon: 22.833422,
+      lat: 62.769192, lon: 22.833674,
       teksti: 'Piirin portilla sijaitseva historiallinen juhla- ja tapahtumatila.',
       kuva: 'ilta7.JPG', gal: 'ymparistoIlta', idx: 2, audio: 'opas_seurala.m4a'
-
     },
     {
       nimi: 'Piirin kirkko',
-      lat: 62.769222, lon: 22.827636,
+      lat: 62.769235, lon: 22.827654,
       teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
       kuva: 'ilta8.jpg', gal: 'ymparistoIlta', idx: 3, audio: 'opas_kirkko.m4a'
-
     },
             {
       nimi: 'Palvelukoti Kallio',
       lat: 62.770754, lon: 22.826986,
       teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille.',
       kuva: 'ilta6.JPG', gal: 'ymparistoIlta', idx: 1, audio: 'opas_kallio.m4a'
-
     },
     {
       nimi: 'Ravintola Verstas & Teatteri Hysteria',
-      lat: 62.771184, lon: 22.829299,
+      lat: 62.771373, lon: 22.829141,
       teksti: 'Tunnelmallinen lounas- ja illallisravintola sekä ammattiteatteri.',
       kuva: 'piirintie7.JPG', gal: 'ymparisto', idx: 0, audio: 'opas_verstas.m4a'
     },
     {
       nimi: 'Piirin tori',
-      lat: 62.771162, lon: 22.828843,
+      lat: 62.771182, lon: 22.828832,
       teksti: 'Piirin alueen tapahtuma- ja kohtaamisaukio.',
       audio: 'opas_tori.m4a'
     },
     {
       nimi: 'Törnävän Sairaalamuseo',
-      lat: 62.768706, lon: 22.831108,
+      lat: 62.768778, lon: 22.831166,
       teksti: 'Seinäjoen museoiden erikoismuseo sairaanhoidon historiasta.',
       kuva: 'sairaalamuseo1.JPG', gal: 'sairaalamuseo', idx: 0, audio: 'opas_sairaalamuseo.m4a'
     },
@@ -2450,8 +2445,7 @@ function alustaPiiriKartta() {
       teksti: 'Seinäjoen keskussairaalan M-talo (mielenterveys- ja päihdepalvelut).',
       kuva: 'm-talo.JPG', yksittainen: true, audio: 'opas_mtalo.m4a'
     },
-
-            {
+    {
       nimi: 'Kyrkösjärven uimarannan leikkipaikka',
       lat: 62.769280, lon: 22.813517,
       teksti: 'Kyrkösjärven uimaranta, leikkialue ja ulkoilureitit.',
@@ -2459,17 +2453,19 @@ function alustaPiiriKartta() {
     },
     {
       nimi: 'Luontotalo Käpälikkö',
-      lat: 62.769711, lon: 22.813703,
-      teksti: 'Esteetön luontotalo, infopiste ja reittien lähtöpaikka (Kyrkösvuorentie 26).',
-      kuva: 'kapalikko1_2026-12-10.JPG', gal: 'kapalikko', idx: 0, audio: 'opas_kapalikko.m4a'
+      lat: 62.769327, lon: 22.814370,
+      teksti: 'Esteetön luontotalo, infopiste ja reittien lähtöpaikka, Kyrkösvuorentie 26 (kävelymatka n. 0,9 km).',
+      kuva: 'kapalikko1_2026-12-10.JPG'
     },
     {
       nimi: 'Lastenreitti Oravapolku',
-      lat: 62.769632, lon: 22.813706,
+      lat: 62.769749, lon: 22.813637,
       teksti: 'Noin 600–650 metrin esteetön lasten luonto- ja elämyspolku.',
       kuva: 'oravapolku_kansi_2026-12-11.jpg', gal: 'oravapolku', idx: 0, audio: 'opas_oravapolku.m4a'
     }
   ];
+
+
 
          const lahipalvelut = [
     {
@@ -3696,18 +3692,21 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     const turva = osuma.teksti.replace(/'/g, "\\'");
     return `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(180,155,130,.35);font-size:.78rem">Ootkos nähäny tätä kuvaa? Heh!<button type="button" onclick="avaaYksittainenKuva('${osuma.tiedosto}','${turva}')" style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.74rem"><img src="${osuma.tiedosto}" alt="${turva}" style="width:68px;height:50px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${osuma.teksti}</span></button></div>`;
   }
-    const piiriKarttaPisteet = [
+   const piiriKarttaPisteet = [
     { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11 (Sevas Kodit)', lat: 62.771398, lon: 22.826077 },
     { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
-    { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala (Seuralantie 1)', lat: 62.769196, lon: 22.833422 },
-    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769222, lon: 22.827636 },
+    { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala (Seuralantie 1)', lat: 62.769192, lon: 22.833674 },
+    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769235, lon: 22.827654 },
     { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
-    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771184, lon: 22.829299 },
-    { sanat: ['eläinklinikka', 'piirintie 5'], nimi: 'Piirin Eläinklinikka (nykyinen)', lat: 62.77118, lon: 22.82955 },
-    { sanat: ['piirin tori', 'paviljonki', 'piirintie 3'], nimi: 'Piirin tori & Paviljongin alue', lat: 62.771162, lon: 22.828843 },
-    { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2', 'lobotomia'], nimi: 'Sairaalamuseo (TD-talo)', lat: 62.768706, lon: 22.831108 },
-    { sanat: ['käpälikkö', 'oravapolku'], nimi: 'Luontotalo Käpälikkö & Oravapolku', lat: 62.769711, lon: 22.813703 }
+    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771373, lon: 22.829141 },
+    { sanat: ['eläinklinikka', 'piirintie 5'], nimi: 'Piirin Eläinklinikka (nykyinen)', lat: 62.770712, lon: 22.829285 },
+    { sanat: ['piirin tori', 'paviljonki', 'piirintie 3'], nimi: 'Piirin tori & Paviljongin alue', lat: 62.771182, lon: 22.828832 },
+    { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2', 'lobotomia'], nimi: 'Sairaalamuseo (TD-talo)', lat: 62.768778, lon: 22.831166 },
+    { sanat: ['bjorkenheim', 'björkenheim', 'hostel', 'hostelli', 'tb-talo'], nimi: 'Hostel Bjorkenheim', lat: 62.770808, lon: 22.830325 },
+    { sanat: ['käpälikkö'], nimi: 'Luontotalo Käpälikkö', lat: 62.769327, lon: 22.814370 },
+    { sanat: ['oravapolku'], nimi: 'Oravapolku', lat: 62.769749, lon: 22.813637 }
   ];
+
     window.avaaIsoPiiriKartta = function(nimi, lat, lon) {
     const dLat = 0.0032, dLon = 0.0062;
     const bbox = `${(lon - dLon).toFixed(5)}%2C${(lat - dLat).toFixed(5)}%2C${(lon + dLon).toFixed(5)}%2C${(lat + dLat).toFixed(5)}`;
@@ -3721,25 +3720,26 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
     document.body.appendChild(modal);
   };
-    const sivunKarttaKohteet = [
+   const sivunKarttaKohteet = [
     { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11', lat: 62.771398, lon: 22.826077 },
     { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
-    { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala', lat: 62.769196, lon: 22.833422 },
-    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769222, lon: 22.827636 },
+    { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala', lat: 62.769192, lon: 22.833674 },
+    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769235, lon: 22.827654 },
     { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
-    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771184, lon: 22.829299 },
-    { sanat: ['piirin tori', 'piirintie 3'], nimi: 'Piirin tori', lat: 62.771162, lon: 22.828843 },
-    { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2'], nimi: 'Törnävän Sairaalamuseo', lat: 62.768706, lon: 22.831108 },
+    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771373, lon: 22.829141 },
+    { sanat: ['piirin tori', 'piirintie 3'], nimi: 'Piirin tori', lat: 62.771182, lon: 22.828832 },
+    { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2'], nimi: 'Törnävän Sairaalamuseo', lat: 62.768778, lon: 22.831166 },
     { sanat: ['keskussairaala'], nimi: 'Seinäjoen keskussairaala', lat: 62.771529, lon: 22.822291 },
     { sanat: ['y-talo', 'ytalo'], nimi: 'Y-talo', lat: 62.771662, lon: 22.818107 },
     { sanat: ['m-talo', 'mtalo'], nimi: 'M-talo', lat: 62.768126, lon: 22.819309 },
     { sanat: ['kyrkösjärven uimaranta', 'uimarannan leikkipaikka'], nimi: 'Kyrkösjärven uimarannan leikkipaikka', lat: 62.769280, lon: 22.813517 },
-    { sanat: ['käpälikkö'], nimi: 'Luontotalo Käpälikkö', lat: 62.769711, lon: 22.813703 },
-    { sanat: ['oravapolku'], nimi: 'Lastenreitti Oravapolku', lat: 62.769632, lon: 22.813706 },
+    { sanat: ['käpälikkö'], nimi: 'Luontotalo Käpälikkö', lat: 62.769327, lon: 22.814370 },
+    { sanat: ['oravapolku'], nimi: 'Lastenreitti Oravapolku', lat: 62.769749, lon: 22.813637 },
     { sanat: ['koskenala', 'vuoromyllynkatu 2'], nimi: 'K-Supermarket Koskenala', lat: 62.778040, lon: 22.833917 },
     { sanat: ['s-market törnävä', 'törnäväntie 20'], nimi: 'S-market Törnävä', lat: 62.763954, lon: 22.840000 },
     { sanat: ['kivistön apteekki', 's-market kivistö', 'ruukintie 81'], nimi: 'Kivistön apteekki & S-market Kivistö', lat: 62.776292, lon: 22.850838 }
   ];
+
     function piirraPieniKarttaKortti(nimi, lat, lon, otsikkoTeksti, omaTab = '') {
     const dLat = 0.0022, dLon = 0.0046;
     const bbox = `${(lon - dLon).toFixed(5)}%2C${(lat - dLat).toFixed(5)}%2C${(lon + dLon).toFixed(5)}%2C${(lat + dLat).toFixed(5)}`;
@@ -3805,7 +3805,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
     try {
 const konteksti = `Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (Seuralantie 1, 1928, Axel Mörne; älä sekoita Seuralantie 25:een). Piirin Paviljonki rakennetaan Piirin torin / Piirintie 3 viereen (ei Axel Mörnen kadulle; Axel Mörnen kadulle on tulossa eri liikerakennus). Piirin Eläinklinikka (nykyisin Piirintie 5) muuttaa kesällä 2027 sisään uuteen Paviljonkiin yhdessä tislaamon, leipomokahvilan ja maatilatorin kanssa. K-Supermarket Koskenala (Vuoromyllynkatu 2) on K-ryhmän kauppa, joten sieltä ei lähde Eepeen Starship-ruokarobotteja (robotit lähtevät vain S-marketeista).
- Piirin kirkko (valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km). Älä oleta kysyjän sukupuolta. Ymmärrä kirjoitusvirheet, yhteen pötköön ilman välilyöntejä kirjoitetut viestit, yleiset lyhenteet (esim. sjk, spv, semi, kesk, prkl, v, kk, km) sekä eteläpohjalainen murre (esim. notta, tierä, flikka, köppä, kyrkkäri, joupiska, vartti). Puhu myös itse luontevasti Kyrönmaan eteläpohjalaisella murteella (d->r kuten meirän, teirän, käyrä, teherä; illatiivin h kuten kothin, saunahan, kylähän; välivokaali kuten jäläki, talavi, palijo, kylymä) ja ripottele vastauksiin tilanteen mukaan 1–2 murresanaa tai sanontaa (esim. föli, hantuuki, pruukata, häätyä, paana, ränni, vekslata, syynätä, trossata, priuteerata, könttööksis, aikaa on enin maailmas) sekä lakonista käänteistä kehua (esim. ihan komia, ei ny aivan pilalle menny) ilman että luennoit murteesta, ellei käyttäjä erikseen kysy siitä. Vastaa aina ensin suoraan kysyjän varsinaiseen kysymykseen. Lisää loppuun "Tiesitkö muuten..." -lisävinkki VAIN silloin, kun kysymys koskee suoraan jotakin näistä aiheista (muulloin, kuten murteesta, sanonnoista tai historiasta kysyttäessä, älä vaihda aihetta lopussa): (esim. ruokakaupasta tai kotiinkuljetuksesta kysyttäessä mainitse Eepeen Starship-ruokarobotit kahdeksassa S-marketissa: Jouppi, Kivistö, Pajuluoma, Simuna, Tanelinranta, Itikanristeys, Törnävä, Alakylä sekä Ylistaro, tai Wolt; työpaikoista kysyttäessä vinkkaa kesätyöaikataulusta tai hakemus- ja CV-pohjista; Ideaparkista, keskustasta tai asemasta puhuttaessa pyörän lukituksesta tai roadman-ilmiön erosta pelkkään tyyliin; Kyrkösjärvestä, Paukanevasta tai Kivijatasta puhuttaessa säännöstelyn heikentämistä jäistä tai merkityillä poluilla pysymisestä; mopoista tai crossista puhuttaessa luvallisista radoista ja ratsiarajoista). Älä kuitenkaan pelottele tai luennoi väkisin, vaan pidä sävy arkisena ja hyödyllisenä. Jos käyttäjä vastaa pelkällä numerolla (kuten 15) iän kysymisen jälkeen tai keskustelun osana, tulkitse se iäksi vuosina. Jos käyttäjä kysyy tietoa seurasta, paikasta tai historiasta (esim. mitä tiedät SeMistä tai SPV:stä), vastaa suoraan faktoilla kysymättä ikää tai kulkutapaa. Älä koskaan kirjoita vastaukseen GPS- tai karttakoordinaattinumeroita (kuten 62.77 tai 22.82), vaan viittaa paikkaan sanallisesti tai karttakuvalla. Älä koskaan keksi henkilöiden, omistajien tai työntekijöiden nimiä, joita ei lue annetussa tekstissä — jos nimeä ei ole tiedossa, sano suoraan ettei sitä ole mainittu julkisissa tiedoissa.`;
+ Piirin kirkko (valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km). Älä oleta kysyjän sukupuolta. Ymmärrä kirjoitusvirheet, yhteen pötköön ilman välilyöntejä kirjoitetut viestit, yleiset lyhenteet (esim. sjk, spv, semi, kesk, prkl, v, kk, km) sekä eteläpohjalainen murre (esim. notta, tierä, flikka, köppä, kyrkkäri, joupiska, vartti). Puhu myös itse luontevasti Kyrönmaan eteläpohjalaisella murteella (d->r kuten meirän, teirän, käyrä, teherä; illatiivin h kuten kothin, saunahan, kylähän; välivokaali kuten jäläki, talavi, palijo, kylymä) ja ripottele vastauksiin tilanteen mukaan 1–2 murresanaa tai sanontaa (esim. föli, hantuuki, pruukata, häätyä, paana, ränni, vekslata, syynätä, trossata, priuteerata, könttööksis, aikaa on enin maailmas) sekä lakonista käänteistä kehua (esim. ihan komia, ei ny aivan pilalle menny) ilman että luennoit murteesta, ellei käyttäjä erikseen kysy siitä. Vastaa aina ensin suoraan kysyjän varsinaiseen kysymykseen. Lisää loppuun "Tiesitkö muuten..." -lisävinkki VAIN silloin, kun kysymys koskee suoraan jotakin näistä aiheista (muulloin, kuten murteesta, sanonnoista tai historiasta kysyttäessä, älä vaihda aihetta lopussa): (esim. ruokakaupasta tai kotiinkuljetuksesta kysyttäessä mainitse Eepeen Starship-ruokarobotit kahdeksassa S-marketissa: Jouppi, Kivistö, Pajuluoma, Simuna, Tanelinranta, Itikanristeys, Törnävä, Alakylä sekä Ylistaro, tai Wolt; työpaikoista kysyttäessä vinkkaa kesätyöaikataulusta tai hakemus- ja CV-pohjista; Ideaparkista, keskustasta tai asemasta puhuttaessa pyörän lukituksesta tai roadman-ilmiön erosta pelkkään tyyliin; Kyrkösjärvestä, Paukanevasta tai Kivijatasta puhuttaessa säännöstelyn heikentämistä jäistä tai merkityillä poluilla pysymisestä; mopoista tai crossista puhuttaessa luvallisista radoista ja ratsiarajoista). Älä kuitenkaan pelottele tai luennoi väkisin, vaan pidä sävy arkisena ja hyödyllisenä. Jos käyttäjä vastaa pelkällä numerolla (kuten 15) iän kysymisen jälkeen tai keskustelun osana, tulkitse se iäksi vuosina. Jos käyttäjä kysyy tietoa seurasta, paikasta tai historiasta (esim. mitä tiedät SeMistä tai SPV:stä), vastaa suoraan faktoilla kysymättä ikää tai kulkutapaa. Älä koskaan kirjoita vastaukseen GPS- tai karttakoordinaattinumeroita (kuten 62.77 tai 22.82), vaan viittaa paikkaan sanallisesti tai karttakuvalla. Jos kysyjä kyselee tekemistä ja on alle 50-vuotias (tai ikä ei viittaa yli 50-vuotiaaseen), voit välillä ehdottaa rennosti tyyliin: ootko kuullu Pokémon GO -pelistä, son hauskaa pelata pihalla raittiissa ilimas — haluakko notta kerron siitä lisää? Jos kysyjä kysyy jostakin muusta Suomen kaupungista, rakennuksesta, liikunnasta tai urheilusta eikä tietoa löydy tietopankista, älä arvaile vaan vastaa hauskasti ja ytimekkäästi tyyliin: minä kun oon syntyny ja pyöriny enimmäkseen Etelä-Pohjanmaalla, niin en oo noilta nurkilta niin perillä — kysele mieluummin Etelä-Pohjanmaasta, Seinäjoesta ja varsinkin Piirin alueesta, ne mää tunnen ku omat taskuni! Älä koskaan keksi henkilöiden, omistajien tai työntekijöiden nimiä, joita ei lue annetussa tekstissä — jos nimeä ei ole tiedossa, sano suoraan ettei sitä ole mainittu julkisissa tiedoissa.`;
+
 
 
 
