@@ -703,6 +703,31 @@
     "otsikko": "Seinäjoen ja Etelä-Pohjanmaan vaaralliset paikat ja riskiympäristöt",
     "avainsanat": ["vaarallinen", "vaaralliset paikat", "ratapiha", "raakapuun kuormauspaikka", "sähkörata", "kyrönjoki", "tulva", "jääpato", "kyrkösjärven pato", "hylätyt rakennukset", "urbex"],
     "teksti": "Suurimmat hengenvaarat liittyvät infrastruktuuriin ja luonnonolosuhteisiin: Seinäjoen ratapiha ja päärata (hiljaiset junat, ilmavirta, sähköradan korkeajännite ja valokaari; rata-alueella oleskelu kielletty), Seinäjoen raakapuun kuormauspaikka (Väylävirasto 26.6.2025: suljettu työalue, raskas kalusto ja vierivät tukkipinot, luvattomiin mopomiitteihin kutsuttu poliisi), Kyrönjoen tulva- ja jääpatoalueet (Ilmajoki–Seinäjoki ja Ylistaro–Koivulahti; älä aja tulvaveden läpi), Kyrkösjärven 1-luokan moreenipato ja säännöstelyn heikentämät jäät, Kivijatan liukkaat lohkareikot ja Paukanevan upottavat silmäkkeet pitkospuiden ulkopuolella sekä hylätyt rakennukset (lahonneet lattiat, asbesti, kotirauha)."
+  },
+  {
+    "otsikko": "Seinäjoen työpaikat, kesätyöt, harjoittelupaikat ja työttömyyskehitys 2026",
+    "avainsanat": ["työpaikat", "kesätyö", "kesätyöt", "harjoittelu", "tet", "työttömyys", "kuntarekry", "työmarkkinatori", "duunitori", "avaruuden parhaat kesätyöpaikat"],
+    "teksti": "Seinäjoella on n. 32 000 työpaikkaa ja 5 937 yritystä (17.12.2026). Päätyönantajia: Etelä-Pohjanmaan hyvinvointialue, Seinäjoen kaupunki (haku Kuntarekry.fi), Sedu, Atria Oyj, Valio Oy, Eepee, Jarmo Rinta-Jouppi Oy, Käyttöauto Oy ja Finn-Power Oy. Seinäjoen kaupunki palkkaa vuosittain lähes 200 nuorta kesätöihin (haku yleensä helmikuussa Kuntarekry.fi); Atrian ja teollisuuden kesän 2027 hakuja näkyy Duunitorissa jo joulukuusta 2026 (27 kesätyöpaikkaa Seinäjoelle). Lokakuussa 2026 työttömien työnhakijoiden osuus työvoimasta oli Seinäjoella 9,0 %, Seinäjoen seutukunnassa 8,3 % (5 190 henkilöä, 457 avointa paikkaa) ja koko Etelä-Pohjanmaalla 8,4 % (7 276 henkilöä, koko maassa 11,9 %)."
+  },
+  {
+    "otsikko": "Työhakemus- ja CV-vinkit Seinäjoella (nuoren kesätyö, alanvaihto ja piilotyöpaikat)",
+    "avainsanat": ["työhakemus", "cv", "ansioluettelo", "piilotyöpaikka", "puistotoimi", "hygieniapassi", "työturvallisuuskortti", "alanvaihto"],
+    "teksti": "Seinäjokelaisessa työnhaussa toimii lyhyt, suora hakemus: kerro heti haettava tehtävä, aloitusajankohta, kortit/luvat (hygieniapassi, työturvallisuuskortti, tulityökortti, trukkikortti, EA1, AM120/A1/B/C/CE-ajokortti) ja vuorotyövalmius. Nuoren ensimmäiseen CV:hen voi kirjata TET-jaksot, talkoot, pihatyöt, lastenhoidon sekä mopon tai pyörän huollon. Piilotyöpaikkoja konepajoista, korjaamoista, kaupoista ja kahviloista kannattaa kysyä soittamalla tai käymällä arkisin hiljaiseen aikaan klo 9–11 tai 13–15. Alakohtaisia vahvuuksia: kaupassa hyllytys, FIFO-päiväyskierto ja keräily; puistotoimessa aamuvuoro ja säänkestävyys; Atrialla hygienia ja vuorotyö; konepajalla mittavälineet ja 5S; autoliikkeessä fiksaus ja B-kortti."
+  },
+  {
+    "otsikko": "Seinäjoen ja Etelä-Pohjanmaan hätä- ja turvallisuuspalvelut (poliisi, pelastuslaitos, ensihoito, 112)",
+    "avainsanat": ["poliisiasema", "juhonkatu", "pelastuslaitos", "paloasema", "palovahti", "vpk", "ambulanssi", "ensihoito", "hätäkeskus", "vaasan hätäkeskus", "112"],
+    "teksti": "Seinäjoen poliisiasema (Pohjanmaan poliisilaitos, n. 443 000 asukasta kolmessa maakunnassa, kaksikielinen) sijaitsee osoitteessa Juhonkatu 4 (löytötavarat ma–pe 8–16). Etelä-Pohjanmaan pelastuslaitoksen hallinto on Seinäjoen paloasemalla 10 (Palovahti 3, ma–to 9–15, pe 9–14); maakunnan ainoat 24/7 vakinaisesti miehitetyt paloasemat ovat Seinäjoella ja Lapualla, ja Seinäjoella on viisi asemaa (Seinäjoki, Nurmo, Ylistaro, Koura, Peräseinäjoki; koko maakunnassa 31 asemaa). Ensihoidossa on yli 200 ensihoitajaa, 20 ambulanssia sekä kenttäjohto- ja lääkäriyksikkö (vuonna 2025 hieman alle 35 000 tehtävää). Hätäpuheluihin (112) vastaa Vaasan hätäkeskus (keskimääräinen vastausaika 2025 oli 6 s, juhannuksena 2026 7 s)."
+  },
+  {
+    "otsikko": "Ruokarobotit (Starship / S-kaupat) ja Wolt-kotiinkuljetus Seinäjoella",
+    "avainsanat": ["ruokarobotti", "ruokarobotit", "starship", "s-kaupat", "robokuljetus", "wolt", "kotiinkuljetus", "pikatoimitus"],
+    "teksti": "Osuuskauppa Eepeen Starship-ruokarobotit toimivat Seinäjoella kahdeksassa S-marketissa: Jouppi, Kivistö, Pajuluoma, Simuna, Tanelinranta, Itikanristeys, Törnävä ja Alakylä (sekä Ylistarossa). Toimintasäde on n. 3 km, kantavuus 2 kassia / 9 kg, ja ensimmäisen vuoden aikana ylittyi 70 000 toimitusta. S-kaupat-tilauksessa kuljetusmaksun päälle tulee keräilymaksu 1,00 € ja pakkausmateriaalit vähintään 0,60 € (sekä mahdollinen pientilauslisä). Omakotitalossa robotti pysähtyy pihatien suulle, kerrostalossa ulos alaovelle (ei avaa ovia eikä nouse portaita). Wolt toimittaa lämpimät ruoat ja kauppatilaukset kotiovelle tyypillisesti 15–35 minuutissa (mm. Hesburger, McDonald's, Burger King, Rolls, Subway, Backyard, Kotipizza Päivölä, Maxim, Nollaseiska, Törnävän Kebab, El Cebo)."
+  },
+  {
+    "otsikko": "Starship-ruokarobotin nopeus, liikennekäyttäytyminen ja varkaussuojaus",
+    "avainsanat": ["robotin nopeus", "starship kamera", "robotti suojatie", "robotti varkaus", "ilkivalta robotti"],
+    "teksti": "Starship-ruokarobotin maksiminopeus on 6 km/h (todellinen matkavauhti n. 3–5 km/h), paino tyhjänä n. 36 kg (lastattuna max 45 kg), ja se rinnastetaan jalankulkijaan. Siinä on 12 kameraa (360°), ultraäänisensorit ja tutkat; suojatiellä se pysähtyy reunakiven taakse ja ylittää tien vasta auton pysähdyttyä kunnolla. Ruumatilan kansi on sähköisesti lukittu ja aukeaa vain tilaajan S-kaupat-sovelluksella toimitusosoitteessa. Töniminen tai nostaminen laukaisee kovan hälytyksen, etävalvonta näkee tilanteen 12 kamerasta ja voi puhua kaiuttimesta, GPS paljastaa sijainnin ja laite on hyödytön suljetun järjestelmän ulkopuolella. Vahingonkorvausvelvollisuus koskee myös alle 15-vuotiaita."
   }
 ]
 
