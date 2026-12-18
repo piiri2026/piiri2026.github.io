@@ -2024,7 +2024,7 @@ const piiriVisaKysymykset = {
         puhe: 'Mää otan ilon irti, painelen Kyrkkärin laavuille ja pyyrän naapurin Jormankin vielä messihin. Tierä mitä ilonestettä silloon vaikka mukana!'
       },
       {
-        teksti: 'Pystytät telttasi Provinssirockin alueelle, vaikka itse tapahtumaan on vielä kuukausia.',
+                teksti: 'Pystytät telttasi Provinssirockin alueelle, vaikka itse tapahtumaan on vielä kuukausia.',
         puhe: 'Jumatsuikka, Provinssi lähenöö! Mää laitan majootuksen tähä pystyhyn ja pääsen vielä ilimaaseksi ineenkin.'
       }
     ],
@@ -2032,9 +2032,35 @@ const piiriVisaKysymykset = {
     s: 'Oikea vastaus on B: Kyrkösjärven reittien varrella on laavuja retkeilyyn ja yöpymiseen.',
     sPuheOikein: 'Oikein! Kyrkkärin laavuilla on tilaa yöpyä, kunhan Jormakin pysyy ruodussa.',
     sPuheVaarin: 'Huti meni! Oikea vastaus on bee, eli suuntaat Kyrkkärin laavuille.'
+  },
+  {
+    k: '6. Piirin joulunavauksessa oli mahdollisuus laittaa papu mieleiseen kohteeseen. Mihinkä sää laittaisit sen?',
+    puhe: 'Jaa, täällä saisi pavuilla äänestää mieleistään kohretta. Osaakohan meirän Maija nyt valita oikean?',
+    kuva: 'joulu2026_10.JPG',
+    kuvateksti: 'Pajkassa oli myös lapsille tekemistä',
+    v: [
+      {
+        teksti: 'Totta kai kirkkain tähti on mun valinta.',
+        puhe: 'Jaa, tuos olis tuo tuiki tuiki tähtönen, olisko se mun valinta?'
+      },
+      {
+        teksti: 'Tää on kyllä vaikea valinta, kaikki on niin hyviä, etten osaa päättää.',
+        puhe: 'Eikö tää kysymys nyt kuulu tuonne alle 18-vee Piiri-visaan? No comments.'
+      },
+      {
+        teksti: 'Ei eres yhden pavun verran kiinnosta valita.',
+        puhe: 'Mää kyl jätän pavut suosiolla kahvikuppiin. Missä sitä sumppia nyt on?'
+      }
+    ],
+    o: 'kaikki',
+    s: 'Kaikki vaihtoehdot ovat oikein – oli valintasi kirkkain tähti, runsaudenpula tai kuppi kuumaa kahvia.',
+    sPuheOikein: 'Kaikki vaihtoehrot on oikeen! Ei muuta kuin kahvipannu kuumaksi ja pavut purkkihin.',
+    sPuheVaarin: 'Kaikki vaihtoehrot on oikeen! Ei muuta kuin kahvipannu kuumaksi ja pavut purkkihin.'
   }
 ]
 };
+
+
 
 
 
@@ -2112,10 +2138,13 @@ function aloitaPiiriVisa(sarja) {
   visaSarja = sarja;
   visaIdx = 0;
   visaPisteet = 0;
-  visaJarjestys = piiriVisaKysymykset[sarja].map(k => ({
+    visaJarjestys = piiriVisaKysymykset[sarja].map(k => ({
     k: k.k,
     puhe: k.puhe || k.k,
+    kuva: k.kuva || '',
+    kuvateksti: k.kuvateksti || '',
     vaihtoehdot: k.v.map((item, i) => ({
+
       teksti: typeof item === 'object' ? item.teksti : item,
       puhe: typeof item === 'object' && item.puhe ? item.puhe : (typeof item === 'object' ? item.teksti : item),
       kuva: typeof item === 'object' ? item.kuva : '',
@@ -2147,7 +2176,11 @@ function naytaVisaKysymys() {
   const q = visaJarjestys[visaIdx];
   const otsikko = visaSarja === 'alle18' ? '🧒 Juniorivisa' : '🎓 Piiri-visa';
   const kirjaimet = ['A', 'B', 'C'];
-  kortti.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.82rem;color:#b49b82;font-weight:700"><span>${otsikko} · Kysymys ${visaIdx + 1} / ${yhteensa}</span><button type="button" id="visaAaniKytkin" onclick="vaihdaVisaAani()" style="background:rgba(255,255,255,.1);border:1px solid #b49b82;color:#fff;padding:4px 10px;border-radius:8px;font-size:.78rem;cursor:pointer">${visaAaniPaalla ? '🔊 Ääni päällä' : '🔇 Ääni pois'}</button></div><h3 style="margin:0 0 14px;color:#fff;font-size:1.05rem;line-height:1.4">${q.k}</h3><div id="visaVaihtoehdot" style="display:flex;flex-direction:column;gap:8px">${q.vaihtoehdot.map((v, i) => `<button type="button" id="visa-btn-${kirjaimet[i]}" onclick="vastaaVisa(${i})" style="display:flex;align-items:center;gap:10px;text-align:left;padding:11px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(180,155,130,.4);border-radius:10px;color:#fff;font-size:.95rem;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease;pointer-events:none"><strong style="color:#e2c9af;min-width:22px">${kirjaimet[i]}:</strong>${v.kuva ? `<span style="font-size:1.45rem;line-height:1">${v.kuva}</span>` : ''}<span>${v.teksti}</span></button>`).join('')}</div><button type="button" id="visaOhitaNappi" onclick="naytaKaikkiVaihtoehdotHeti()" style="margin-top:10px;background:none;border:none;color:#94a3b8;font-size:.8rem;text-decoration:underline;cursor:pointer">⚡ Näytä vaihtoehdot heti</button><div id="visaPalaute" style="display:none;margin-top:12px;padding:10px 12px;border-radius:8px;font-size:.88rem;line-height:1.45"></div>`;
+    const visaKuvaHtml = q.kuva
+    ? `<figure style="margin:0 0 12px;text-align:center"><img src="pieni_${q.kuva}" alt="${q.kuvateksti}" onclick="avaaYksittainenKuva('${q.kuva}','${q.kuvateksti.replace(/'/g, "\\'")}')" onerror="this.onerror=null;this.src='${q.kuva}'" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;border:1px solid rgba(180,155,130,.45);cursor:pointer;display:block"><figcaption style="margin-top:4px;font-size:.78rem;color:#94a3b8">${q.kuvateksti} · Napauta kuvaa suurentaaksesi</figcaption></figure>`
+    : '';
+  kortti.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.82rem;color:#b49b82;font-weight:700"><span>${otsikko} · Kysymys ${visaIdx + 1} / ${yhteensa}</span><button type="button" id="visaAaniKytkin" onclick="vaihdaVisaAani()" style="background:rgba(255,255,255,.1);border:1px solid #b49b82;color:#fff;padding:4px 10px;border-radius:8px;font-size:.78rem;cursor:pointer">${visaAaniPaalla ? '🔊 Ääni päällä' : '🔇 Ääni pois'}</button></div>${visaKuvaHtml}<h3 style="margin:0 0 14px;color:#fff;font-size:1.05rem;line-height:1.4">${q.k}</h3>
+<div id="visaVaihtoehdot" style="display:flex;flex-direction:column;gap:8px">${q.vaihtoehdot.map((v, i) => `<button type="button" id="visa-btn-${kirjaimet[i]}" onclick="vastaaVisa(${i})" style="display:flex;align-items:center;gap:10px;text-align:left;padding:11px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(180,155,130,.4);border-radius:10px;color:#fff;font-size:.95rem;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease;pointer-events:none"><strong style="color:#e2c9af;min-width:22px">${kirjaimet[i]}:</strong>${v.kuva ? `<span style="font-size:1.45rem;line-height:1">${v.kuva}</span>` : ''}<span>${v.teksti}</span></button>`).join('')}</div><button type="button" id="visaOhitaNappi" onclick="naytaKaikkiVaihtoehdotHeti()" style="margin-top:10px;background:none;border:none;color:#94a3b8;font-size:.8rem;text-decoration:underline;cursor:pointer">⚡ Näytä vaihtoehdot heti</button><div id="visaPalaute" style="display:none;margin-top:12px;padding:10px 12px;border-radius:8px;font-size:.88rem;line-height:1.45"></div>`;
 
   const naytaVaihtoehto = idx => {
     if (visaEsitysId !== esitysNyt) return;
