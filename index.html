@@ -1443,10 +1443,10 @@ const tekemistaKohteet = {
     kuvateksti: 'Sairaalamuseo Piirin alueella',
     lisalinkki: 'https://seinajoki.fi'
   },
-  verstas: {
+    verstas: {
     otsikko: '🍽️ Ravintola Verstas (Seuralantie 25)',
     teksti: 'Historiallisessa Piirin miljöössä, aivan Teatteri Hysterian yhteydessä toimiva Ravintola Verstas palvelee ympärivuotisesti arkipäivisin lounasravintolana (ma–pe klo 10.30–14.00) sekä teatterinäytösten yhteydessä väliaika- ja illallisravintolana. Kesäisin ravintolalla on myös suosittu aurinkoinen kesäterassi.',
-    koordinaatit: '62.771373,22.829141',
+    koordinaatit: '62.771404,22.829154',
     galleria: 'verstas',
     kuva: '',
     kuvateksti: 'Ravintola Verstas Piirin alueella',
@@ -2450,9 +2450,9 @@ function alustaPiiriKartta() {
       teksti: 'Piirin portilla sijaitseva historiallinen juhla- ja tapahtumatila.',
       kuva: 'ilta7.JPG', gal: 'ymparistoIlta', idx: 2, audio: 'opas_seurala.m4a'
     },
-    {
+        {
       nimi: 'Piirin kirkko',
-      lat: 62.769235, lon: 22.827654,
+      lat: 62.769242, lon: 22.827587,
       teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
       kuva: 'ilta8.jpg', gal: 'ymparistoIlta', idx: 3, audio: 'opas_kirkko.m4a'
     },
@@ -2464,7 +2464,7 @@ function alustaPiiriKartta() {
     },
     {
       nimi: 'Ravintola Verstas & Teatteri Hysteria',
-      lat: 62.771373, lon: 22.829141,
+      lat: 62.771404, lon: 22.829154,
       teksti: 'Tunnelmallinen lounas- ja illallisravintola sekä ammattiteatteri.',
       kuva: 'piirintie7.JPG', gal: 'ymparisto', idx: 0, audio: 'opas_verstas.m4a'
     },
@@ -3745,20 +3745,32 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     const turva = osuma.teksti.replace(/'/g, "\\'");
     return `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(180,155,130,.35);font-size:.78rem">Ootkos nähäny tätä kuvaa? Heh!<button type="button" onclick="avaaYksittainenKuva('${osuma.tiedosto}','${turva}')" style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.74rem"><img src="${osuma.tiedosto}" alt="${turva}" style="width:68px;height:50px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${osuma.teksti}</span></button></div>`;
   }
-   const piiriKarttaPisteet = [
+      const piiriKarttaPisteet = [
     { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11 (Sevas Kodit)', lat: 62.771398, lon: 22.826077 },
+    { sanat: ['lasten puisto', 'leikkipuisto'], nimi: 'Piirin lasten puisto', lat: 62.772759, lon: 22.826215 },
     { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
     { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala (Seuralantie 1)', lat: 62.769192, lon: 22.833674 },
-    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769235, lon: 22.827654 },
+    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769242, lon: 22.827587 },
     { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
-    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771373, lon: 22.829141 },
+    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771404, lon: 22.829154 },
     { sanat: ['eläinklinikka', 'piirintie 5'], nimi: 'Piirin Eläinklinikka (nykyinen)', lat: 62.770712, lon: 22.829285 },
     { sanat: ['piirin tori', 'paviljonki', 'piirintie 3'], nimi: 'Piirin tori & Paviljongin alue', lat: 62.771182, lon: 22.828832 },
     { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2', 'lobotomia'], nimi: 'Sairaalamuseo (TD-talo)', lat: 62.768778, lon: 22.831166 },
     { sanat: ['bjorkenheim', 'björkenheim', 'hostel', 'hostelli', 'tb-talo'], nimi: 'Hostel Bjorkenheim', lat: 62.770808, lon: 22.830325 },
+    { sanat: ['pihlaja', 'ruokasali pihlaja'], nimi: 'Ruokasali Pihlaja', lat: 62.772023, lon: 22.823168 },
+    { sanat: ['hanna & kerttu', 'hanna ja kerttu'], nimi: 'Kahvila-konditoria Hanna & Kerttu (keskussairaala)', lat: 62.771670, lon: 22.821354 },
     { sanat: ['käpälikkö'], nimi: 'Luontotalo Käpälikkö', lat: 62.769327, lon: 22.814370 },
-    { sanat: ['oravapolku'], nimi: 'Oravapolku', lat: 62.769749, lon: 22.813637 }
+    { sanat: ['oravapolku'], nimi: 'Oravapolku', lat: 62.769749, lon: 22.813637 },
+    { sanat: ['sotilasesterata', 'esterata'], nimi: 'Jouppilanvuoren Sotilasesterata', lat: 62.774540, lon: 22.802782 },
+    { sanat: ['lepakkolaavu'], nimi: 'Lepakkolaavu', lat: 62.776081, lon: 22.798367 },
+    { sanat: ['korsu', 'vuoritukikohta'], nimi: 'Vuoritukikohta Korsu', lat: 62.775907, lon: 22.805559 },
+    { sanat: ['elämysportaat a', 'portaat a'], nimi: 'Jouppilanvuoren elämysportaat A', lat: 62.781293, lon: 22.800461 },
+    { sanat: ['elämysportaat b', 'portaat b'], nimi: 'Jouppilanvuoren elämysportaat B', lat: 62.780447, lon: 22.798716 },
+    { sanat: ['laskettelurinne', 'joupiska'], nimi: 'Joupiskan laskettelurinne', lat: 62.782640, lon: 22.805847 },
+    { sanat: ['jouppilanvuori', 'elämysportaat'], nimi: 'Jouppilanvuori', lat: 62.779364, lon: 22.801523 },
+    { sanat: ['omasp stadion', 'omasp', 'stadion'], nimi: 'OmaSp Stadion', lat: 62.778938, lon: 22.814814 }
   ];
+
 
     window.avaaIsoPiiriKartta = function(nimi, lat, lon) {
     const dLat = 0.0032, dLon = 0.0062;
@@ -3777,9 +3789,9 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11', lat: 62.771398, lon: 22.826077 },
     { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
     { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala', lat: 62.769192, lon: 22.833674 },
-    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769235, lon: 22.827654 },
+    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769242, lon: 22.827587 },
     { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
-    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771373, lon: 22.829141 },
+    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771404, lon: 22.829154 },
     { sanat: ['piirin tori', 'piirintie 3'], nimi: 'Piirin tori', lat: 62.771182, lon: 22.828832 },
     { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2'], nimi: 'Törnävän Sairaalamuseo', lat: 62.768778, lon: 22.831166 },
     { sanat: ['keskussairaala'], nimi: 'Seinäjoen keskussairaala', lat: 62.771529, lon: 22.822291 },
