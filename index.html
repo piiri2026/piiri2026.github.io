@@ -3764,13 +3764,21 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     const turva = osuma.teksti.replace(/'/g, "\\'");
     return `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(180,155,130,.35);font-size:.78rem">Ootkos nähäny tätä kuvaa? Heh!<button type="button" onclick="avaaYksittainenKuva('${osuma.tiedosto}','${turva}')" style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.74rem"><img src="${osuma.tiedosto}" alt="${turva}" style="width:68px;height:50px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${osuma.teksti}</span></button></div>`;
   }
-         const piiriKarttaPisteet = [
+            let pbViestiVuoro = 0;
+   lomake.addEventListener('submit', () => {
+     pbViestiVuoro++;
+     if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
+     const kupla = document.getElementById('pbPuhekupla');
+     if (kupla) kupla.style.display = 'none';
+   }, true);
+   const piiriKarttaPisteet = [
+    { sanat: ['verstas', 'vertas', 'verstaan', 'verstaalle', 'verstaalla', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.77124741406538, lon: 22.829218628963684 },
+    { sanat: ['omasp', 'oma sp', 'stadion', 'stadionille', 'stadionilla'], nimi: 'OmaSp Stadion', lat: 62.77881052763369, lon: 22.814873413458056 },
     { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11 (Sevas Kodit)', lat: 62.771398, lon: 22.826077 },
-    { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
+    { sanat: ['vesitorni', 'vesitornin'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
     { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala (Seuralantie 1)', lat: 62.769192, lon: 22.833674 },
-    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769235, lon: 22.827654 },
+    { sanat: ['kirkko', 'kirkon', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769110647060124, lon: 22.827426548638286 },
     { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
-    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771373, lon: 22.829141 },
     { sanat: ['eläinklinikka', 'piirintie 5'], nimi: 'Piirin Eläinklinikka (nykyinen)', lat: 62.770712, lon: 22.829285 },
     { sanat: ['piirin tori', 'paviljonki', 'piirintie 3'], nimi: 'Piirin tori & Paviljongin alue', lat: 62.771182, lon: 22.828832 },
     { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2', 'lobotomia'], nimi: 'Sairaalamuseo (TD-talo)', lat: 62.768778, lon: 22.831166 },
@@ -3791,12 +3799,13 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     document.body.appendChild(modal);
   };
    const sivunKarttaKohteet = [
+    { sanat: ['verstas', 'vertas', 'verstaan', 'verstaalle', 'verstaalla', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.77124741406538, lon: 22.829218628963684 },
+    { sanat: ['omasp', 'oma sp', 'stadion', 'stadionille', 'stadionilla'], nimi: 'OmaSp Stadion', lat: 62.77881052763369, lon: 22.814873413458056 },
     { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11', lat: 62.771398, lon: 22.826077 },
-    { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
+    { sanat: ['vesitorni', 'vesitornin'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
     { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala', lat: 62.769192, lon: 22.833674 },
-    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769235, lon: 22.827654 },
+    { sanat: ['kirkko', 'kirkon', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769110647060124, lon: 22.827426548638286 },
     { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
-    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771373, lon: 22.829141 },
     { sanat: ['piirin tori', 'piirintie 3'], nimi: 'Piirin tori', lat: 62.771182, lon: 22.828832 },
     { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2'], nimi: 'Törnävän Sairaalamuseo', lat: 62.768778, lon: 22.831166 },
     { sanat: ['keskussairaala'], nimi: 'Seinäjoen keskussairaala', lat: 62.771529, lon: 22.822291 },
@@ -3820,13 +3829,19 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     return `<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.3);font-size:.76rem">${otsikkoTeksti}${omaKarttaNappi}<button type="button" onclick="avaaIsoPiiriKartta('${turvaNimi}',${lat},${lon})" style="position:relative;display:block;margin-top:6px;padding:0;width:100%;height:135px;border-radius:8px;overflow:hidden;border:1px solid rgba(180,155,130,.55);background:#0f172a;cursor:pointer"><iframe src="${src}" title="${turvaNimi}" loading="lazy" style="position:absolute;left:0;top:-32px;width:100%;height:calc(100% + 76px);border:0;pointer-events:none"></iframe><span style="position:absolute;right:6px;bottom:6px;background:rgba(15,20,28,.88);color:#fff;padding:3px 7px;border-radius:6px;font-size:.68rem;font-weight:700">🔍 Suurenna</span></button></div>`;
   }
   async function teePiiriKarttaKortti(teksti, vastausTeksti = '') {
-    const q = (teksti + ' ' + vastausTeksti).toLowerCase();
-    const oma = sivunKarttaKohteet.find(x => x.sanat.some(s => q.includes(s)));
+    const vuoroNyt = pbViestiVuoro;
+    const loytyyHakusana = (lahde, sana) =>
+      new RegExp(`(^|[^a-zåäö0-9])${sana.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-zåäö])`, 'i').test(lahde);
+    const haeListasta = (lista, lahde) =>
+      lista.find(x => x.sanat.some(s => loytyyHakusana(lahde, s)));
+    const oma = haeListasta(sivunKarttaKohteet, teksti)
+      || haeListasta(sivunKarttaKohteet, vastausTeksti);
     if (oma) {
       const onPalvelu = /koskenala|s-market|apteekki|keskussairaala|y-talo/i.test(oma.nimi);
       return piirraPieniKarttaKortti(oma.nimi, oma.lat, oma.lon, 'Tämä löytyy suoraan sivuston omalta kartalta:', onPalvelu ? 'palvelut' : 'kohteet');
     }
-    const p = piiriKarttaPisteet.find(x => x.sanat.some(s => q.includes(s)));
+    const p = haeListasta(piiriKarttaPisteet, teksti)
+      || haeListasta(piiriKarttaPisteet, vastausTeksti);
     if (p) return piirraPieniKarttaKortti(p.nimi, p.lat, p.lon, 'Ahaa, sehän on justihin tuolla kohdin:');
     const osoiteOsuma = (vastausTeksti + ' ' + teksti).match(/\b([A-ZÅÄÖ][a-zåäö\-]+(?:katu|tie|kuja|raitti|väylä|polku|rinne|kaari|tori|puistotie)\s+\d+[a-zA-Z]?)\b/);
     if (!osoiteOsuma) return '';
@@ -3835,6 +3850,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const url = 'https://nominatim.openstreetmap.' + 'org/search?format=json&limit=1&q=' + encodeURIComponent(osoite + ', Seinäjoki, Finland');
       const res = await fetch(url);
       const data = await res.json();
+      if (vuoroNyt !== pbViestiVuoro) return '';
       if (Array.isArray(data) && data[0] && data[0].lat && data[0].lon) {
         return piirraPieniKarttaKortti(osoite, parseFloat(data[0].lat), parseFloat(data[0].lon), 'Ahaa, sehän on justihin tuolla kohdin:');
       }
@@ -3844,12 +3860,12 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
 
 
 
-  lomake.addEventListener('submit', async e => {
 
-
+    lomake.addEventListener('submit', async e => {
     e.preventDefault();
-        const teksti = syote.value.trim();
+    const teksti = syote.value.trim();
     if (!teksti) return;
+    const omaVuoro = pbViestiVuoro;
     syote.value = '';
     lisaaViesti(teksti.replace(/</g, '&lt;'), 'mina');
     const pyytaaVitsia = /(vitsi|naura|hauska)/i.test(teksti);
@@ -3865,7 +3881,9 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       }
       if (window.vitsiJono.length > 0) {
         const omaVitsi = window.vitsiJono.pop();
-        setTimeout(() => lisaaViesti(omaVitsi, 'botti'), 180);
+        setTimeout(() => {
+          if (omaVuoro === pbViestiVuoro) lisaaViesti(omaVitsi, 'botti');
+        }, 180);
         return;
       }
     } else {
@@ -3874,12 +3892,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     try {
 const konteksti = `Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lopussa). Vanha vesitorni (1928). Seurala (Seuralantie 1, 1928, Axel Mörne; älä sekoita Seuralantie 25:een). Piirin Paviljonki rakennetaan Piirin torin / Piirintie 3 viereen (ei Axel Mörnen kadulle; Axel Mörnen kadulle on tulossa eri liikerakennus). Piirin Eläinklinikka (nykyisin Piirintie 5) muuttaa kesällä 2027 sisään uuteen Paviljonkiin yhdessä tislaamon, leipomokahvilan ja maatilatorin kanssa. K-Supermarket Koskenala (Vuoromyllynkatu 2) on K-ryhmän kauppa, joten sieltä ei lähde Eepeen Starship-ruokarobotteja (robotit lähtevät vain S-marketeista).
  Piirin kirkko (valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km). Älä oleta kysyjän sukupuolta. Ymmärrä kirjoitusvirheet, yhteen pötköön ilman välilyöntejä kirjoitetut viestit, yleiset lyhenteet (esim. sjk, spv, semi, kesk, prkl, v, kk, km) sekä eteläpohjalainen murre (esim. notta, tierä, flikka, köppä, kyrkkäri, joupiska, vartti). Puhu myös itse luontevasti Kyrönmaan eteläpohjalaisella murteella (d->r kuten meirän, teirän, käyrä, teherä; illatiivin h kuten kothin, saunahan, kylähän; välivokaali kuten jäläki, talavi, palijo, kylymä) ja ripottele vastauksiin tilanteen mukaan 1–2 murresanaa tai sanontaa (esim. föli, hantuuki, pruukata, häätyä, paana, ränni, vekslata, syynätä, trossata, priuteerata, könttööksis, aikaa on enin maailmas) sekä lakonista käänteistä kehua (esim. ihan komia, ei ny aivan pilalle menny) ilman että luennoit murteesta, ellei käyttäjä erikseen kysy siitä. Vastaa aina ensin suoraan kysyjän varsinaiseen kysymykseen. Lisää loppuun "Tiesitkö muuten..." -lisävinkki VAIN silloin, kun kysymys koskee suoraan jotakin näistä aiheista (muulloin, kuten murteesta, sanonnoista tai historiasta kysyttäessä, älä vaihda aihetta lopussa): (esim. ruokakaupasta tai kotiinkuljetuksesta kysyttäessä mainitse Eepeen Starship-ruokarobotit kahdeksassa S-marketissa: Jouppi, Kivistö, Pajuluoma, Simuna, Tanelinranta, Itikanristeys, Törnävä, Alakylä sekä Ylistaro, tai Wolt; työpaikoista kysyttäessä vinkkaa kesätyöaikataulusta tai hakemus- ja CV-pohjista; Ideaparkista, keskustasta tai asemasta puhuttaessa pyörän lukituksesta tai roadman-ilmiön erosta pelkkään tyyliin; Kyrkösjärvestä, Paukanevasta tai Kivijatasta puhuttaessa säännöstelyn heikentämistä jäistä tai merkityillä poluilla pysymisestä; mopoista tai crossista puhuttaessa luvallisista radoista ja ratsiarajoista). Älä kuitenkaan pelottele tai luennoi väkisin, vaan pidä sävy arkisena ja hyödyllisenä. Jos käyttäjä vastaa pelkällä numerolla (kuten 15) iän kysymisen jälkeen tai keskustelun osana, tulkitse se iäksi vuosina. Jos käyttäjä kysyy tietoa seurasta, paikasta tai historiasta (esim. mitä tiedät SeMistä tai SPV:stä), vastaa suoraan faktoilla kysymättä ikää tai kulkutapaa. Älä koskaan kirjoita vastaukseen GPS- tai karttakoordinaattinumeroita (kuten 62.77 tai 22.82), vaan viittaa paikkaan sanallisesti tai karttakuvalla. Jos kysyjä kyselee tekemistä ja on alle 50-vuotias (tai ikä ei viittaa yli 50-vuotiaaseen), voit välillä ehdottaa rennosti tyyliin: ootko kuullu Pokémon GO -pelistä, son hauskaa pelata pihalla raittiissa ilimas — haluakko notta kerron siitä lisää? Jos kysyjä kysyy jostakin muusta Suomen kaupungista, rakennuksesta, liikunnasta tai urheilusta eikä tietoa löydy tietopankista, älä arvaile vaan vastaa hauskasti ja ytimekkäästi tyyliin: minä kun oon syntyny ja pyöriny enimmäkseen Etelä-Pohjanmaalla, niin en oo noilta nurkilta niin perillä — kysele mieluummin Etelä-Pohjanmaasta, Seinäjoesta ja varsinkin Piirin alueesta, ne mää tunnen ku omat taskuni! Älä koskaan keksi henkilöiden, omistajien tai työntekijöiden nimiä, joita ei lue annetussa tekstissä — jos nimeä ei ole tiedossa, sano suoraan ettei sitä ole mainittu julkisissa tiedoissa.`;
-
-
-
-
-
-            const pyyntoRunko = JSON.stringify({ kysymys: teksti, konteksti, historia: chatHistoria.slice(-8).join('\n') });
+      const pyyntoRunko = JSON.stringify({ kysymys: teksti, konteksti, historia: chatHistoria.slice(-8).join('\n') });
       const kuvaOsumat = /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti) ? etsiSivustonKuvat(teksti) : [];
       const kuvaHtml = teeKuvaEhdotusHtml(kuvaOsumat);
       let d = null;
@@ -3890,41 +3903,42 @@ const konteksti = `Piirintie 11 (Sevas Kodit Oy, 73 asuntoa, valmistunut 2025 lo
           body: pyyntoRunko
         });
         d = await r.json();
-                if (!(d && d.vastaus && /high demand|try again later|gemini-3\.5-flash-lite:|gemini-4-hydrogen:/i.test(d.vastaus))) break;
+        if (omaVuoro !== pbViestiVuoro) return;
+        if (!(d && d.vastaus && /high demand|try again later|gemini-3\.5-flash-lite:|gemini-4-hydrogen:/i.test(d.vastaus))) break;
         if (yritys === 0) await new Promise(res => setTimeout(res, 1100));
+        if (omaVuoro !== pbViestiVuoro) return;
       }
-            if (d && d.vastaus) {
+      if (omaVuoro !== pbViestiVuoro) return;
+      if (d && d.vastaus) {
         const onRuuhkaVirhe = /high demand|try again later|gemini-3\.5-flash-lite:|gemini-4-hydrogen:/i.test(d.vastaus);
-
         if (!onRuuhkaVirhe) {
           chatHistoria.push('Käyttäjä: ' + teksti);
           chatHistoria.push('Botti: ' + d.vastaus);
         }
         const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
-                    : d.vastaus.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
-                const karttaHtml = kuvaHtml ? '' : await teePiiriKarttaKortti(teksti, d.vastaus);
+          : d.vastaus.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        const karttaHtml = kuvaHtml ? '' : await teePiiriKarttaKortti(teksti, d.vastaus);
+        if (omaVuoro !== pbViestiVuoro) return;
         const huumoriEstetty = Boolean(kuvaHtml) || Boolean(karttaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
         const huumoriHtml = poimiHuumoriKuva(teksti, huumoriEstetty);
         const kokoHtml = (kuvaHtml
           ? (onRuuhkaVirhe ? kuvaHtml : `${kuvaHtml}<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.28)">Lisätietoa ja muita lähteitä: ${loppuTeksti}</div>`)
           : loppuTeksti) + karttaHtml + huumoriHtml;
-
         const perusAani = kuvaHtml ? (onRuuhkaVirhe ? 'Tarkoititko jotakin näistä sivuston kuvista?' : 'Tarkoititko jotakin näistä sivuston kuvista? ' + d.vastaus) : loppuTeksti;
         lisaaViesti(kokoHtml, 'botti', huumoriHtml ? `${perusAani} Ootkos nähäny tätä kuvaa? Heh heh!` : perusAani);
         return;
-
       }
-
       if (kuvaHtml) {
         lisaaViesti(kuvaHtml, 'botti', 'Tarkoititko jotakin näistä sivuston kuvista?');
         return;
       }
     } catch (err) {}
-        const varaOsumat = /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti) ? etsiSivustonKuvat(teksti) : [];
-        lisaaViesti(varaOsumat.length ? teeKuvaEhdotusHtml(varaOsumat) : vastaa(teksti), 'botti');
-
+    if (omaVuoro !== pbViestiVuoro) return;
+    const varaOsumat = /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti) ? etsiSivustonKuvat(teksti) : [];
+    lisaaViesti(varaOsumat.length ? teeKuvaEhdotusHtml(varaOsumat) : vastaa(teksti), 'botti');
   });
+
     const pbPaa = document.getElementById('pbPaa');
   const pbPupilliV = document.getElementById('pbPupilliV');
   const pbPupilliO = document.getElementById('pbPupilliO');
