@@ -487,11 +487,12 @@ img[loading="lazy"]{aspect-ratio:16/9}
         </div>
       </div>
 
-      <div id="tabSisaltoIlmakuva" style="display:none;margin-top:12px;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(255,255,255,0.12);text-align:center">
-        <p style="margin:0 0 10px;color:#cbd5e1;font-size:0.88rem;text-align:left">Alueen historiallisten rakennusten ja toimijoiden numerointi (1–16). Klikkaa kuvaa suurentaaksesi:</p>
-        <img src="piiri_ilmakuvakartta.jpg" alt="Piirin alueen ilmakuva ja rakennusten numerokartta 1–16" onclick="avaaYksittainenKuva('piiri_ilmakuvakartta.jpg','Piirin alueen ilmakuva ja rakennusten numerokartta (1–16)')" style="width:100%;border-radius:10px;cursor:pointer;border:1px solid rgba(180,155,130,0.4)">
-        <p style="margin:8px 0 0;color:#94a3b8;font-size:0.78rem">Kuva: Seinäjoen Piirin opaskartta · Napauta kuvaa tarkastellaksesi koko ruudulla</p>
+            <div id="tabSisaltoIlmakuva" style="display:none;margin-top:12px;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(255,255,255,0.12);text-align:center">
+        <p style="margin:0 0 10px;color:#cbd5e1;font-size:0.88rem;text-align:left">Alueen historiallisten rakennusten ja toimijoiden numerointi (1–17). Klikkaa kuvaa suurentaaksesi:</p>
+        <img src="piiri_ilmakuvakartta.jpg" alt="Piirin alueen ilmakuva ja rakennusten numerokartta 1–17" onclick="avaaNumeroKartta()" style="width:100%;border-radius:10px;cursor:pointer;border:1px solid rgba(180,155,130,0.4)">
+        <p style="margin:8px 0 0;color:#94a3b8;font-size:0.78rem">Kuva: Seinäjoen Piirin opaskartta · Napauta kuvaa ja klikkaa numeroita 1, 3, 7, 11, 15 tai 17</p>
       </div>
+
 
 
 
@@ -2533,13 +2534,25 @@ function alustaPiiriKartta() {
 
 
 
-    {
+        {
       nimi: 'Piirin tori',
       lat: 62.771182, lon: 22.828832,
       merkki: '🎪',
       teksti: 'Piirin alueen tapahtuma- ja kohtaamisaukio.',
       audio: 'opas_tori.m4a'
     },
+    {
+      nimi: 'TB-talo (Joulurauhan julistus)',
+      lat: 62.770808, lon: 22.830325,
+      merkki: '🎄',
+      teksti: 'TB-rakennus, jossa julistettiin Piirin joulurauha 2026.',
+      kuva: 'joulu2026_3.JPG', gal: 'joulunavaus2026', idx: 2,
+      audio: 'opas_tb.m4a',
+      galleriaToiminto:
+        "avaaSivu('piirintie11');" +
+        "vaihdaPiirintieKansio('joulunavaus2026',true)"
+    },
+
         {
       nimi: 'Törnävän Sairaalamuseo',
       lat: 62.768778, lon: 22.831166,
@@ -2795,6 +2808,171 @@ function suljeAaniOpas() {
   if (soitin) { soitin.pause(); soitin.removeAttribute('src'); }
   if (laatikko) laatikko.style.display = 'none';
 }
+const numeroKarttaKohteet = {
+  1: {
+    nimi: 'Seurala',
+    lat: 62.769192, lon: 22.833674,
+    teksti: 'Piirin portilla sijaitseva historiallinen juhla- ja tapahtumatila.',
+    kuva: 'ilta7.JPG', esiKuva: 'pieni_ilta7.JPG',
+    gal: 'ymparistoIlta', idx: 2,
+    audio: 'opas_seurala.m4a',
+    galleriaTeksti: '📷 Galleria',
+    galleriaToiminto: "avaaSivu('seurala')"
+  },
+  3: {
+    nimi: 'Törnävän Sairaalamuseo',
+    lat: 62.768778, lon: 22.831166,
+    teksti: 'Seinäjoen museoiden erikoismuseo sairaanhoidon historiasta.',
+    kuva: 'sairaalamuseo1.JPG', esiKuva: 'pieni_sairaalamuseo1.JPG',
+    gal: 'sairaalamuseo', idx: 0,
+    audio: 'opas_sairaalamuseo.m4a',
+    galleriaTeksti: '📷 Galleria',
+    galleriaToiminto: "avaaSivu('tekemista');naytaTekemistaKohde('sairaalamuseo')"
+  },
+  7: {
+    nimi: 'TB-talo (Joulurauhan julistus)',
+    lat: 62.770808, lon: 22.830325,
+    teksti: 'TB-rakennus, jossa julistettiin Piirin joulurauha 2026.',
+    kuva: 'joulu2026_3.JPG', esiKuva: 'pieni_joulu2026_3.JPG',
+    gal: 'joulunavaus2026', idx: 2,
+    audio: 'opas_tb.m4a',
+    galleriaTeksti: '📷 Galleria',
+    galleriaToiminto:
+      "avaaSivu('piirintie11');vaihdaPiirintieKansio('joulunavaus2026',true)"
+  },
+  11: {
+    nimi: 'Ravintola Verstas & Teatteri Hysteria',
+    lat: 62.77124741406538, lon: 22.829218628963684,
+    teksti: 'Tunnelmallinen lounas- ja illallisravintola sekä ammattiteatteri.',
+    kuva: 'piirintie7.JPG', esiKuva: 'piirintie7.JPG',
+    gal: 'ymparisto', idx: 0,
+    audio: 'opas_verstas.m4a',
+    galleriaTeksti: '🍽️ Verstas',
+    galleriaToiminto: "avaaSivu('tekemista');naytaTekemistaKohde('verstas')",
+    galleriaTeksti2: '🎭 Hysteria',
+    galleriaToiminto2: "avaaSivu('nukketeatteri')"
+  },
+  15: {
+    nimi: 'Piirin kirkko',
+    lat: 62.769110647060124, lon: 22.827426548638286,
+    teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
+    kuva: 'ilta8.jpg', esiKuva: 'pieni_ilta8.jpg',
+    gal: 'ymparistoIlta', idx: 3,
+    audio: 'opas_kirkko.m4a'
+  },
+  17: {
+    nimi: 'Piirintie 11',
+    lat: 62.771398, lon: 22.826077,
+    teksti: 'Sevas Kodit Oy:n kerrostalo (valmistunut 2025, 73 asuntoa).',
+    kuva: 'piirintie1.JPG', esiKuva: 'pieni_piirintie1.jpg',
+    gal: 'piirintie11', idx: 0,
+    audio: 'opas_piirintie11.m4a',
+    galleriaTeksti: '📷 Galleria',
+    galleriaToiminto:
+      "avaaSivu('piirintie11');vaihdaPiirintieKansio('piirintie11',true)"
+  }
+};
+const numeroKarttaAlueet = [
+  { nro: 1, x: 20.6, y: 45.7, w: 3.6, h: 4.8 },
+  { nro: 1, x: 1.4, y: 51.0, w: 15.6, h: 3.4 },
+  { nro: 3, x: 14.2, y: 21.8, w: 3.6, h: 4.8 },
+  { nro: 3, x: 17.8, y: 66.2, w: 15.6, h: 3.4 },
+  { nro: 7, x: 56.2, y: 21.6, w: 3.6, h: 4.8 },
+  { nro: 7, x: 50.6, y: 51.0, w: 15.6, h: 3.4 },
+  { nro: 11, x: 65.2, y: 15.2, w: 3.8, h: 4.8 },
+  { nro: 11, x: 67.0, y: 55.2, w: 15.6, h: 3.4 },
+  { nro: 15, x: 28.0, y: 8.6, w: 3.8, h: 4.8 },
+  { nro: 15, x: 83.2, y: 81.8, w: 15.6, h: 3.4 },
+  { nro: 17, x: 83.2, y: 2.2, w: 15.2, h: 6.2 }
+];
+function avaaNumeroKarttaInfo(nro) {
+  const k = numeroKarttaKohteet[nro];
+  const laatikko = document.getElementById('numeroKarttaInfo');
+  if (!k || !laatikko) return;
+  const g1 = k.galleriaToiminto
+    ? `<button type="button"` +
+      ` onclick="suljeNumeroKartta();${k.galleriaToiminto}"` +
+      ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
+      `border:1px solid #94a3b8;border-radius:6px;font-size:11px;` +
+      `font-weight:600;cursor:pointer;white-space:nowrap">` +
+      `${k.galleriaTeksti || '📷 Galleria'}</button>`
+    : '';
+  const g2 = k.galleriaToiminto2
+    ? `<button type="button"` +
+      ` onclick="suljeNumeroKartta();${k.galleriaToiminto2}"` +
+      ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
+      `border:1px solid #94a3b8;border-radius:6px;font-size:11px;` +
+      `font-weight:600;cursor:pointer;white-space:nowrap">` +
+      `${k.galleriaTeksti2 || '📷 Galleria'}</button>`
+    : '';
+  laatikko.innerHTML =
+    `<button type="button" aria-label="Sulje"` +
+    ` onclick="this.parentElement.style.display='none'"` +
+    ` style="position:absolute;top:6px;right:8px;background:none;border:none;` +
+    `color:#475569;font-size:20px;cursor:pointer;line-height:1">&times;</button>` +
+    `<b>${k.nimi}</b><br>` +
+    `<span style="font-size:13px">${k.teksti}</span>` +
+    `<img src="${k.esiKuva}" alt="${k.nimi}"` +
+    ` onerror="this.onerror=null;this.src='${k.kuva}'"` +
+    ` onclick="avaaLightbox('${k.gal}',${k.idx},true)"` +
+    ` style="width:100%;height:115px;object-fit:cover;border-radius:6px;` +
+    `margin-top:7px;cursor:pointer;display:block">` +
+    `<span style="font-size:11px;color:#64748b">` +
+    `Klikkaa kuvaa suurentaaksesi</span>` +
+    `<div style="display:flex;gap:4px;margin-top:6px">` +
+    `<button type="button" onclick="soitaAaniOpas('${k.nimi}','${k.audio}')"` +
+    ` style="flex:1;padding:5px 4px;background:#1e293b;color:#e2c9af;` +
+    `border:1px solid #b49b82;border-radius:6px;font-size:11px;` +
+    `font-weight:600;cursor:pointer;white-space:nowrap">` +
+    `🎧 Esittely</button>${g1}${g2}</div>` +
+    `<button type="button"` +
+    ` onclick="avaaKavelyreitti('${k.nimi}','${k.lat},${k.lon}')"` +
+    ` style="margin-top:5px;width:100%;padding:6px 8px;background:#b49b82;` +
+    `color:#fff;border:none;border-radius:6px;font-size:12px;` +
+    `font-weight:600;cursor:pointer">🚶 Kävelyreitti kohteeseen</button>`;
+  laatikko.style.display = 'block';
+}
+function suljeNumeroKartta() {
+  const m = document.getElementById('numeroKarttaModal');
+  if (m) m.remove();
+}
+function avaaNumeroKartta() {
+  suljeNumeroKartta();
+  const onMobiili = window.innerWidth <= 900;
+  const napit = numeroKarttaAlueet.map(a =>
+    `<button type="button" aria-label="Kohde ${a.nro}"` +
+    ` onclick="avaaNumeroKarttaInfo(${a.nro})"` +
+    ` style="position:absolute;left:${a.x}%;top:${a.y}%;` +
+    `width:${a.w}%;height:${a.h}%;background:rgba(180,155,130,0.12);` +
+    `border:1.5px solid rgba(180,155,130,0.75);border-radius:6px;` +
+    `cursor:pointer;padding:0"></button>`
+  ).join('');
+  const m = document.createElement('div');
+  m.id = 'numeroKarttaModal';
+  m.style.cssText =
+    'position:fixed;inset:0;z-index:2400;background:#06080c;' +
+    'display:flex;flex-direction:column';
+  m.innerHTML =
+    `<button type="button" aria-label="Sulje"` +
+    ` onclick="suljeNumeroKartta()"` +
+    ` style="position:fixed;top:10px;right:12px;z-index:2420;` +
+    `background:rgba(15,20,28,.9);color:#fff;border:1px solid #b49b82;` +
+    `border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;` +
+    `cursor:pointer">✕ Sulje</button>` +
+    `<div style="flex:1;overflow:auto;display:flex;align-items:center;` +
+    `justify-content:${onMobiili ? 'flex-start' : 'center'};padding:4px">` +
+    `<div style="position:relative;flex-shrink:0;` +
+    `${onMobiili ? 'width:980px;' : 'width:min(98vw,calc(97dvh * 1.414));'}">` +
+    `<img src="piiri_ilmakuvakartta.jpg" alt="Numerokartta 1–17"` +
+    ` style="width:100%;height:auto;display:block">${napit}</div></div>` +
+    `<div id="numeroKarttaInfo" style="display:none;position:fixed;` +
+    `left:50%;bottom:12px;transform:translateX(-50%);z-index:2415;` +
+    `width:240px;max-width:92vw;background:#fff;color:#0f172a;` +
+    `border-radius:12px;padding:10px 12px;text-align:left;` +
+    `box-shadow:0 10px 28px rgba(0,0,0,.65)"></div>`;
+  document.body.appendChild(m);
+}
+
 
 
 function vaihdaKarttaTab(tab) {
