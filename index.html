@@ -2873,30 +2873,28 @@ const numeroKarttaKohteet = {
   }
 };
 const numeroKarttaAlueet = [
-  { nro: 1, x: 16.5, y: 46.1, w: 2.3, h: 3.3, pyorea: true },
-  { nro: 1, x: 1.5, y: 50.8, w: 15.6, h: 2.3 },
-  { nro: 3, x: 11.4, y: 22.0, w: 2.3, h: 3.3, pyorea: true },
-  { nro: 3, x: 17.8, y: 65.5, w: 15.6, h: 2.3 },
-  { nro: 7, x: 56.6, y: 22.0, w: 2.3, h: 3.3, pyorea: true },
-  { nro: 7, x: 50.6, y: 50.8, w: 15.6, h: 2.3 },
-  { nro: 11, x: 64.9, y: 15.6, w: 2.3, h: 3.3, pyorea: true },
-  { nro: 11, x: 66.9, y: 54.4, w: 15.6, h: 2.3 },
-  { nro: 15, x: 27.6, y: 8.8, w: 2.3, h: 3.3, pyorea: true },
-  { nro: 15, x: 83.2, y: 81.4, w: 15.6, h: 2.3 },
-  { nro: 17, x: 82.6, y: 2.3, w: 15.8, h: 4.9 }
+  { nro: 1, x: 15.6, y: 47.4, w: 2.4, h: 3.4, pyorea: true },
+  { nro: 1, x: 1.4, y: 54.4, w: 15.6, h: 2.5 },
+  { nro: 3, x: 11.4, y: 22.0, w: 2.4, h: 3.4, pyorea: true },
+  { nro: 3, x: 17.8, y: 69.8, w: 15.6, h: 2.5 },
+  { nro: 7, x: 56.6, y: 22.0, w: 2.4, h: 3.4, pyorea: true },
+  { nro: 7, x: 50.6, y: 54.4, w: 15.6, h: 2.5 },
+  { nro: 11, x: 64.9, y: 15.6, w: 2.4, h: 3.4, pyorea: true },
+  { nro: 11, x: 66.9, y: 58.0, w: 15.6, h: 2.5 },
+  { nro: 15, x: 27.6, y: 8.8, w: 2.4, h: 3.4, pyorea: true },
+  { nro: 15, x: 83.2, y: 88.8, w: 15.6, h: 2.5 },
+  { nro: 17, x: 83.6, y: 2.2, w: 14.8, h: 4.5 }
 ];
 function korostaNumeroKartta(nro, paalla) {
   document
     .querySelectorAll(`#numeroKarttaModal [data-nro="${nro}"]`)
     .forEach(el => {
       el.style.background = paalla
-        ? 'rgba(15,23,42,0.34)'
-        : 'rgba(15,23,42,0)';
-      el.style.borderColor = paalla
-        ? 'rgba(15,23,42,0.85)'
-        : 'rgba(180,155,130,0.45)';
+        ? 'rgba(15,23,42,0.28)'
+        : 'transparent';
     });
 }
+
 
 function avaaNumeroKarttaInfo(nro, idx) {
   const k = numeroKarttaKohteet[nro];
@@ -2960,6 +2958,18 @@ function avaaNumeroKarttaInfo(nro, idx) {
     `font-weight:600;cursor:pointer">🚶 Kävelyreitti kohteeseen</button>`;
   laatikko.style.display = 'block';
 }
+function mittaaNumeroKartta(e) {
+  const img = document.querySelector('#numeroKarttaModal img');
+  const r = img.getBoundingClientRect();
+  const x = (((e.clientX - r.left) / r.width) * 100).toFixed(1);
+  const y = (((e.clientY - r.top) / r.height) * 100).toFixed(1);
+  prompt('Kopioi x ja y:', `x: ${x}, y: ${y}`);
+}
+function suljeNumeroKartta() {
+  const m = document.getElementById('numeroKarttaModal');
+  if (m) m.remove();
+}
+
 function suljeNumeroKartta() {
   const m = document.getElementById('numeroKarttaModal');
   if (m) m.remove();
@@ -2967,21 +2977,21 @@ function suljeNumeroKartta() {
 function avaaNumeroKartta() {
   suljeNumeroKartta();
   const onMobiili = window.innerWidth <= 900;
-      const napit = numeroKarttaAlueet.map((a, i) =>
+        const napit = numeroKarttaAlueet.map((a, i) =>
     `<button type="button" data-nro="${a.nro}"` +
     ` aria-label="Kohde ${a.nro}"` +
-    ` onclick="avaaNumeroKarttaInfo(${a.nro},${i})"` +
+    ` onclick="if(event.shiftKey){mittaaNumeroKartta(event);return;}` +
+    `this.blur();avaaNumeroKarttaInfo(${a.nro},${i})"` +
     ` onmouseenter="korostaNumeroKartta(${a.nro},true)"` +
     ` onmouseleave="korostaNumeroKartta(${a.nro},false)"` +
-    ` onfocus="korostaNumeroKartta(${a.nro},true)"` +
-    ` onblur="korostaNumeroKartta(${a.nro},false)"` +
     ` style="position:absolute;left:${a.x}%;top:${a.y}%;` +
-    `width:${a.w}%;height:${a.h}%;background:rgba(15,23,42,0);` +
-    `border:1.5px solid rgba(180,155,130,0.45);` +
+    `width:${a.w}%;height:${a.h}%;background:transparent;` +
+    `border:none;outline:none;` +
     `border-radius:${a.pyorea ? '50%' : '6px'};` +
-    `transition:background .15s ease,border-color .15s ease;` +
+    `transition:background .15s ease;` +
     `cursor:pointer;padding:0"></button>`
   ).join('');
+
 
   const m = document.createElement('div');
   m.id = 'numeroKarttaModal';
@@ -2999,7 +3009,8 @@ function avaaNumeroKartta() {
     `justify-content:${onMobiili ? 'flex-start' : 'center'};padding:4px">` +
     `<div style="position:relative;flex-shrink:0;` +
     `${onMobiili ? 'width:980px;' : 'width:min(98vw,calc(97dvh * 1.414));'}">` +
-        `<img src="piiri_ilmakuvakartta.jpg" alt="Numerokartta 1–17"` +
+            `<img src="piiri_ilmakuvakartta.jpg" alt="Numerokartta 1–17"` +
+    ` onclick="if(event.shiftKey)mittaaNumeroKartta(event)"` +
     ` style="width:100%;height:auto;display:block">${napit}` +
     `<div id="numeroKarttaInfo" style="display:none;position:absolute;` +
     `left:50%;top:0;transform:translateX(-50%);z-index:2415;` +
