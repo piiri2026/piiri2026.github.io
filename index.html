@@ -2472,16 +2472,21 @@ function alustaPiiriKartta() {
       teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille.',
       kuva: 'ilta6.JPG', gal: 'ymparistoIlta', idx: 1, audio: 'opas_kallio.m4a'
     },
-        {
+            {
       nimi: 'Ravintola Verstas & Teatteri Hysteria',
       lat: 62.77124741406538, lon: 22.829218628963684,
       merkki: '🍽️',
       teksti: 'Tunnelmallinen lounas- ja illallisravintola sekä ammattiteatteri.',
       kuva: 'piirintie7.JPG', gal: 'ymparisto', idx: 0,
       audio: 'opas_verstas.m4a',
+      galleriaTeksti: '🍽️ Verstas',
       galleriaToiminto:
-        "avaaSivu('tekemista');naytaTekemistaKohde('verstas')"
+        "avaaSivu('tekemista');naytaTekemistaKohde('verstas')",
+      galleriaTeksti2: '🎭 Hysteria',
+      galleriaToiminto2: "avaaSivu('nukketeatteri')"
     },
+
+
 
     {
       nimi: 'Piirin tori',
@@ -2652,17 +2657,26 @@ function alustaPiiriKartta() {
         `font-weight:600;cursor:pointer;white-space:nowrap">` +
         `🎧 Esittely</button>`
       : '';
-    const galleriaNappiHtml = k.galleriaToiminto
+        const galleriaNappiHtml = k.galleriaToiminto
       ? `<button type="button" onclick="${k.galleriaToiminto}"` +
-        ` style="flex:1;padding:5px 6px;background:#334155;color:#f8fafc;` +
-        `border:1px solid #94a3b8;border-radius:6px;font-size:11px;` +
+        ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
+        `border:1px solid #94a3b8;border-radius:6px;font-size:10.5px;` +
         `font-weight:600;cursor:pointer;white-space:nowrap">` +
-        `📷 Galleria</button>`
+        `${k.galleriaTeksti || '📷 Galleria'}</button>`
       : '';
-    const lisaNapitRivi = (audioNappiHtml || galleriaNappiHtml)
-      ? `<div style="display:flex;gap:5px;margin-top:6px">` +
-        `${audioNappiHtml}${galleriaNappiHtml}</div>`
+    const galleriaNappi2Html = k.galleriaToiminto2
+      ? `<button type="button" onclick="${k.galleriaToiminto2}"` +
+        ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
+        `border:1px solid #94a3b8;border-radius:6px;font-size:10.5px;` +
+        `font-weight:600;cursor:pointer;white-space:nowrap">` +
+        `${k.galleriaTeksti2 || '📷 Galleria'}</button>`
       : '';
+    const lisaNapitRivi =
+      (audioNappiHtml || galleriaNappiHtml || galleriaNappi2Html)
+        ? `<div style="display:flex;gap:4px;margin-top:6px">` +
+          `${audioNappiHtml}${galleriaNappiHtml}${galleriaNappi2Html}</div>`
+        : '';
+
     L.marker([k.lat, k.lon], { icon: luoPiiriIkoni(k.merkki) })
       .addTo(window.piiriKohteetLayer)
       .bindPopup(
