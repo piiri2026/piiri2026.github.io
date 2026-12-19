@@ -2448,13 +2448,16 @@ function alustaPiiriKartta() {
       teksti: 'Entisen Törnävän piirimielisairaalan historiallinen vesitorni.',
       kuva: 'piirintie8.JPG', gal: 'ymparisto', idx: 1, audio: 'opas_vesitorni.m4a'
     },
-    {
+        {
       nimi: 'Seurala',
       lat: 62.769192, lon: 22.833674,
       merkki: '🎭',
       teksti: 'Piirin portilla sijaitseva historiallinen juhla- ja tapahtumatila.',
-      kuva: 'ilta7.JPG', gal: 'ymparistoIlta', idx: 2, audio: 'opas_seurala.m4a'
+      kuva: 'ilta7.JPG', gal: 'ymparistoIlta', idx: 2,
+      audio: 'opas_seurala.m4a',
+      galleriaToiminto: "avaaSivu('seurala')"
     },
+
     {
       nimi: 'Piirin kirkko',
       lat: 62.769110647060124, lon: 22.827426548638286,
@@ -2469,13 +2472,17 @@ function alustaPiiriKartta() {
       teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille.',
       kuva: 'ilta6.JPG', gal: 'ymparistoIlta', idx: 1, audio: 'opas_kallio.m4a'
     },
-    {
+        {
       nimi: 'Ravintola Verstas & Teatteri Hysteria',
       lat: 62.77124741406538, lon: 22.829218628963684,
       merkki: '🍽️',
       teksti: 'Tunnelmallinen lounas- ja illallisravintola sekä ammattiteatteri.',
-      kuva: 'piirintie7.JPG', gal: 'ymparisto', idx: 0, audio: 'opas_verstas.m4a'
+      kuva: 'piirintie7.JPG', gal: 'ymparisto', idx: 0,
+      audio: 'opas_verstas.m4a',
+      galleriaToiminto:
+        "avaaSivu('tekemista');naytaTekemistaKohde('verstas')"
     },
+
     {
       nimi: 'Piirin tori',
       lat: 62.771182, lon: 22.828832,
@@ -2483,13 +2490,17 @@ function alustaPiiriKartta() {
       teksti: 'Piirin alueen tapahtuma- ja kohtaamisaukio.',
       audio: 'opas_tori.m4a'
     },
-    {
+        {
       nimi: 'Törnävän Sairaalamuseo',
       lat: 62.768778, lon: 22.831166,
       merkki: '🏛️',
       teksti: 'Seinäjoen museoiden erikoismuseo sairaanhoidon historiasta.',
-      kuva: 'sairaalamuseo1.JPG', gal: 'sairaalamuseo', idx: 0, audio: 'opas_sairaalamuseo.m4a'
+      kuva: 'sairaalamuseo1.JPG', gal: 'sairaalamuseo', idx: 0,
+      audio: 'opas_sairaalamuseo.m4a',
+      galleriaToiminto:
+        "avaaSivu('tekemista');naytaTekemistaKohde('sairaalamuseo')"
     },
+
     {
       nimi: 'Seinäjoen keskussairaala',
       lat: 62.771529, lon: 22.822291,
@@ -2522,16 +2533,24 @@ function alustaPiiriKartta() {
       nimi: 'Luontotalo Käpälikkö',
       lat: 62.769327, lon: 22.814370,
       merkki: '🌲',
-      teksti: 'Esteetön luontotalo, infopiste ja reittien lähtöpaikka, Kyrkösvuorentie 26 (kävelymatka n. 0,9 km).',
-      kuva: 'kapalikko1_2026-12-10.JPG'
+      teksti: 'Esteetön luontotalo, infopiste ja reittien lähtöpaikka.',
+      kuva: 'kapalikko1_2026-12-10.JPG', gal: 'kapalikko', idx: 0,
+      audio: 'opas_kapalikko.m4a',
+      galleriaToiminto:
+        "avaaSivu('tekemista');naytaTekemistaKohde('kapalikko')"
     },
     {
       nimi: 'Lastenreitti Oravapolku',
       lat: 62.769749, lon: 22.813637,
       merkki: '🐿️',
       teksti: 'Noin 600–650 metrin esteetön lasten luonto- ja elämyspolku.',
-      kuva: 'oravapolku_kansi_2026-12-11.jpg', gal: 'oravapolku', idx: 0, audio: 'opas_oravapolku.m4a'
+      kuva: 'oravapolku_kansi_2026-12-11.jpg', gal: 'oravapolku', idx: 0,
+      audio: 'opas_oravapolku.m4a',
+      galleriaToiminto:
+        "avaaSivu('tekemista');naytaTekemistaKohde('patikointi');" +
+        "setTimeout(()=>avaaReittiInfo('oravapolku'),120)"
     },
+
     {
       nimi: 'OmaSp Stadion',
       lat: 62.77885336030594, lon: 22.81478538292995,
@@ -2625,44 +2644,92 @@ function alustaPiiriKartta() {
     const kuvaHtml = k.kuva
       ? `<img src="${esiKuva}" alt="${k.nimi}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${k.kuva}'" onclick="${klikkaus}" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
       : '';
-    const audioNappiHtml = k.audio
-      ? `<button type="button" onclick="soitaAaniOpas('${k.nimi}','${k.audio}')" style="margin-top:6px;width:100%;padding:6px 8px;background:#1e293b;color:#e2c9af;border:1px solid #b49b82;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🎧 Kuuntele esittely</button>`
+        const audioNappiHtml = k.audio
+      ? `<button type="button"` +
+        ` onclick="soitaAaniOpas('${k.nimi}','${k.audio}')"` +
+        ` style="flex:1;padding:5px 6px;background:#1e293b;color:#e2c9af;` +
+        `border:1px solid #b49b82;border-radius:6px;font-size:11px;` +
+        `font-weight:600;cursor:pointer;white-space:nowrap">` +
+        `🎧 Esittely</button>`
       : '';
-    L.marker([k.lat, k.lon], { icon: luoPiiriIkoni(k.merkki) }).addTo(window.piiriKohteetLayer)
-      .bindPopup(`<div style="max-width:215px"><b>${k.nimi}</b><br><span style="font-size:13px">${k.teksti}</span>${kuvaHtml}${audioNappiHtml}<button type="button" onclick="avaaKavelyreitti('${k.nimi}','${k.lat},${k.lon}')" style="margin-top:6px;width:100%;padding:6px 8px;background:#b49b82;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🚶 Kävelyreitti kohteeseen</button></div>`);
+    const galleriaNappiHtml = k.galleriaToiminto
+      ? `<button type="button" onclick="${k.galleriaToiminto}"` +
+        ` style="flex:1;padding:5px 6px;background:#334155;color:#f8fafc;` +
+        `border:1px solid #94a3b8;border-radius:6px;font-size:11px;` +
+        `font-weight:600;cursor:pointer;white-space:nowrap">` +
+        `📷 Galleria</button>`
+      : '';
+    const lisaNapitRivi = (audioNappiHtml || galleriaNappiHtml)
+      ? `<div style="display:flex;gap:5px;margin-top:6px">` +
+        `${audioNappiHtml}${galleriaNappiHtml}</div>`
+      : '';
+    L.marker([k.lat, k.lon], { icon: luoPiiriIkoni(k.merkki) })
+      .addTo(window.piiriKohteetLayer)
+      .bindPopup(
+        `<div style="max-width:215px"><b>${k.nimi}</b><br>` +
+        `<span style="font-size:13px">${k.teksti}</span>` +
+        `${kuvaHtml}${lisaNapitRivi}` +
+        `<button type="button"` +
+        ` onclick="avaaKavelyreitti('${k.nimi}','${k.lat},${k.lon}')"` +
+        ` style="margin-top:5px;width:100%;padding:6px 8px;` +
+        `background:#b49b82;color:#fff;border:none;border-radius:6px;` +
+        `font-size:12px;font-weight:600;cursor:pointer">` +
+        `🚶 Kävelyreitti kohteeseen</button></div>`
+      );
     if (listaEl) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.style.cssText = 'background:rgba(255,255,255,0.08);border:1px solid rgba(180,155,130,0.35);color:#f1f5f9;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:0.82rem;font-weight:600;line-height:1.25;text-align:left;display:flex;align-items:center;gap:6px';
+      btn.style.cssText =
+        'background:rgba(255,255,255,0.08);' +
+        'border:1px solid rgba(180,155,130,0.35);color:#f1f5f9;' +
+        'padding:9px 10px;border-radius:10px;cursor:pointer;' +
+        'font-size:0.82rem;font-weight:600;line-height:1.25;' +
+        'text-align:left;display:flex;align-items:center;gap:6px';
       btn.innerHTML = `<span>${k.merkki || '📍'}</span><span>${k.nimi}</span>`;
       btn.onclick = () => avaaKavelyreitti(k.nimi, `${k.lat},${k.lon}`);
       listaEl.appendChild(btn);
     }
   });
 
-
-    lahipalvelut.forEach(p => {
+  lahipalvelut.forEach(p => {
     const kuvaHtml = p.kuva
-      ? `<div class="lp-kuva-wrap"><img src="${p.kuva}" alt="${p.nimi}" onerror="this.parentElement.style.display='none'" onclick="avaaYksittainenKuva('${p.kuva}','${p.nimi}')" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span></div>`
+      ? `<div class="lp-kuva-wrap">` +
+        `<img src="${p.kuva}" alt="${p.nimi}"` +
+        ` onerror="this.parentElement.style.display='none'"` +
+        ` onclick="avaaYksittainenKuva('${p.kuva}','${p.nimi}')"` +
+        ` style="width:100%;max-width:210px;height:125px;` +
+        `object-fit:cover;border-radius:6px;margin-top:8px;` +
+        `cursor:pointer;display:block">` +
+        `<span style="font-size:11px;color:#64748b">` +
+        `Klikkaa kuvaa suurentaaksesi</span></div>`
       : '';
-    L.marker([p.lat, p.lon], { icon: keltainenIkoni }).addTo(window.lahipalvelutLayer)
-      .bindPopup(`<div style="max-width:215px"><b>${p.nimi}</b><br><span style="font-size:13px">${p.teksti}</span>${kuvaHtml}<button type="button" onclick="avaaKavelyreitti('${p.nimi}','${p.lat},${p.lon}')" style="margin-top:8px;width:100%;padding:6px 8px;background:#b49b82;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🚶 Kävelyreitti kohteeseen</button></div>`);
+    L.marker([p.lat, p.lon], { icon: keltainenIkoni })
+      .addTo(window.lahipalvelutLayer)
+      .bindPopup(
+        `<div style="max-width:215px"><b>${p.nimi}</b><br>` +
+        `<span style="font-size:13px">${p.teksti}</span>${kuvaHtml}` +
+        `<button type="button"` +
+        ` onclick="avaaKavelyreitti('${p.nimi}','${p.lat},${p.lon}')"` +
+        ` style="margin-top:8px;width:100%;padding:6px 8px;` +
+        `background:#b49b82;color:#fff;border:none;border-radius:6px;` +
+        `font-size:12px;font-weight:600;cursor:pointer">` +
+        `🚶 Kävelyreitti kohteeseen</button></div>`
+      );
   });
-
 }
+
 
 function soitaAaniOpas(nimi, tiedosto) {
   const laatikko = document.getElementById('piiri-audio-opas');
   const otsikko = document.getElementById('piiri-audio-otsikko');
   const soitin = document.getElementById('piiri-audio-soitin');
   if (!laatikko || !soitin) return;
-  if (piiriKartta) piiriKartta.closePopup();
   otsikko.textContent = '🎧 Ääniopas: ' + nimi;
   soitin.src = tiedosto;
   laatikko.style.display = 'block';
   soitin.play().catch(() => {});
-  laatikko.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+
 function suljeAaniOpas() {
   const laatikko = document.getElementById('piiri-audio-opas');
   const soitin = document.getElementById('piiri-audio-soitin');
