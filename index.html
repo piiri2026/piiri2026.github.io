@@ -2431,96 +2431,114 @@ function alustaPiiriKartta() {
     piiriKartta.setView(onPalvelut ? [62.7705, 22.8315] : [62.7704, 22.8255], onPalvelut ? 13 : 15);
   });
 
-        const kohteet = [
-        {
+                const kohteet = [
+    {
       nimi: 'Piirintie 11',
       lat: 62.771398, lon: 22.826077,
+      merkki: '🏠',
       teksti: 'Sevas Kodit Oy:n kerrostalo (valmistunut 2025, 73 asuntoa).',
       kuva: 'piirintie1.JPG', gal: 'piirintie11', idx: 0, audio: 'opas_piirintie11.m4a'
     },
     {
       nimi: 'Vanha vesitorni (1928)',
       lat: 62.770193, lon: 22.828992,
+      merkki: '🗼',
       teksti: 'Entisen Törnävän piirimielisairaalan historiallinen vesitorni.',
       kuva: 'piirintie8.JPG', gal: 'ymparisto', idx: 1, audio: 'opas_vesitorni.m4a'
     },
     {
       nimi: 'Seurala',
       lat: 62.769192, lon: 22.833674,
+      merkki: '🎭',
       teksti: 'Piirin portilla sijaitseva historiallinen juhla- ja tapahtumatila.',
       kuva: 'ilta7.JPG', gal: 'ymparistoIlta', idx: 2, audio: 'opas_seurala.m4a'
     },
-        {
+    {
       nimi: 'Piirin kirkko',
-      lat: 62.769242, lon: 22.827587,
+      lat: 62.769110647060124, lon: 22.827426548638286,
+      merkki: '⛪',
       teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
       kuva: 'ilta8.jpg', gal: 'ymparistoIlta', idx: 3, audio: 'opas_kirkko.m4a'
     },
-            {
+    {
       nimi: 'Palvelukoti Kallio',
       lat: 62.770754, lon: 22.826986,
+      merkki: '🏡',
       teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille.',
       kuva: 'ilta6.JPG', gal: 'ymparistoIlta', idx: 1, audio: 'opas_kallio.m4a'
     },
     {
       nimi: 'Ravintola Verstas & Teatteri Hysteria',
-      lat: 62.771404, lon: 22.829154,
+      lat: 62.77124741406538, lon: 22.829218628963684,
+      merkki: '🍽️',
       teksti: 'Tunnelmallinen lounas- ja illallisravintola sekä ammattiteatteri.',
       kuva: 'piirintie7.JPG', gal: 'ymparisto', idx: 0, audio: 'opas_verstas.m4a'
     },
     {
       nimi: 'Piirin tori',
       lat: 62.771182, lon: 22.828832,
+      merkki: '🎪',
       teksti: 'Piirin alueen tapahtuma- ja kohtaamisaukio.',
       audio: 'opas_tori.m4a'
     },
     {
       nimi: 'Törnävän Sairaalamuseo',
       lat: 62.768778, lon: 22.831166,
+      merkki: '🏛️',
       teksti: 'Seinäjoen museoiden erikoismuseo sairaanhoidon historiasta.',
       kuva: 'sairaalamuseo1.JPG', gal: 'sairaalamuseo', idx: 0, audio: 'opas_sairaalamuseo.m4a'
     },
     {
       nimi: 'Seinäjoen keskussairaala',
       lat: 62.771529, lon: 22.822291,
+      merkki: '🏥',
       teksti: 'Etelä-Pohjanmaan hyvinvointialueen keskussairaala.',
       kuva: 'keskus_sairaala.jpg', yksittainen: true, audio: 'opas_keskussairaala.m4a'
     },
     {
       nimi: 'Y-talo',
       lat: 62.771662, lon: 22.818107,
+      merkki: '🩺',
       teksti: 'Seinäjoen keskussairaalan Y-talo ja terveyspalvelut.',
       kuva: 'sairaala_ytalo.jpg', yksittainen: true, audio: 'opas_ytalo.m4a'
     },
     {
       nimi: 'M-talo',
       lat: 62.768126, lon: 22.819309,
+      merkki: '🏥',
       teksti: 'Seinäjoen keskussairaalan M-talo (mielenterveys- ja päihdepalvelut).',
       kuva: 'm-talo.JPG', yksittainen: true, audio: 'opas_mtalo.m4a'
     },
     {
       nimi: 'Kyrkösjärven uimarannan leikkipaikka',
       lat: 62.769280, lon: 22.813517,
+      merkki: '🏖️',
       teksti: 'Kyrkösjärven uimaranta, leikkialue ja ulkoilureitit.',
       kuva: 'kyrkos_uimaranta_2026-12-11.jpg', yksittainen: true, audio: 'opas_uimaranta.m4a'
     },
     {
       nimi: 'Luontotalo Käpälikkö',
       lat: 62.769327, lon: 22.814370,
+      merkki: '🌲',
       teksti: 'Esteetön luontotalo, infopiste ja reittien lähtöpaikka, Kyrkösvuorentie 26 (kävelymatka n. 0,9 km).',
       kuva: 'kapalikko1_2026-12-10.JPG'
     },
     {
       nimi: 'Lastenreitti Oravapolku',
       lat: 62.769749, lon: 22.813637,
+      merkki: '🐿️',
       teksti: 'Noin 600–650 metrin esteetön lasten luonto- ja elämyspolku.',
       kuva: 'oravapolku_kansi_2026-12-11.jpg', gal: 'oravapolku', idx: 0, audio: 'opas_oravapolku.m4a'
+    },
+    {
+      nimi: 'OmaSp Stadion',
+      lat: 62.77885336030594, lon: 22.81478538292995,
+      merkki: '⚽',
+      teksti: 'Seinäjoen jalkapallo- ja tapahtumastadion.',
+      yksittainen: true
     }
   ];
-
-
-
-         const lahipalvelut = [
+  const lahipalvelut = [
     {
       nimi: 'K-Supermarket Koskenala',
       lat: 62.778040, lon: 22.833917,
@@ -2539,7 +2557,7 @@ function alustaPiiriKartta() {
       teksti: 'Apteekki ja ruokakauppa, Ruukintie 81 (kävelymatka n. 1,7 km).',
       kuva: 'apteekki_kivisto.jpg'
     },
-            {
+    {
       nimi: 'Seinäjoen keskussairaala',
       lat: 62.771529, lon: 22.822291,
       teksti: 'Etelä-Pohjanmaan hyvinvointialueen keskussairaala.',
@@ -2551,8 +2569,7 @@ function alustaPiiriKartta() {
       teksti: 'Seinäjoen keskussairaalan Y-talo ja terveyspalvelut.',
       kuva: 'sairaala_ytalo.jpg', yksittainen: true
     },
-
-        {
+    {
       nimi: 'Kyrkösjärven uimaranta',
       lat: 62.769676, lon: 22.813467,
       teksti: 'Uimaranta, leikkipaikka ja ulkoilureitit (kävelymatka n. 0,9 km).',
@@ -2565,23 +2582,30 @@ function alustaPiiriKartta() {
       kuva: 'kapalikko1_2026-12-10.JPG'
     }
   ];
-
   window.piiriKohteetLayer = L.layerGroup().addTo(piiriKartta);
   window.lahipalvelutLayer = L.layerGroup();
-
-      const keltainenIkoni = L.divIcon({
+  const keltainenIkoni = L.divIcon({
     className: '',
     html: `<svg width="26" height="40" viewBox="0 0 26 40" xmlns="http://w3.org"><path d="M13 0C5.8 0 0 5.8 0 13c0 9.8 13 27 13 27s13-17.2 13-27C26 5.8 20.2 0 13 0z" fill="#eab308" stroke="#713f12" stroke-width="1.5"/><circle cx="13" cy="13" r="5" fill="#fef08a"/></svg>`,
     iconSize: L.point(26, 40),
     iconAnchor: L.point(13, 40),
     popupAnchor: L.point(0, -36)
   });
-
-
+  function luoPiiriIkoni(merkki) {
+    const merkkiHtml = merkki
+      ? `<span style="position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;box-shadow:0 1px 4px rgba(0,0,0,0.45)">${merkki}</span>`
+      : '';
+    return L.divIcon({
+      className: '',
+      html: `<div style="position:relative;width:34px;height:38px;text-align:center;line-height:1"><svg width="26" height="38" viewBox="0 0 26 40" xmlns="http://w3.org"><path d="M13 0C5.8 0 0 5.8 0 13c0 9.8 13 27 13 27s13-17.2 13-27C26 5.8 20.2 0 13 0z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="13" cy="13" r="5" fill="#dbeafe"/></svg>${merkkiHtml}</div>`,
+      iconSize: L.point(34, 38),
+      iconAnchor: L.point(17, 38),
+      popupAnchor: L.point(0, -34)
+    });
+  }
   const listaEl = document.getElementById('piiri-kohdelista');
   if (listaEl) listaEl.innerHTML = '';
-
-    const karttaPikkukuvat = {
+  const karttaPikkukuvat = {
     'piirintie1.JPG': 'pieni_piirintie1.jpg',
     'piirintie8.JPG': 'pieni_piirintie8.jpg',
     'ilta6.JPG': 'pieni_ilta6.jpg',
@@ -2593,32 +2617,27 @@ function alustaPiiriKartta() {
     'kapalikko1_2026-12-10.JPG': 'pieni_kapalikko1_2026-12-10.JPG',
     'kyrkos_uimaranta_2026-12-11.jpg': 'pieni_kyrkos_uimaranta_2026-12-11.jpg'
   };
-
-
-
   kohteet.forEach(k => {
     const klikkaus = k.yksittainen ? `avaaYksittainenKuva('${k.kuva}','${k.nimi}')` : `avaaLightbox('${k.gal}',${k.idx},true)`;
     const esiKuva = k.kuva ? (karttaPikkukuvat[k.kuva] || k.kuva) : '';
     const kuvaHtml = k.kuva
       ? `<img src="${esiKuva}" alt="${k.nimi}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${k.kuva}'" onclick="${klikkaus}" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
       : '';
-
-        const audioNappiHtml = k.audio
+    const audioNappiHtml = k.audio
       ? `<button type="button" onclick="soitaAaniOpas('${k.nimi}','${k.audio}')" style="margin-top:6px;width:100%;padding:6px 8px;background:#1e293b;color:#e2c9af;border:1px solid #b49b82;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🎧 Kuuntele esittely</button>`
       : '';
-    L.marker([k.lat, k.lon]).addTo(window.piiriKohteetLayer)
+    L.marker([k.lat, k.lon], { icon: luoPiiriIkoni(k.merkki) }).addTo(window.piiriKohteetLayer)
       .bindPopup(`<div style="max-width:215px"><b>${k.nimi}</b><br><span style="font-size:13px">${k.teksti}</span>${kuvaHtml}${audioNappiHtml}<button type="button" onclick="avaaKavelyreitti('${k.nimi}','${k.lat},${k.lon}')" style="margin-top:6px;width:100%;padding:6px 8px;background:#b49b82;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🚶 Kävelyreitti kohteeseen</button></div>`);
-
-
     if (listaEl) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.style.cssText = 'background:rgba(255,255,255,0.08);border:1px solid rgba(180,155,130,0.35);color:#f1f5f9;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:0.82rem;font-weight:600;line-height:1.25;text-align:left;display:flex;align-items:center;gap:6px';
-      btn.innerHTML = `<span>📍</span><span>${k.nimi}</span>`;
+      btn.innerHTML = `<span>${k.merkki || '📍'}</span><span>${k.nimi}</span>`;
       btn.onclick = () => avaaKavelyreitti(k.nimi, `${k.lat},${k.lon}`);
       listaEl.appendChild(btn);
     }
   });
+
 
     lahipalvelut.forEach(p => {
     const kuvaHtml = p.kuva
@@ -3745,33 +3764,20 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     const turva = osuma.teksti.replace(/'/g, "\\'");
     return `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(180,155,130,.35);font-size:.78rem">Ootkos nähäny tätä kuvaa? Heh!<button type="button" onclick="avaaYksittainenKuva('${osuma.tiedosto}','${turva}')" style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.74rem"><img src="${osuma.tiedosto}" alt="${turva}" style="width:68px;height:50px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${osuma.teksti}</span></button></div>`;
   }
-      const piiriKarttaPisteet = [
+         const piiriKarttaPisteet = [
     { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11 (Sevas Kodit)', lat: 62.771398, lon: 22.826077 },
-    { sanat: ['lasten puisto', 'leikkipuisto'], nimi: 'Piirin lasten puisto', lat: 62.772759, lon: 22.826215 },
     { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
     { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala (Seuralantie 1)', lat: 62.769192, lon: 22.833674 },
-    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769242, lon: 22.827587 },
+    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769235, lon: 22.827654 },
     { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
-    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771404, lon: 22.829154 },
+    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771373, lon: 22.829141 },
     { sanat: ['eläinklinikka', 'piirintie 5'], nimi: 'Piirin Eläinklinikka (nykyinen)', lat: 62.770712, lon: 22.829285 },
     { sanat: ['piirin tori', 'paviljonki', 'piirintie 3'], nimi: 'Piirin tori & Paviljongin alue', lat: 62.771182, lon: 22.828832 },
     { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2', 'lobotomia'], nimi: 'Sairaalamuseo (TD-talo)', lat: 62.768778, lon: 22.831166 },
     { sanat: ['bjorkenheim', 'björkenheim', 'hostel', 'hostelli', 'tb-talo'], nimi: 'Hostel Bjorkenheim', lat: 62.770808, lon: 22.830325 },
-    { sanat: ['pihlaja', 'ruokasali pihlaja'], nimi: 'Ruokasali Pihlaja', lat: 62.772023, lon: 22.823168 },
-    { sanat: ['hanna & kerttu', 'hanna ja kerttu'], nimi: 'Kahvila-konditoria Hanna & Kerttu (keskussairaala)', lat: 62.771670, lon: 22.821354 },
     { sanat: ['käpälikkö'], nimi: 'Luontotalo Käpälikkö', lat: 62.769327, lon: 22.814370 },
-    { sanat: ['oravapolku'], nimi: 'Oravapolku', lat: 62.769749, lon: 22.813637 },
-    { sanat: ['sotilasesterata', 'esterata'], nimi: 'Jouppilanvuoren Sotilasesterata', lat: 62.774540, lon: 22.802782 },
-    { sanat: ['lepakkolaavu'], nimi: 'Lepakkolaavu', lat: 62.776081, lon: 22.798367 },
-    { sanat: ['korsu', 'vuoritukikohta'], nimi: 'Vuoritukikohta Korsu', lat: 62.775907, lon: 22.805559 },
-    { sanat: ['elämysportaat a', 'portaat a'], nimi: 'Jouppilanvuoren elämysportaat A', lat: 62.781293, lon: 22.800461 },
-    { sanat: ['elämysportaat b', 'portaat b'], nimi: 'Jouppilanvuoren elämysportaat B', lat: 62.780447, lon: 22.798716 },
-    { sanat: ['laskettelurinne', 'joupiska'], nimi: 'Joupiskan laskettelurinne', lat: 62.782640, lon: 22.805847 },
-    { sanat: ['jouppilanvuori', 'elämysportaat'], nimi: 'Jouppilanvuori', lat: 62.779364, lon: 22.801523 },
-    { sanat: ['omasp stadion', 'omasp', 'stadion'], nimi: 'OmaSp Stadion', lat: 62.778938, lon: 22.814814 }
+    { sanat: ['oravapolku'], nimi: 'Oravapolku', lat: 62.769749, lon: 22.813637 }
   ];
-
-
     window.avaaIsoPiiriKartta = function(nimi, lat, lon) {
     const dLat = 0.0032, dLon = 0.0062;
     const bbox = `${(lon - dLon).toFixed(5)}%2C${(lat - dLat).toFixed(5)}%2C${(lon + dLon).toFixed(5)}%2C${(lat + dLat).toFixed(5)}`;
@@ -3782,16 +3788,15 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     modal.id = 'isoPiiriKarttaModal';
     modal.style.cssText = 'position:fixed;inset:0;z-index:10080;background:rgba(6,8,12,.92);display:flex;flex-direction:column;padding:12px';
     modal.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#fff;font-size:.92rem;font-weight:700"><span>📍 ${nimi}</span><button type="button" onclick="this.closest('#isoPiiriKarttaModal').remove()" style="background:#b49b82;color:#11161d;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">✕ Sulje</button></div><div style="position:relative;flex:1;border-radius:12px;overflow:hidden;border:1px solid rgba(180,155,130,.6)"><iframe src="${src}" title="${nimi}" style="width:100%;height:100%;border:0"></iframe></div>`;
-
     document.body.appendChild(modal);
   };
    const sivunKarttaKohteet = [
     { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11', lat: 62.771398, lon: 22.826077 },
     { sanat: ['vesitorni'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
     { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala', lat: 62.769192, lon: 22.833674 },
-    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769242, lon: 22.827587 },
+    { sanat: ['kirkko', 'kappeli'], nimi: 'Piirin kirkko', lat: 62.769235, lon: 22.827654 },
     { sanat: ['kallio', 'axel mörnen katu 2'], nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986 },
-    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771404, lon: 22.829154 },
+    { sanat: ['verstas', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771373, lon: 22.829141 },
     { sanat: ['piirin tori', 'piirintie 3'], nimi: 'Piirin tori', lat: 62.771182, lon: 22.828832 },
     { sanat: ['sairaalamuseo', 'td-talo', 'björkenheimin puistotie 2'], nimi: 'Törnävän Sairaalamuseo', lat: 62.768778, lon: 22.831166 },
     { sanat: ['keskussairaala'], nimi: 'Seinäjoen keskussairaala', lat: 62.771529, lon: 22.822291 },
@@ -3804,7 +3809,6 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     { sanat: ['s-market törnävä', 'törnäväntie 20'], nimi: 'S-market Törnävä', lat: 62.763954, lon: 22.840000 },
     { sanat: ['kivistön apteekki', 's-market kivistö', 'ruukintie 81'], nimi: 'Kivistön apteekki & S-market Kivistö', lat: 62.776292, lon: 22.850838 }
   ];
-
     function piirraPieniKarttaKortti(nimi, lat, lon, otsikkoTeksti, omaTab = '') {
     const dLat = 0.0022, dLon = 0.0046;
     const bbox = `${(lon - dLon).toFixed(5)}%2C${(lat - dLat).toFixed(5)}%2C${(lon + dLon).toFixed(5)}%2C${(lat + dLat).toFixed(5)}`;
@@ -3814,7 +3818,6 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       ? `<button type="button" onclick="document.getElementById('piiriBottiIkkuna').style.display='none';avaaSivu('kartat');setTimeout(()=>vaihdaKarttaTab('${omaTab}'),140)" style="margin-top:6px;width:100%;padding:7px 9px;background:#b49b82;color:#11161d;border:none;border-radius:7px;font-size:.74rem;font-weight:800;cursor:pointer">🗺️ Avaa sivuston oma kartta</button>`
       : '';
     return `<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.3);font-size:.76rem">${otsikkoTeksti}${omaKarttaNappi}<button type="button" onclick="avaaIsoPiiriKartta('${turvaNimi}',${lat},${lon})" style="position:relative;display:block;margin-top:6px;padding:0;width:100%;height:135px;border-radius:8px;overflow:hidden;border:1px solid rgba(180,155,130,.55);background:#0f172a;cursor:pointer"><iframe src="${src}" title="${turvaNimi}" loading="lazy" style="position:absolute;left:0;top:-32px;width:100%;height:calc(100% + 76px);border:0;pointer-events:none"></iframe><span style="position:absolute;right:6px;bottom:6px;background:rgba(15,20,28,.88);color:#fff;padding:3px 7px;border-radius:6px;font-size:.68rem;font-weight:700">🔍 Suurenna</span></button></div>`;
-
   }
   async function teePiiriKarttaKortti(teksti, vastausTeksti = '') {
     const q = (teksti + ' ' + vastausTeksti).toLowerCase();
@@ -3823,7 +3826,6 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const onPalvelu = /koskenala|s-market|apteekki|keskussairaala|y-talo/i.test(oma.nimi);
       return piirraPieniKarttaKortti(oma.nimi, oma.lat, oma.lon, 'Tämä löytyy suoraan sivuston omalta kartalta:', onPalvelu ? 'palvelut' : 'kohteet');
     }
-
     const p = piiriKarttaPisteet.find(x => x.sanat.some(s => q.includes(s)));
     if (p) return piirraPieniKarttaKortti(p.nimi, p.lat, p.lon, 'Ahaa, sehän on justihin tuolla kohdin:');
     const osoiteOsuma = (vastausTeksti + ' ' + teksti).match(/\b([A-ZÅÄÖ][a-zåäö\-]+(?:katu|tie|kuja|raitti|väylä|polku|rinne|kaari|tori|puistotie)\s+\d+[a-zA-Z]?)\b/);
@@ -3839,6 +3841,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     } catch (e) {}
     return '';
   }
+
 
 
   lomake.addEventListener('submit', async e => {
