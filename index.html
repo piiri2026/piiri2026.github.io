@@ -1113,18 +1113,59 @@ function avaaLightbox(gal, idx, kartalta) {
   document.getElementById('lbLaskuri').textContent = kartalta ? '' : `${idx + 1} / ${lista.length}`;
 
 
-  const vNappi = document.getElementById('lbVerstasNappi');
+    const vNappi = document.getElementById('lbVerstasNappi');
   const hNappi = document.getElementById('lbHysteriaNappi');
   if (hNappi) {
-    hNappi.style.display = (k.tiedosto === 'piirintie7.JPG' && !kartalta) ? 'inline-block' : 'none';
+    hNappi.style.display =
+      k.tiedosto === 'piirintie7.JPG' ? 'inline-block' : 'none';
   }
   lbKohdeToiminto = null;
   if (vNappi) {
-       const verstasKuvat = ['piirintie7.JPG', 'piirintie9.jpg', 'piirintie10.jpg', 'ilta11.JPG', 'ilta11.JPG?v=2', 'verstas5_uusi.jpg'];
-  if (gal !== 'verstas' && verstasKuvat.includes(k.tiedosto)) {
+    const verstasKuvat = [
+      'piirintie7.JPG', 'piirintie9.jpg', 'piirintie10.jpg',
+      'ilta11.JPG', 'ilta11.JPG?v=2', 'verstas5_uusi.jpg'
+    ];
+    if (kartalta && gal === 'piirintie11') {
+      vNappi.textContent = '📷 Avaa Piirintie 11 -galleria →';
+      vNappi.style.display = 'inline-block';
+      lbKohdeToiminto = () => {
+        avaaSivu('piirintie11');
+        vaihdaPiirintieKansio('piirintie11', true);
+      };
+    } else if (kartalta && gal === 'sairaalamuseo') {
+      vNappi.textContent = '🏛️ Avaa Sairaalamuseo-galleria →';
+      vNappi.style.display = 'inline-block';
+      lbKohdeToiminto = () => {
+        tultuJoulunavauksesta = false;
+        avaaSivu('tekemista');
+        naytaTekemistaKohde('sairaalamuseo');
+      };
+    } else if (kartalta && gal === 'kapalikko') {
+      vNappi.textContent = '🏡 Avaa Käpälikkö-galleria →';
+      vNappi.style.display = 'inline-block';
+      lbKohdeToiminto = () => {
+        tultuJoulunavauksesta = false;
+        avaaSivu('tekemista');
+        naytaTekemistaKohde('kapalikko');
+      };
+    } else if (kartalta && gal === 'oravapolku') {
+      vNappi.textContent = '🐿️ Avaa Oravapolku-reitti →';
+      vNappi.style.display = 'inline-block';
+      lbKohdeToiminto = () => {
+        tultuJoulunavauksesta = false;
+        avaaSivu('tekemista');
+        naytaTekemistaKohde('patikointi');
+        setTimeout(() => avaaReittiInfo('oravapolku'), 120);
+      };
+    } else if (gal !== 'verstas' && verstasKuvat.includes(k.tiedosto)) {
       vNappi.textContent = '🍽️ Lisää tietoa Verstaasta? →';
       vNappi.style.display = 'inline-block';
-      lbKohdeToiminto = () => { tultuJoulunavauksesta = false; avaaSivu('tekemista'); naytaTekemistaKohde('verstas'); };
+      lbKohdeToiminto = () => {
+        tultuJoulunavauksesta = false;
+        avaaSivu('tekemista');
+        naytaTekemistaKohde('verstas');
+      };
+
 
         } else if ((gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_8.JPG') || (gal === 'ymparisto' && k.tiedosto === 'sairaalamuseo4.JPG') || (gal === 'ymparistoIlta' && k.tiedosto === 'sairaalamuseo1.JPG')) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Sairaalamuseosta →';
@@ -2434,13 +2475,17 @@ function alustaPiiriKartta() {
   });
 
                 const kohteet = [
-    {
+        {
       nimi: 'Piirintie 11',
       lat: 62.771398, lon: 22.826077,
       merkki: '🏠',
       teksti: 'Sevas Kodit Oy:n kerrostalo (valmistunut 2025, 73 asuntoa).',
-      kuva: 'piirintie1.JPG', gal: 'piirintie11', idx: 0, audio: 'opas_piirintie11.m4a'
+      kuva: 'piirintie1.JPG', gal: 'piirintie11', idx: 0,
+      audio: 'opas_piirintie11.m4a',
+      galleriaToiminto:
+        "avaaSivu('piirintie11');vaihdaPiirintieKansio('piirintie11',true)"
     },
+
     {
       nimi: 'Vanha vesitorni (1928)',
       lat: 62.770193, lon: 22.828992,
