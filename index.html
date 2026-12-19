@@ -3270,11 +3270,21 @@ aloitaTaustaKierto();
 // 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
 const uudetTiedot = [
   {
+    pvm: '2026-12-19',
+    teksti: '🏛️ Uusi toiminto: Interaktiivinen numerokartta (1–17)',
+    salattu: false,
+    toiminto: () => {
+      avaaSivu('kartat');
+      setTimeout(() => avaaNumeroKartta(), 80);
+    }
+  },
+  {
     pvm: '2026-12-15',
     teksti: '🤖 Uusi toiminto: Piiri-Botti – eteläpohjalainen opas',
     salattu: false,
     toiminto: () => { const b = document.getElementById('piiriBottiNappi'); if (b) b.click(); }
   },
+
   {
     pvm: '2026-12-13',
     teksti: '🧠 Uusi osio: Juonnettu Piiri-visa (Alle 18 v & Yli 18 v)',
