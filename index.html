@@ -3054,9 +3054,9 @@ function avaaNumeroKarttaInfo(nro, idx) {
     }
   }
 
-    const g1 = k.galleriaToiminto
+      const g1 = k.galleriaToiminto
     ? `<button type="button"` +
-      ` onclick="${k.galleriaToiminto.startsWith('avaaLightbox') ? '' : 'suljeNumeroKartta();'}${k.galleriaToiminto}"` +
+      ` onclick="${/^avaaLightbox/.test(k.galleriaToiminto) ? '' : 'suljeNumeroKartta();'}${k.galleriaToiminto}"` +
       ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
       `border:1px solid #94a3b8;border-radius:6px;font-size:11px;` +
       `font-weight:600;cursor:pointer;white-space:nowrap">` +
@@ -4375,9 +4375,9 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const onPalvelu = /koskenala|s-market|apteekki|keskussairaala|y-talo/i.test(oma.nimi);
       return piirraPieniKarttaKortti(oma.nimi, oma.lat, oma.lon, 'Tämä löytyy suoraan sivuston omalta kartalta:', onPalvelu ? 'palvelut' : 'kohteet');
     }
-    const p = haeListasta(piiriKarttaPisteet, teksti)
+        const p = haeListasta(piiriKarttaPisteet, teksti)
       || haeListasta(piiriKarttaPisteet, vastausTeksti);
-    if (p) return piirraPieniKarttaKortti(p.nimi, p.lat, p.lon, 'Ahaa, sehän on justihin tuolla kohdin:');
+    if (p) return piirraPieniKarttaKortti(p.nimi, p.lat, p.lon, 'Sehän on näillä nurkilla:');
         const osoiteOsuma = (vastausTeksti + ' ' + teksti).match(/\b([A-ZÅÄÖ][a-zåäö\-]+(?:katu|tie|kuja|raitti|väylä|polku|rinne|kaari|tori|puistotie)\s+\d+[a-zA-Z]?)\b/);
     const paikkaOsuma = teksti.match(/(?:missä(?:\s+on|\s+sijaitsee)?|mis(?:\s+on)?|sijainti|kartta)\s+([a-zåäöA-ZÅÄÖ0-9\-\s]{3,40})/i);
     const haettava = osoiteOsuma
@@ -4390,8 +4390,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const res = await fetch(url);
       const data = await res.json();
       if (vuoroNyt !== pbViestiVuoro) return '';
-      if (Array.isArray(data) && data[0] && data[0].lat && data[0].lon) {
-        return piirraPieniKarttaKortti(haettava, parseFloat(data[0].lat), parseFloat(data[0].lon), 'Ahaa, sehän on justihin tuolla kohdin:');
+            if (Array.isArray(data) && data[0] && data[0].lat && data[0].lon) {
+        return piirraPieniKarttaKortti(haettava, parseFloat(data[0].lat), parseFloat(data[0].lon), 'Sehän on näillä nurkilla:');
       }
     } catch (e) {}
     return '';
