@@ -3090,12 +3090,8 @@ function avaaNumeroKarttaInfo(nro, idx) {
     `margin-top:7px;cursor:pointer;display:block">` +
     `<span style="font-size:11px;color:#64748b">` +
     `Klikkaa kuvaa suurentaaksesi</span>` +
-    `<div style="display:flex;gap:4px;margin-top:6px">` +
-    `<button type="button" onclick="soitaAaniOpas('${k.nimi}','${k.audio}')"` +
-    ` style="flex:1;padding:5px 4px;background:#1e293b;color:#e2c9af;` +
-    `border:1px solid #b49b82;border-radius:6px;font-size:11px;` +
-    `font-weight:600;cursor:pointer;white-space:nowrap">` +
-    `🎧 Esittely</button>${g1}${g2}</div>` +
+        `<div style="display:flex;gap:4px;margin-top:6px">` +
+    `${[1,3,11,15,17].includes(nro) ? `<button type="button" onclick="soitaAaniOpas('${k.nimi}','${k.audio}')" style="flex:1;padding:5px 4px;background:#1e293b;color:#e2c9af;border:1px solid #b49b82;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">🎧 Esittely</button>` : ''}${g1}${g2}</div>` +
     `<button type="button"` +
     ` onclick="avaaKavelyreitti('${k.nimi}','${k.lat},${k.lon}')"` +
     ` style="margin-top:5px;width:100%;padding:6px 8px;background:#b49b82;` +
