@@ -590,6 +590,14 @@ img[loading="lazy"]{aspect-ratio:16/9}
     </div>
   </section>
 
+    <section id="sivu-vesitorni" class="alasivu">
+    <div class="alasivu-sisalto">
+      <h2>Vanha vesitorni (1928)</h2>
+      <p class="alasivu-kuvaus">Kuvia Piirin historiallisesta punatiilisestä vesitornista.</p>
+      <div class="kuva-ruudukko" id="ruudukko-vesitorni"></div>
+      <button type="button" class="nappi" onclick="palaaEtusivulle()">← Takaisin etusivulle</button>
+    </div>
+  </section>
   <section id="sivu-seurala" class="alasivu">
     <div class="alasivu-sisalto">
       <div style="text-align:left;margin-bottom:16px">
@@ -910,9 +918,10 @@ const galleriat = {
   ymparistoIlta: [
     { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
     { tiedosto: 'ilta6.JPG', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' },
+    { tiedosto: 'palvelukoti2.JPG', teksti: 'Palvelukoti Kallio iltavalaistuksessa' },
     { tiedosto: '1 seurala.jpg', teksti: 'Seurala on historiallinen juhla- ja tapahtumarakennus' },
     { tiedosto: '2 hallintola.jpg', teksti: 'Hallintola iltavalaistuksessa' },
-    { tiedosto: 'ilta8.jpg', teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964' },
+    { tiedosto: 'piirin kirkko 2.jpg', teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964' },
     { tiedosto: 'ilta9.JPG?v=2', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
     { tiedosto: 'kaarisilta2.JPG', teksti: 'Puinen kaarisilta' },
     { tiedosto: 'ilta10_uusi.JPG', teksti: 'Kartanoalueen huolto- tai varastorakennus' },
@@ -1008,8 +1017,13 @@ const galleriat = {
     { tiedosto: 'piirikehittyy5.JPG', teksti: 'Rakennus K. Karhun työmaa ja parakit' },
     { tiedosto: 'piirikehittyy7.JPG', teksti: 'Myös parakeissa on hyvä valaistus' },
     { tiedosto: 'piirikehittyy6.JPG', teksti: 'Mitäköhän tähän tulee? Suihkulähde? Vai jotain ihan muuta?' },
-    { tiedosto: 'piirikehittyy8_2026-12-11.jpg', teksti: 'Nosturit laskemassa kattoa paikalleen' }
+    { tiedosto: 'piirikehittyy8_2026-12-11.jpg', teksti: 'Nosturit laskemassa kattoa paikalleen' },
+    { tiedosto: 'piiri kehittyy parkit.jpg', teksti: 'Piiri kehittyy – työmaan parakit' },
+    { tiedosto: 'piiri kehittyy puolivalmis.jpg', teksti: 'Piiri kehittyy – rakennus puolivalmiina' },
+    { tiedosto: 'piiri kehittyy valoja.jpg', teksti: 'Piiri kehittyy – työmaan valaistusta' },
+    { tiedosto: 'piiri kehittyyyy.jpg', teksti: 'Piiri kehittyy – alueen rakennustyötä' }
   ],
+
 
     verstas: [
     { tiedosto: 'piirintie7.JPG', teksti: 'Ravintola Verstas' },
@@ -1021,8 +1035,10 @@ const galleriat = {
     { tiedosto: 'verstas5.JPG?v=2', teksti: 'Verstaan terassia iltavalaistuksessa' },
     { tiedosto: 'piirintie10.jpg', teksti: 'Verstas menu' },
     { tiedosto: 'joulu2026_6.JPG', teksti: 'Ravintola Verstaan joululounas oli taattua laatua' },
-    { tiedosto: 'joulu2026_7.JPG', teksti: 'Verstaan houkutteleva noutopöytä notkui joulun herkkuja' }
+    { tiedosto: 'joulu2026_7.JPG', teksti: 'Verstaan houkutteleva noutopöytä notkui joulun herkkuja' },
+    { tiedosto: 'vertas kivi.jpg', teksti: 'Ravintola Verstaan kivi' }
   ],
+
 
 
     tekoaly: [
@@ -1074,11 +1090,16 @@ kapalikko: [
     { tiedosto: '12 tm elainklinikka.jpg', teksti: 'TM-rakennus – Eläinklinikka' },
     { tiedosto: '12 tm kiinteisto.jpg', teksti: 'TM-rakennus – kiinteistö' }
   ],
-  nk14: [
+    nk14: [
     { tiedosto: '14 tp kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' }
+  ],
+  vesitorni: [
+    { tiedosto: 'piirintie8.JPG', teksti: 'Piirin vanha vesitorni, rakennettu noin 1928' },
+    { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
+    { tiedosto: 'vesitorni alkuilta.jpg', teksti: 'Vanha vesitorni alkuillassa' }
   ]
-
 };
+
 
 
 
@@ -1180,6 +1201,11 @@ function avaaLightbox(gal, idx, kartalta) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Sairaalamuseosta →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = (gal === 'joulunavaus2026'); avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); };
+            } else if (gal !== 'vesitorni' && ['piirintie8.JPG', 'ilta5.JPG?v=2', 'vesitorni alkuilta.jpg'].includes(k.tiedosto)) {
+      const vtIdx = galleriat.vesitorni.findIndex(x => x.tiedosto === k.tiedosto);
+      vNappi.textContent = '🗼 Selaa kaikkia vesitornikuvia (3) →';
+      vNappi.style.display = 'inline-block';
+      lbKohdeToiminto = () => avaaLightbox('vesitorni', vtIdx >= 0 ? vtIdx : 0);
     } else if ((gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_11.JPG') || (gal === 'ymparisto' && (k.tiedosto === 'joulu2026_11.JPG' || k.tiedosto === 'seurala1.JPG')) || (gal === 'ymparistoIlta' && k.tiedosto === 'ilta7.JPG')) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Seuralasta →';
       vNappi.style.display = 'inline-block';
@@ -1392,7 +1418,7 @@ function avaaSivu(id, ohitaHistoria) {
   if (id === 'tekemista' && typeof nollaaTekemistaNakyma === 'function') {
     nollaaTekemistaNakyma();
   }
-  if (id === 'vili' || id === 'omatupa' || id === 'vieraat' || id === 'muksut' || id === 'mina' || id === 'tekoaly' || id === 'seurala' || id === 'nukketeatteri' || id === 'piirikehittyy') {
+    if (id === 'vili' || id === 'omatupa' || id === 'vieraat' || id === 'muksut' || id === 'mina' || id === 'tekoaly' || id === 'vesitorni' || id === 'seurala' || id === 'nukketeatteri' || id === 'piirikehittyy') {
     paivitaRuudukot(id);
   }
   if (id === 'vili' || id === 'omatupa' || id === 'vieraat' || id === 'muksut' || id === 'mina' || id === 'musa') {
@@ -2495,12 +2521,14 @@ function alustaPiiriKartta() {
         "avaaSivu('piirintie11');vaihdaPiirintieKansio('piirintie11',true)"
     },
 
-    {
+        {
       nimi: 'Vanha vesitorni (1928)',
       lat: 62.770193, lon: 22.828992,
       merkki: '🗼',
       teksti: 'Entisen Törnävän piirimielisairaalan historiallinen vesitorni.',
-      kuva: 'piirintie8.JPG', gal: 'ymparisto', idx: 1, audio: 'opas_vesitorni.m4a'
+      kuva: 'piirintie8.JPG', gal: 'vesitorni', idx: 0,
+      audio: 'opas_vesitorni.m4a',
+      galleriaToiminto: "avaaSivu('vesitorni')"
     },
         {
       nimi: 'Seurala',
@@ -2512,13 +2540,14 @@ function alustaPiiriKartta() {
       galleriaToiminto: "avaaSivu('seurala')"
     },
 
-        {
+     {
       nimi: 'Piirin kirkko',
       lat: 62.769110647060124, lon: 22.827426548638286,
       merkki: '⛪',
       teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
-      kuva: 'ilta8.jpg', gal: 'ymparistoIlta', idx: 4, audio: 'opas_kirkko.m4a'
+      kuva: 'piirin kirkko 2.jpg', gal: 'ymparistoIlta', idx: 5, audio: 'opas_kirkko.m4a'
     },
+
     {
       nimi: 'Palvelukoti Kallio',
       lat: 62.770754, lon: 22.826986,
@@ -2909,14 +2938,15 @@ function suljeAaniOpas() {
     galleriaTeksti2: '🎭 Hysteria',
     galleriaToiminto2: "avaaSivu('nukketeatteri')"
   },
-    15: {
+   15: {
     nimi: 'Piirin kirkko',
     lat: 62.769110647060124, lon: 22.827426548638286,
     teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
-    kuva: 'ilta8.jpg', esiKuva: 'pieni_ilta8.jpg',
-    gal: 'ymparistoIlta', idx: 4,
+    kuva: 'piirin kirkko 2.jpg', esiKuva: 'piirin kirkko 2.jpg',
+    gal: 'ymparistoIlta', idx: 5,
     audio: 'opas_kirkko.m4a'
   },
+
   17: {
     nimi: 'Piirintie 11',
     lat: 62.771398, lon: 22.826077,
