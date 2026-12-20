@@ -403,8 +403,8 @@ img[loading="lazy"]{aspect-ratio:16/9}
         <span id="saaLampo">--°</span>
       </a>
       <span class="paiva" id="paivaNaytto" style="background:rgba(15,20,28,.6);padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12)"></span>
-      <button type="button" id="uuttaJulkinenNappi" onclick="avaaUuttaModal('julkinen')" class="saa" style="display:none;cursor:pointer;border:1px solid #b49b82;background:rgba(180,155,130,.28)">🆕 Uutta</button>
-
+            <button type="button" id="uuttaJulkinenNappi" onclick="avaaUuttaModal('julkinen')" class="saa" style="display:none;cursor:pointer;border:1px solid #b49b82;background:rgba(180,155,130,.28)">🆕 Uutta</button>
+      <button type="button" id="top5KuvatNappi" onclick="avaaTop5Modal()" class="saa" style="cursor:pointer;border:1px solid #b49b82;background:rgba(15,20,28,.65)">🔥 Top 5 kuvat</button>
     </div>
 
     <h1>Seinäjoen Piiri</h1>
@@ -701,7 +701,16 @@ img[loading="lazy"]{aspect-ratio:16/9}
 <footer class="alatunniste">
   Piiri – Valokuvia Seinäjoelta · Sivusto ei käytä evästeitä
 </footer>
+<div class="modal" id="top5Modal" onclick="if(event.target===this)this.classList.remove('avoin')">
+  <div class="ikkuna">
+    <button class="sulje" aria-label="Sulje" onclick="document.getElementById('top5Modal').classList.remove('avoin')">&times;</button>
+    <h2 style="margin-bottom:6px">🔥 Top 5 kuvat</h2>
+    <p style="font-size:.86rem;color:#cbd5e1;margin-bottom:14px">Katsotuimmat julkiset kuvat järjestyksessä 1–5. Napauta riviä avataksesi kuvan isoksi:</p>
+    <div id="top5Lista" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
 <div class="modal" id="uuttaModal" onclick="if(event.target===this)this.classList.remove('avoin')">
+
   <div class="ikkuna">
     <button class="sulje" aria-label="Sulje" onclick="document.getElementById('uuttaModal').classList.remove('avoin')">&times;</button>
     <h2 id="uuttaModalOtsikko" style="margin-bottom:6px">🆕 Uutta sivustolla</h2>
@@ -882,14 +891,14 @@ const SALATTU_MUSA5 = {"s":"iy++YdbvX1fWSGrYY/XgPQ==","i":"Qj5Q581OCBpD6TiB","d"
 
 const galleriat = {
 
-    piirintie11: [
+   piirintie11: [
+    { tiedosto: 'piirintie 11 info.jpg', teksti: 'Piirintie 11 opaste ja info' },
     { tiedosto: 'piirintie1.JPG', teksti: 'Piirintie 11 kerrostalo, valmistunut vuoden 2025 lopussa' },
     { tiedosto: 'piirintie2.JPG', teksti: 'Piirintie 11 julkisivu pihalta' },
     { tiedosto: 'piirintie3.JPG', teksti: 'Piirin lasten puisto' },
     { tiedosto: 'piirintie4.JPG', teksti: 'Piirin lasten puisto' },
-        { tiedosto: 'piirintie5.jpg', teksti: 'Sisäpiha ja oleskelualue' },
-    { tiedosto: 'piirintie6.jpg', teksti: 'Sisäpihaa' },
-    { tiedosto: 'piirintie 11 info.jpg', teksti: 'Piirintie 11 opaste ja info' }
+    { tiedosto: 'piirintie5.jpg', teksti: 'Sisäpiha ja oleskelualue' },
+    { tiedosto: 'piirintie6.jpg', teksti: 'Sisäpihaa' }
   ],
 
 
@@ -1144,9 +1153,9 @@ function avaaYksittainenKuva(tiedosto, teksti) {
   lbImg.alt = teksti || 'Valokuva Seinäjoen alueelta';
   document.getElementById('lbTeksti').textContent = teksti || '';
   document.getElementById('lbLaskuri').textContent = '';
-  document.getElementById('lightboxModal').classList.add('avoin');
+    document.getElementById('lightboxModal').classList.add('avoin');
+  if (typeof kirjaaKuvaAvaus === 'function') kirjaaKuvaAvaus(tiedosto, '');
 }
-
 let lbKohdeToiminto = null;
 let tultuJoulunavauksesta = false;
 
@@ -1182,6 +1191,7 @@ function avaaLightbox(gal, idx, kartalta, salliNuolet) {
   lbImg.onerror = () => kokeilePaate(lbImg);
   lbImg.src = k.tiedosto;
   lbImg.alt = k.teksti || 'Valokuva Seinäjoen Piirin alueelta';
+  if (typeof kirjaaKuvaAvaus === 'function') kirjaaKuvaAvaus(k.tiedosto, gal);
   document.getElementById('lbTeksti').textContent = k.teksti || '';
   document.getElementById('lbLaskuri').textContent = kartalta ? '' : `${idx + 1} / ${lista.length}`;
 
@@ -2773,9 +2783,9 @@ function alustaPiiriKartta() {
     const kuvaHtml = k.kuva
       ? `<img src="${esiKuva}" alt="${k.nimi}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${k.kuva}'" onclick="${klikkaus}" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
       : '';
-        const audioNappiHtml = k.audio
+         const audioNappiHtml = k.audio
       ? `<button type="button"` +
-        ` onclick="soitaAaniOpas('${k.nimi}','${k.audio}')"` +
+        ` onclick="soitaAaniOpas('${k.nimi}','${k.audio}',this)"` +
         ` style="flex:1;padding:5px 6px;background:#1e293b;color:#e2c9af;` +
         `border:1px solid #b49b82;border-radius:6px;font-size:11px;` +
         `font-weight:600;cursor:pointer;white-space:nowrap">` +
@@ -2857,22 +2867,28 @@ function alustaPiiriKartta() {
 }
 
 
-function soitaAaniOpas(nimi, tiedosto) {
-  const laatikko = document.getElementById('piiri-audio-opas');
-  const otsikko = document.getElementById('piiri-audio-otsikko');
+let aktiivinenOpasNappi = null;
+function soitaAaniOpas(nimi, tiedosto, nappi) {
   const soitin = document.getElementById('piiri-audio-soitin');
-  if (!laatikko || !soitin) return;
-  otsikko.textContent = '🎧 Ääniopas: ' + nimi;
+  if (!soitin) return;
+  const sama = aktiivinenOpasNappi === nappi && !soitin.paused;
+  suljeAaniOpas();
+  if (sama) return;
+  aktiivinenOpasNappi = nappi || null;
+  if (aktiivinenOpasNappi) aktiivinenOpasNappi.textContent = '⏹️ Pysäytä';
   soitin.src = tiedosto;
-  laatikko.style.display = 'block';
-  soitin.play().catch(() => {});
+  soitin.onended = suljeAaniOpas;
+  soitin.play().catch(suljeAaniOpas);
 }
-
 function suljeAaniOpas() {
   const laatikko = document.getElementById('piiri-audio-opas');
   const soitin = document.getElementById('piiri-audio-soitin');
   if (soitin) { soitin.pause(); soitin.removeAttribute('src'); }
   if (laatikko) laatikko.style.display = 'none';
+  if (aktiivinenOpasNappi) {
+    aktiivinenOpasNappi.textContent = '🎧 Esittely';
+    aktiivinenOpasNappi = null;
+  }
 }
 
   const numeroKarttaKohteet = {
@@ -3091,7 +3107,7 @@ function avaaNumeroKarttaInfo(nro, idx) {
     `<span style="font-size:11px;color:#64748b">` +
     `Klikkaa kuvaa suurentaaksesi</span>` +
         `<div style="display:flex;gap:4px;margin-top:6px">` +
-    `${[1,3,11,15,17].includes(nro) ? `<button type="button" onclick="soitaAaniOpas('${k.nimi}','${k.audio}')" style="flex:1;padding:5px 4px;background:#1e293b;color:#e2c9af;border:1px solid #b49b82;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">🎧 Esittely</button>` : ''}${g1}${g2}</div>` +
+        `${[1,3,11,15,17].includes(nro) ? `<button type="button" onclick="soitaAaniOpas('${k.nimi}','${k.audio}',this)" style="flex:1;padding:5px 4px;background:#1e293b;color:#e2c9af;border:1px solid #b49b82;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">🎧 Esittely</button>` : ''}${g1}${g2}</div>` +
     `<button type="button"` +
     ` onclick="avaaKavelyreitti('${k.nimi}','${k.lat},${k.lon}')"` +
     ` style="margin-top:5px;width:100%;padding:6px 8px;background:#b49b82;` +
@@ -3380,6 +3396,12 @@ aloitaTaustaKierto();
 // 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
 const uudetTiedot = [
   {
+    pvm: '2026-12-20',
+    teksti: '🔥 Uusi toiminto: Top 5 katsotuimmat kuvat',
+    salattu: false,
+    toiminto: () => avaaTop5Modal()
+  },
+  {
     pvm: '2026-12-19',
     teksti: '🏛️ Uusi toiminto: Interaktiivinen numerokartta (1–17)',
     salattu: false,
@@ -3591,8 +3613,67 @@ function avaaUuttaModal(tyyppi) {
 
 
 paivitaUuttaNapit();
-
+const TOP5_URL = 'https://' + 'piiri-botti.markus-pellonpaa.workers' + '.dev';
+const TOP5_ESTO_MS = 15 * 60 * 1000;
+const TOP5_SALATUT = ['vili', 'omatupa', 'vieraat', 'muksut', 'mina', 'musa'];
+function kirjaaKuvaAvaus(tiedosto, gal) {
+  if (!tiedosto || TOP5_SALATUT.includes(gal)) return;
+  const puhdas = tiedosto.replace(/\?.*$/, '');
+  try {
+    const muisti = JSON.parse(localStorage.getItem('piiri_top5_esto') || '{}');
+    const nyt = Date.now();
+    if (muisti[puhdas] && nyt - muisti[puhdas] < TOP5_ESTO_MS) return;
+    muisti[puhdas] = nyt;
+    localStorage.setItem('piiri_top5_esto', JSON.stringify(muisti));
+  } catch (e) {}
+  fetch(TOP5_URL + '/kuva-avaus', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: puhdas })
+  }).catch(() => {});
+}
+function etsiJulkinenKuvaTiedostolla(tiedosto) {
+  for (const [gal, lista] of Object.entries(galleriat)) {
+    if (TOP5_SALATUT.includes(gal) || !Array.isArray(lista)) continue;
+    const i = lista.findIndex(x => (x.tiedosto || '').replace(/\?.*$/, '') === tiedosto);
+    if (i >= 0) return { gal, i, item: lista[i] };
+  }
+  return null;
+}
+async function avaaTop5Modal() {
+  const modal = document.getElementById('top5Modal');
+  const listaEl = document.getElementById('top5Lista');
+  if (!modal || !listaEl) return;
+  listaEl.innerHTML = '<p style="color:#94a3b8;font-size:.88rem">Haetaan listaa...</p>';
+  modal.classList.add('avoin');
+  try {
+    const res = await fetch(TOP5_URL + '/top-kuvat');
+    const data = await res.json();
+    if (!Array.isArray(data) || !data.length) {
+      listaEl.innerHTML = '<p style="color:#cbd5e1;font-size:.88rem">Ei vielä tarpeeksi katseluita. Avaa kuvia isoksi, niin lista alkaa täyttyä!</p>';
+      return;
+    }
+    listaEl.innerHTML = '';
+    data.slice(0, 5).forEach((rivi, idx) => {
+      const osuma = etsiJulkinenKuvaTiedostolla(rivi.id);
+      const otsikko = osuma ? (osuma.item.teksti || rivi.id) : rivi.id;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.style.cssText = 'display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.4);border-radius:10px;color:#fff;cursor:pointer';
+      btn.innerHTML = `<strong style="color:#e2c9af;font-size:1rem;min-width:20px">${idx + 1}.</strong><img src="pieni_${rivi.id}" alt="${otsikko}" onerror="this.onerror=null;this.src='${rivi.id}'" style="width:62px;height:46px;object-fit:cover;border-radius:6px;flex-shrink:0"><span style="font-size:.86rem;line-height:1.3">${otsikko}</span>`;
+      btn.onclick = () => {
+        modal.classList.remove('avoin');
+        if (osuma) avaaLightbox(osuma.gal, osuma.i, false, false);
+        else avaaYksittainenKuva(rivi.id, otsikko);
+      };
+      listaEl.appendChild(btn);
+    });
+  } catch (e) {
+    listaEl.innerHTML = '<p style="color:#f87171;font-size:.88rem">Listan haku epäonnistui juuri nyt.</p>';
+  }
+}
 function lisaaHenkPaluuNappi(id) {
+
   const sivu = document.getElementById('sivu-' + id);
   if (!sivu) return;
   if (window.innerWidth <= 900) {
