@@ -4459,9 +4459,9 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     if (p) return piirraPieniKarttaKortti(p.nimi, p.lat, p.lon, 'Sehän on näillä nurkilla:');
         const osoiteOsuma = (vastausTeksti + ' ' + teksti).match(/\b([A-ZÅÄÖ][a-zåäö\-]+(?:katu|tie|kuja|raitti|väylä|polku|rinne|kaari|tori|puistotie)\s+\d+[a-zA-Z]?)\b/);
     const paikkaOsuma = teksti.match(/(?:missä(?:\s+on|\s+sijaitsee)?|mis(?:\s+on)?|sijainti|kartta)\s+([a-zåäöA-ZÅÄÖ0-9\-\s]{3,40})/i);
-    const haettava = osoiteOsuma
-      ? osoiteOsuma[1]
-      : (paikkaOsuma ? paikkaOsuma[1].replace(/[?!.,]+$/g, '').trim() : '');
+        const haettava = paikkaOsuma
+      ? paikkaOsuma[1].replace(/[?!.,]+$/g, '').trim()
+      : (osoiteOsuma ? osoiteOsuma[1] : '');
     if (!haettava) return '';
     const hakuLause = haettava + ', Finland';
      try {
