@@ -1178,12 +1178,13 @@ function palaaJoulunavaukseen() {
 }
 
 function avaaLightbox(gal, idx, kartalta, salliNuolet) {
-  const naytaNuolet = Boolean(salliNuolet);
+  const naytaNuolet = salliNuolet === undefined ? !kartalta : Boolean(salliNuolet);
   nykyinenGalleria = naytaNuolet ? gal : '';
   nykyinenIndeksi = idx;
   document.querySelectorAll('.lb-nuoli').forEach(n => {
     n.style.display = naytaNuolet ? '' : 'none';
   });
+
   const lista = galleriat[gal];
   const k = lista[idx];
   const lbImg = document.getElementById('lbKuva');
