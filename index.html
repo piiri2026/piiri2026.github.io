@@ -3083,7 +3083,7 @@ function avaaNumeroKarttaInfo(nro, idx) {
     `<span style="font-size:13px">${k.teksti}</span>` +
     `<img src="${k.esiKuva}" alt="${k.nimi}"` +
     ` onerror="this.onerror=null;this.src='${k.kuva}'"` +
-    ` onclick="${k.galleriaToiminto && k.galleriaToiminto.startsWith('avaaLightbox') ? k.galleriaToiminto : `avaaLightbox('${k.gal}',${k.idx},${!k.nuolet},${Boolean(k.nuolet)})`};` +
+    ` onclick="avaaLightbox('${k.gal}',${k.idx},true,false);` +
     `document.getElementById('lbTeksti').textContent+=` +
     `' (rakennus ${nro})'"` +
     ` style="width:100%;height:115px;object-fit:cover;border-radius:6px;` +
@@ -4333,9 +4333,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     modal.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#fff;font-size:.92rem;font-weight:700"><span>📍 ${nimi}</span><button type="button" onclick="this.closest('#isoPiiriKarttaModal').remove()" style="background:#b49b82;color:#11161d;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">✕ Sulje</button></div><div style="position:relative;flex:1;border-radius:12px;overflow:hidden;border:1px solid rgba(180,155,130,.6)"><iframe src="${src}" title="${nimi}" style="width:100%;height:100%;border:0"></iframe></div>`;
     document.body.appendChild(modal);
   };
-   const sivunKarttaKohteet = [
+      const sivunKarttaKohteet = [
     { sanat: ['verstas', 'vertas', 'verstaan', 'verstaalle', 'verstaalla', 'hysteria', 'seuralantie 25'], nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.77124741406538, lon: 22.829218628963684 },
-    { sanat: ['omasp', 'oma sp', 'stadion', 'stadionille', 'stadionilla'], nimi: 'OmaSp Stadion', lat: 62.77881052763369, lon: 22.814873413458056 },
     { sanat: ['piirintie 11', 'sevas'], nimi: 'Piirintie 11', lat: 62.771398, lon: 22.826077 },
     { sanat: ['vesitorni', 'vesitornin'], nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992 },
     { sanat: ['seurala', 'seuralantie 1'], nimi: 'Seurala', lat: 62.769192, lon: 22.833674 },
