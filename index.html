@@ -918,7 +918,7 @@ const galleriat = {
   ymparistoIlta: [
     { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
     { tiedosto: 'ilta6.JPG', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' },
-    { tiedosto: 'palvelukoti2.JPG', teksti: 'Palvelukoti Kallio iltavalaistuksessa' },
+    { tiedosto: 'palvelukoti2.jpg', teksti: 'Palvelukoti Kallio iltavalaistuksessa' },
     { tiedosto: '1 seurala.jpg', teksti: 'Seurala on historiallinen juhla- ja tapahtumarakennus' },
     { tiedosto: '2 hallintola.jpg', teksti: 'Hallintola iltavalaistuksessa' },
     { tiedosto: 'piirin kirkko 2.jpg', teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964' },
@@ -1103,13 +1103,16 @@ kapalikko: [
     { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
     { tiedosto: 'vesitorni alkuilta.jpg', teksti: 'Vanha vesitorni alkuillassa' }
   ],
-  pajkka: [
+    pajkka: [
     { tiedosto: 'joulu2026_9.JPG', teksti: 'Pajkkan kokoustila oli komeasti laitettuna' },
     { tiedosto: 'joulu2026_10.JPG', teksti: 'Pajkassa oli myös lapsille tekemistä' },
     { tiedosto: '6 ta.jpg', teksti: 'TA-rakennus ja Pajkka' }
+  ],
+  palvelukoti: [
+    { tiedosto: 'ilta6.JPG', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' },
+    { tiedosto: 'palvelukoti2.jpg', teksti: 'Palvelukoti Kallio iltavalaistuksessa' }
   ]
 };
-
 
 async function puraAES(paketti, salasana) {
   const b2a = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
@@ -1218,11 +1221,17 @@ function avaaLightbox(gal, idx, kartalta, salliNuolet) {
       vNappi.textContent = '🗼 Selaa kaikkia vesitornikuvia (3) →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => avaaLightbox('vesitorni', vtIdx >= 0 ? vtIdx : 0, false, true);
-    } else if (gal !== 'pajkka' && ['joulu2026_9.JPG', 'joulu2026_10.JPG', '6 ta.jpg'].includes(k.tiedosto)) {
+        } else if (gal !== 'pajkka' && ['joulu2026_9.JPG', 'joulu2026_10.JPG', '6 ta.jpg'].includes(k.tiedosto)) {
       const pjIdx = galleriat.pajkka.findIndex(x => x.tiedosto === k.tiedosto);
       vNappi.textContent = '🛋️ Selaa kaikkia Pajkka-kuvia (3) →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => avaaLightbox('pajkka', pjIdx >= 0 ? pjIdx : 0, false, true);
+    } else if (gal !== 'palvelukoti' && ['ilta6.JPG', 'palvelukoti2.jpg'].includes(k.tiedosto)) {
+      const pkIdx = galleriat.palvelukoti.findIndex(x => x.tiedosto === k.tiedosto);
+      vNappi.textContent = '🏡 Selaa kaikkia Palvelukoti-kuvia (2) →';
+      vNappi.style.display = 'inline-block';
+      lbKohdeToiminto = () => avaaLightbox('palvelukoti', pkIdx >= 0 ? pkIdx : 0, false, true);
+
     } else if ((gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_11.JPG') || (gal === 'ymparisto' && (k.tiedosto === 'joulu2026_11.JPG' || k.tiedosto === 'seurala1.JPG')) || (gal === 'ymparistoIlta' && k.tiedosto === 'ilta7.JPG')) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Seuralasta →';
       vNappi.style.display = 'inline-block';
@@ -2547,12 +2556,12 @@ function alustaPiiriKartta() {
       audio: 'opas_vesitorni.m4a',
       galleriaToiminto: "avaaSivu('vesitorni')"
     },
-        {
+     {
       nimi: 'Seurala',
       lat: 62.769192, lon: 22.833674,
       merkki: '🎭',
       teksti: 'Piirin portilla sijaitseva historiallinen juhla- ja tapahtumatila.',
-      kuva: 'ilta7.JPG', gal: 'ymparistoIlta', idx: 2,
+      kuva: '1 seurala.jpg', gal: 'ymparistoIlta', idx: 3,
       audio: 'opas_seurala.m4a',
       galleriaToiminto: "avaaSivu('seurala')"
     },
@@ -2588,12 +2597,19 @@ function alustaPiiriKartta() {
 
 
 
-        {
+                {
       nimi: 'Piirin tori',
       lat: 62.771182, lon: 22.828832,
       merkki: '🎪',
       teksti: 'Piirin alueen tapahtuma- ja kohtaamisaukio.',
       audio: 'opas_tori.m4a'
+    },
+    {
+      nimi: 'Tuleva Piirin Paviljonki (kesäkuu 2027)',
+      lat: 62.77115, lon: 22.82865,
+      merkki: '🏗️',
+      teksti: 'Rakenteilla oleva 1 460 k-m² uudisrakennus (valmistuu kesäkuussa 2027, 1920-luvun Axel Mörne -tyyli). Viisi liiketilaa: mm. Ägräs Distillery, Piirin Eläinklinikka sekä KakkuKeidas ja sisätilojen Maatilatori.',
+      audio: 'opas_paviljonki.m4a'
     },
     {
       nimi: 'TB-talo (Joulurauhan julistus)',
@@ -2870,9 +2886,9 @@ function suljeAaniOpas() {
     galleriaTeksti: '📷 Galleria',
     galleriaToiminto: "avaaSivu('seurala')"
   },
-  2: {
+    2: {
     nimi: 'Hallintola (rakennus 2)',
-    lat: 62.7701, lon: 22.8321,
+    lat: 62.769372, lon: 22.831556,
     teksti: 'Historiallinen Hallintola-rakennus Piirin alueella.',
     kuva: '2 hallintola.jpg', esiKuva: '2 hallintola.jpg',
     gal: 'nk2', idx: 0,
@@ -2888,13 +2904,15 @@ function suljeAaniOpas() {
     galleriaTeksti: '📷 Galleria',
     galleriaToiminto: "avaaSivu('tekemista');naytaTekemistaKohde('sairaalamuseo')"
   },
-    5: {
+      5: {
     nimi: 'Steiner-koulu (Kauppalantalo)',
     lat: 62.7709, lon: 22.8328,
     teksti: 'Kauppalantalo: Steiner-koulu ja Steiner-päiväkoti Pajulintu.',
     kuva: '5 steiner koulu.jpg', esiKuva: '5 steiner koulu.jpg',
-    gal: 'nk5', idx: 0, nuolet: true,
-    audio: 'opas_steiner.m4a'
+    gal: 'nk5', idx: 0,
+    audio: 'opas_steiner.m4a',
+    galleriaTeksti: '📷 Galleria',
+    galleriaToiminto: "avaaLightbox('nk5',0,false,true)"
   },
     6: {
     nimi: 'Pajkka (TA-rakennus)',
@@ -2925,29 +2943,33 @@ function suljeAaniOpas() {
     gal: 'nk9', idx: 0,
     audio: 'opas_paivakoti.m4a'
   },
-  12: {
+    12: {
     nimi: 'TM-rakennus (Eläinklinikka, 12)',
     lat: 62.770712, lon: 22.829285,
     teksti: 'TM-rakennus: eläinklinikka ja kiinteistön tiloja.',
     kuva: '12 tm elainklinikka.jpg', esiKuva: '12 tm elainklinikka.jpg',
-    gal: 'nk12', idx: 0, nuolet: true,
-    audio: 'opas_tm.m4a'
+    gal: 'nk12', idx: 0,
+    audio: 'opas_tm.m4a',
+    galleriaTeksti: '📷 Galleria',
+    galleriaToiminto: "avaaLightbox('nk12',0,false,true)"
   },
-    13: {
+   13: {
     nimi: 'TN-rakennus',
-    lat: 62.7713, lon: 22.8282,
+    lat: 62.769717, lon: 22.828507,
     teksti: 'TN-rakennus (Buusti ry. Reilu – yhteisövalmennus).',
     kuva: '13 tn.jpg', esiKuva: '13 tn.jpg',
     gal: 'nk13', idx: 0,
     audio: 'opas_tn.m4a'
   },
-  14: {
+    14: {
     nimi: 'TP-rakennus (kehystämö)',
     lat: 62.7715, lon: 22.8294,
     teksti: 'TP-rakennus: luovia toimijoita ja kehystämö.',
     kuva: '14 tp kehystamo.jpg', esiKuva: '14 tp kehystamo.jpg',
-    gal: 'nk14', idx: 0, nuolet: true,
-    audio: 'opas_tp.m4a'
+    gal: 'nk14', idx: 0,
+    audio: 'opas_tp.m4a',
+    galleriaTeksti: '📷 Galleria',
+    galleriaToiminto: "avaaLightbox('nk14',0,false,true)"
   },
   11: {
     nimi: 'Ravintola Verstas & Teatteri Hysteria',
@@ -4356,16 +4378,22 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     const p = haeListasta(piiriKarttaPisteet, teksti)
       || haeListasta(piiriKarttaPisteet, vastausTeksti);
     if (p) return piirraPieniKarttaKortti(p.nimi, p.lat, p.lon, 'Ahaa, sehän on justihin tuolla kohdin:');
-    const osoiteOsuma = (vastausTeksti + ' ' + teksti).match(/\b([A-ZÅÄÖ][a-zåäö\-]+(?:katu|tie|kuja|raitti|väylä|polku|rinne|kaari|tori|puistotie)\s+\d+[a-zA-Z]?)\b/);
-    if (!osoiteOsuma) return '';
-    const osoite = osoiteOsuma[1];
+        const osoiteOsuma = (vastausTeksti + ' ' + teksti).match(/\b([A-ZÅÄÖ][a-zåäö\-]+(?:katu|tie|kuja|raitti|väylä|polku|rinne|kaari|tori|puistotie)\s+\d+[a-zA-Z]?)\b/);
+    const paikkaOsuma = teksti.match(/(?:missä(?:\s+on|\s+sijaitsee)?|mis(?:\s+on)?|sijainti|kartta)\s+([a-zåäöA-ZÅÄÖ0-9\-\s]{3,40})/i);
+    const haettava = osoiteOsuma
+      ? osoiteOsuma[1]
+      : (paikkaOsuma ? paikkaOsuma[1].replace(/[?!.,]+$/g, '').trim() : '');
+    if (!haettava) return '';
+    const hakuLause = osoiteOsuma
+      ? haettava + ', Seinäjoki, Finland'
+      : haettava + ', Finland';
     try {
-      const url = 'https://nominatim.openstreetmap.' + 'org/search?format=json&limit=1&q=' + encodeURIComponent(osoite + ', Seinäjoki, Finland');
+      const url = 'https://nominatim.openstreetmap.' + 'org/search?format=json&countrycodes=fi&limit=1&q=' + encodeURIComponent(hakuLause);
       const res = await fetch(url);
       const data = await res.json();
       if (vuoroNyt !== pbViestiVuoro) return '';
       if (Array.isArray(data) && data[0] && data[0].lat && data[0].lon) {
-        return piirraPieniKarttaKortti(osoite, parseFloat(data[0].lat), parseFloat(data[0].lon), 'Ahaa, sehän on justihin tuolla kohdin:');
+        return piirraPieniKarttaKortti(haettava, parseFloat(data[0].lat), parseFloat(data[0].lon), 'Ahaa, sehän on justihin tuolla kohdin:');
       }
     } catch (e) {}
     return '';
