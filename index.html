@@ -911,7 +911,7 @@ const galleriat = {
     { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
     { tiedosto: 'ilta6.JPG', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' },
     { tiedosto: '1 seurala.jpg', teksti: 'Seurala on historiallinen juhla- ja tapahtumarakennus' },
-    { tiedosto: '2 hallintola.jpg', teksti: 'Hallintola (rakennus 2) iltavalaistuksessa' },
+    { tiedosto: '2 hallintola.jpg', teksti: 'Hallintola iltavalaistuksessa' },
     { tiedosto: 'ilta8.jpg', teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964' },
     { tiedosto: 'ilta9.JPG?v=2', teksti: 'Sairaalanojan / puistokanavan puinen kaarisilta' },
     { tiedosto: 'kaarisilta2.JPG', teksti: 'Puinen kaarisilta' },
@@ -939,8 +939,11 @@ const galleriat = {
     { tiedosto: 'joulu2026_12.JPG', teksti: 'Lemmikkikellarin avoimet ovet olivat kirjaimellisesti avoinna kaikille' },
     { tiedosto: 'joulu2026_13.JPG', teksti: 'Lemmikkikellarin jouluista tunnelmaa' },
     { tiedosto: 'joulu2026_14.JPG', teksti: 'Teatteri Hysterian nukketeatteriesitys oli lasten kohokohta, ovet natisivat liitoksistaan' },
-    { tiedosto: 'joulu2026_15.JPG', teksti: 'Piiri kehittyy -tilaisuus tarjosi kurkistuksen Piirin tulevaisuuteen ja uuteen Paviljonkiin' }
+    { tiedosto: 'joulu2026_15.JPG', teksti: 'Piiri kehittyy -tilaisuus tarjosi kurkistuksen Piirin tulevaisuuteen ja uuteen Paviljonkiin' },
+    { tiedosto: '6 ta.jpg', teksti: 'TA-rakennus ja Pajkka' },
+    { tiedosto: '7 tb.jpg', teksti: 'TB-rakennus' }
   ],
+
 
     sairaalamuseo: [
     { tiedosto: 'sairaalamuseo1.JPG', teksti: 'Sairaalamuseo sijaitsee Seinäjoen Piirillä' },
@@ -980,6 +983,7 @@ const galleriat = {
   ],
 
     seurala: [
+    { tiedosto: '1 seurala.jpg', teksti: 'Seurala iltavalaistuksessa' },
     { tiedosto: 'seurala1.JPG', teksti: 'Seurala on vuonna 1928 valmistunut, arkkitehti Axel Mörnen suunnittelema historiallinen puurakennus Seinäjoella entisen Törnävän piirimielisairaalan alueella' },
     { tiedosto: 'seurala2.JPG', teksti: 'Tänään oli Piirin Joulupuodin avajaiset' },
     { tiedosto: 'seurala3.JPG', teksti: 'Myyntikojuja löytyi jokaisen makuun' },
@@ -1050,29 +1054,30 @@ kapalikko: [
     talvireitti: [
     { tiedosto: 'talvireitti1_2026-12-11.jpg', teksti: 'Talvireitti Järvilaavulle lumisessa metsässä' }
   ],
-  nk2: [
-    { tiedosto: '2 hallintola.jpg', teksti: 'Hallintola (rakennus 2)' }
+    nk2: [
+    { tiedosto: '2 hallintola.jpg', teksti: 'Hallintola' }
   ],
   nk5: [
-    { tiedosto: '5 Steiner koulu.jpg', teksti: 'Steiner-koulu (Kauppalantalo, rakennus 5)' },
+    { tiedosto: '5 steiner koulu.jpg', teksti: 'Steiner-koulu (Kauppalantalo)' },
     { tiedosto: '5 steiner koulu kaytava.jpg', teksti: 'Steiner-koulun käytävä' }
   ],
   nk6: [
-    { tiedosto: '6 ta.jpg', teksti: 'TA-rakennus (rakennus 6)' }
+    { tiedosto: '6 ta.jpg', teksti: 'TA-rakennus' }
   ],
   nk7: [
-    { tiedosto: '7 tb.jpg', teksti: 'TB-rakennus (rakennus 7)' }
+    { tiedosto: '7 tb.jpg', teksti: 'TB-rakennus' }
   ],
   nk9: [
-    { tiedosto: '9 paivakoti.jpg', teksti: 'Päiväkoti (rakennus 9)' }
+    { tiedosto: '9 paivakoti.jpg', teksti: 'Päiväkoti' }
   ],
   nk12: [
-    { tiedosto: '12 tm elainklinikka.jpg', teksti: 'TM-rakennus – Eläinklinikka (rakennus 12)' },
-    { tiedosto: '12 tm kiinteisto.jpg', teksti: 'TM-rakennus – kiinteistö (rakennus 12)' }
+    { tiedosto: '12 tm elainklinikka.jpg', teksti: 'TM-rakennus – Eläinklinikka' },
+    { tiedosto: '12 tm kiinteisto.jpg', teksti: 'TM-rakennus – kiinteistö' }
   ],
   nk14: [
-    { tiedosto: '14 tp kehystamo.jpg', teksti: 'TP-rakennus – kehystämö (rakennus 14)' }
+    { tiedosto: '14 tp kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' }
   ]
+
 };
 
 
@@ -2507,12 +2512,12 @@ function alustaPiiriKartta() {
       galleriaToiminto: "avaaSivu('seurala')"
     },
 
-    {
+        {
       nimi: 'Piirin kirkko',
       lat: 62.769110647060124, lon: 22.827426548638286,
       merkki: '⛪',
       teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
-      kuva: 'ilta8.jpg', gal: 'ymparistoIlta', idx: 3, audio: 'opas_kirkko.m4a'
+      kuva: 'ilta8.jpg', gal: 'ymparistoIlta', idx: 4, audio: 'opas_kirkko.m4a'
     },
     {
       nimi: 'Palvelukoti Kallio',
@@ -2837,11 +2842,11 @@ function suljeAaniOpas() {
     galleriaTeksti: '📷 Galleria',
     galleriaToiminto: "avaaSivu('tekemista');naytaTekemistaKohde('sairaalamuseo')"
   },
-  5: {
-    nimi: 'Steiner-koulu (Kauppalantalo, 5)',
+    5: {
+    nimi: 'Steiner-koulu (Kauppalantalo)',
     lat: 62.7709, lon: 22.8328,
     teksti: 'Kauppalantalo: Steiner-koulu ja Steiner-päiväkoti Pajulintu.',
-    kuva: '5 Steiner koulu.jpg', esiKuva: '5 Steiner koulu.jpg',
+    kuva: '5 steiner koulu.jpg', esiKuva: '5 steiner koulu.jpg',
     gal: 'nk5', idx: 0, nuolet: true,
     audio: 'opas_steiner.m4a'
   },
@@ -2904,12 +2909,12 @@ function suljeAaniOpas() {
     galleriaTeksti2: '🎭 Hysteria',
     galleriaToiminto2: "avaaSivu('nukketeatteri')"
   },
-  15: {
+    15: {
     nimi: 'Piirin kirkko',
     lat: 62.769110647060124, lon: 22.827426548638286,
     teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
     kuva: 'ilta8.jpg', esiKuva: 'pieni_ilta8.jpg',
-    gal: 'ymparistoIlta', idx: 3,
+    gal: 'ymparistoIlta', idx: 4,
     audio: 'opas_kirkko.m4a'
   },
   17: {
@@ -2999,11 +3004,13 @@ function avaaNumeroKarttaInfo(nro, idx) {
     `color:#0f172a;font-size:22px;font-weight:700;cursor:pointer;` +
     `line-height:1;touch-action:manipulation">&times;</button>` +
 
-    `<b>${k.nimi}</b><br>` +
+    `<b>${k.nimi.replace(/\s*\([^)]*\d+[^)]*\)/g, '')} (rakennus ${nro})</b><br>` +
     `<span style="font-size:13px">${k.teksti}</span>` +
     `<img src="${k.esiKuva}" alt="${k.nimi}"` +
     ` onerror="this.onerror=null;this.src='${k.kuva}'"` +
-    ` onclick="avaaLightbox('${k.gal}',${k.idx},${!k.nuolet})"` +
+    ` onclick="avaaLightbox('${k.gal}',${k.idx},${!k.nuolet});` +
+    `document.getElementById('lbTeksti').textContent+=` +
+    `' (rakennus ${nro})'"` +
     ` style="width:100%;height:115px;object-fit:cover;border-radius:6px;` +
     `margin-top:7px;cursor:pointer;display:block">` +
     `<span style="font-size:11px;color:#64748b">` +
