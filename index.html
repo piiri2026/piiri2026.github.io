@@ -1121,9 +1121,10 @@ function avaaLightbox(gal, idx, kartalta) {
 
     const vNappi = document.getElementById('lbVerstasNappi');
   const hNappi = document.getElementById('lbHysteriaNappi');
-  if (hNappi) {
+    if (hNappi) {
     hNappi.style.display =
-      k.tiedosto === 'piirintie7.JPG' ? 'inline-block' : 'none';
+      (!kartalta && k.tiedosto === 'piirintie7.JPG')
+        ? 'inline-block' : 'none';
   }
   lbKohdeToiminto = null;
   if (vNappi) {
@@ -1131,39 +1132,10 @@ function avaaLightbox(gal, idx, kartalta) {
       'piirintie7.JPG', 'piirintie9.jpg', 'piirintie10.jpg',
       'ilta11.JPG', 'ilta11.JPG?v=2', 'verstas5_uusi.jpg'
     ];
-    if (kartalta && gal === 'piirintie11') {
-      vNappi.textContent = '📷 Avaa Piirintie 11 -galleria →';
-      vNappi.style.display = 'inline-block';
-      lbKohdeToiminto = () => {
-        avaaSivu('piirintie11');
-        vaihdaPiirintieKansio('piirintie11', true);
-      };
-    } else if (kartalta && gal === 'sairaalamuseo') {
-      vNappi.textContent = '🏛️ Avaa Sairaalamuseo-galleria →';
-      vNappi.style.display = 'inline-block';
-      lbKohdeToiminto = () => {
-        tultuJoulunavauksesta = false;
-        avaaSivu('tekemista');
-        naytaTekemistaKohde('sairaalamuseo');
-      };
-    } else if (kartalta && gal === 'kapalikko') {
-      vNappi.textContent = '🏡 Avaa Käpälikkö-galleria →';
-      vNappi.style.display = 'inline-block';
-      lbKohdeToiminto = () => {
-        tultuJoulunavauksesta = false;
-        avaaSivu('tekemista');
-        naytaTekemistaKohde('kapalikko');
-      };
-    } else if (kartalta && gal === 'oravapolku') {
-      vNappi.textContent = '🐿️ Avaa Oravapolku-reitti →';
-      vNappi.style.display = 'inline-block';
-      lbKohdeToiminto = () => {
-        tultuJoulunavauksesta = false;
-        avaaSivu('tekemista');
-        naytaTekemistaKohde('patikointi');
-        setTimeout(() => avaaReittiInfo('oravapolku'), 120);
-      };
+    if (kartalta) {
+      vNappi.style.display = 'none';
     } else if (gal !== 'verstas' && verstasKuvat.includes(k.tiedosto)) {
+
       vNappi.textContent = '🍽️ Lisää tietoa Verstaasta? →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => {
