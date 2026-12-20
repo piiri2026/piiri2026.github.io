@@ -1090,9 +1090,14 @@ kapalikko: [
     { tiedosto: '12 tm elainklinikka.jpg', teksti: 'TM-rakennus – Eläinklinikka' },
     { tiedosto: '12 tm kiinteisto.jpg', teksti: 'TM-rakennus – kiinteistö' }
   ],
-    nk14: [
-    { tiedosto: '14 tp kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' }
+  nk13: [
+    { tiedosto: '13 tn.jpg', teksti: 'TN-rakennus' }
   ],
+  nk14: [
+    { tiedosto: '14 tp kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' },
+    { tiedosto: '14 tp rakennus.jpg', teksti: 'TP-rakennus' }
+  ],
+
     vesitorni: [
     { tiedosto: 'piirintie8.JPG', teksti: 'Piirin vanha vesitorni, rakennettu noin 1928' },
     { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
@@ -1253,7 +1258,7 @@ function avaaLightbox(gal, idx, kartalta, salliNuolet) {
 function vaihdaKuva(suunta) {
   const lista = galleriat[nykyinenGalleria];
   nykyinenIndeksi = (nykyinenIndeksi + suunta + lista.length) % lista.length;
-  avaaLightbox(nykyinenGalleria, nykyinenIndeksi);
+  avaaLightbox(nykyinenGalleria, nykyinenIndeksi, false, true);
 }
 
 document.addEventListener('keydown', e => {
@@ -2891,7 +2896,7 @@ function suljeAaniOpas() {
     gal: 'nk5', idx: 0, nuolet: true,
     audio: 'opas_steiner.m4a'
   },
-  6: {
+    6: {
     nimi: 'Pajkka (TA-rakennus)',
     lat: 62.77075, lon: 22.8312,
     teksti: 'TA-rakennus: Pajkka ja muita toimijoita.',
@@ -2899,8 +2904,7 @@ function suljeAaniOpas() {
     gal: 'nk6', idx: 0,
     audio: 'opas_pajkka.m4a',
     galleriaTeksti: '📷 Galleria',
-    galleriaToiminto:
-      "avaaSivu('piirintie11');vaihdaPiirintieKansio('joulunavaus2026',true)"
+    galleriaToiminto: "avaaLightbox('pajkka',0,false,true)"
   },
   7: {
     nimi: 'TB-talo (Joulurauhan julistus)',
@@ -2929,15 +2933,22 @@ function suljeAaniOpas() {
     gal: 'nk12', idx: 0, nuolet: true,
     audio: 'opas_tm.m4a'
   },
+    13: {
+    nimi: 'TN-rakennus',
+    lat: 62.7713, lon: 22.8282,
+    teksti: 'TN-rakennus (Buusti ry. Reilu – yhteisövalmennus).',
+    kuva: '13 tn.jpg', esiKuva: '13 tn.jpg',
+    gal: 'nk13', idx: 0,
+    audio: 'opas_tn.m4a'
+  },
   14: {
-    nimi: 'TP-rakennus (kehystämö, 14)',
+    nimi: 'TP-rakennus (kehystämö)',
     lat: 62.7715, lon: 22.8294,
     teksti: 'TP-rakennus: luovia toimijoita ja kehystämö.',
     kuva: '14 tp kehystamo.jpg', esiKuva: '14 tp kehystamo.jpg',
-    gal: 'nk14', idx: 0,
+    gal: 'nk14', idx: 0, nuolet: true,
     audio: 'opas_tp.m4a'
   },
-
   11: {
     nimi: 'Ravintola Verstas & Teatteri Hysteria',
     lat: 62.77124741406538, lon: 22.829218628963684,
@@ -2984,7 +2995,7 @@ const numeroKarttaAlueet = [
   // { nro: 10, x: 5.1, y: 16.7, w: 2.4, h: 3.4, pyorea: true },
   { nro: 11, x: 67.5, y: 11.8, w: 2.4, h: 3.4, pyorea: true },
   { nro: 12, x: 55.9, y: 11.6, w: 2.4, h: 3.4, pyorea: true },
-  // { nro: 13, x: 37.2, y: 10.6, w: 2.4, h: 3.4, pyorea: true },
+  { nro: 13, x: 37.2, y: 10.6, w: 2.4, h: 3.4, pyorea: true },
   { nro: 14, x: 55.3, y: 5.0, w: 2.4, h: 3.4, pyorea: true },
   { nro: 15, x: 30.3, y: 3.4, w: 2.4, h: 3.4, pyorea: true },
   // { nro: 16, x: 73.1, y: 40.3, w: 2.4, h: 3.4, pyorea: true },
@@ -3050,7 +3061,7 @@ function avaaNumeroKarttaInfo(nro, idx) {
     `<span style="font-size:13px">${k.teksti}</span>` +
     `<img src="${k.esiKuva}" alt="${k.nimi}"` +
     ` onerror="this.onerror=null;this.src='${k.kuva}'"` +
-    ` onclick="avaaLightbox('${k.gal}',${k.idx},${!k.nuolet});` +
+    ` onclick="avaaLightbox('${k.gal}',${k.idx},${!k.nuolet},${Boolean(k.nuolet)});` +
     `document.getElementById('lbTeksti').textContent+=` +
     `' (rakennus ${nro})'"` +
     ` style="width:100%;height:115px;object-fit:cover;border-radius:6px;` +
