@@ -1093,14 +1093,17 @@ kapalikko: [
     nk14: [
     { tiedosto: '14 tp kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' }
   ],
-  vesitorni: [
+    vesitorni: [
     { tiedosto: 'piirintie8.JPG', teksti: 'Piirin vanha vesitorni, rakennettu noin 1928' },
     { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
     { tiedosto: 'vesitorni alkuilta.jpg', teksti: 'Vanha vesitorni alkuillassa' }
+  ],
+  pajkka: [
+    { tiedosto: 'joulu2026_9.JPG', teksti: 'Pajkkan kokoustila oli komeasti laitettuna' },
+    { tiedosto: 'joulu2026_10.JPG', teksti: 'Pajkassa oli myös lapsille tekemistä' },
+    { tiedosto: '6 ta.jpg', teksti: 'TA-rakennus ja Pajkka' }
   ]
 };
-
-
 
 
 async function puraAES(paketti, salasana) {
@@ -1157,9 +1160,13 @@ function palaaJoulunavaukseen() {
   vaihdaPiirintieKansio('joulunavaus2026', true);
 }
 
-function avaaLightbox(gal, idx, kartalta) {
-  nykyinenGalleria = kartalta ? '' : gal; nykyinenIndeksi = idx;
-  document.querySelectorAll('.lb-nuoli').forEach(n => n.style.display = kartalta ? 'none' : '');
+function avaaLightbox(gal, idx, kartalta, salliNuolet) {
+  const naytaNuolet = Boolean(salliNuolet);
+  nykyinenGalleria = naytaNuolet ? gal : '';
+  nykyinenIndeksi = idx;
+  document.querySelectorAll('.lb-nuoli').forEach(n => {
+    n.style.display = naytaNuolet ? '' : 'none';
+  });
   const lista = galleriat[gal];
   const k = lista[idx];
   const lbImg = document.getElementById('lbKuva');
@@ -1201,11 +1208,16 @@ function avaaLightbox(gal, idx, kartalta) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Sairaalamuseosta →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = (gal === 'joulunavaus2026'); avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); };
-            } else if (gal !== 'vesitorni' && ['piirintie8.JPG', 'ilta5.JPG?v=2', 'vesitorni alkuilta.jpg'].includes(k.tiedosto)) {
+                } else if (gal !== 'vesitorni' && ['piirintie8.JPG', 'ilta5.JPG?v=2', 'vesitorni alkuilta.jpg'].includes(k.tiedosto)) {
       const vtIdx = galleriat.vesitorni.findIndex(x => x.tiedosto === k.tiedosto);
       vNappi.textContent = '🗼 Selaa kaikkia vesitornikuvia (3) →';
       vNappi.style.display = 'inline-block';
-      lbKohdeToiminto = () => avaaLightbox('vesitorni', vtIdx >= 0 ? vtIdx : 0);
+      lbKohdeToiminto = () => avaaLightbox('vesitorni', vtIdx >= 0 ? vtIdx : 0, false, true);
+    } else if (gal !== 'pajkka' && ['joulu2026_9.JPG', 'joulu2026_10.JPG', '6 ta.jpg'].includes(k.tiedosto)) {
+      const pjIdx = galleriat.pajkka.findIndex(x => x.tiedosto === k.tiedosto);
+      vNappi.textContent = '🛋️ Selaa kaikkia Pajkka-kuvia (3) →';
+      vNappi.style.display = 'inline-block';
+      lbKohdeToiminto = () => avaaLightbox('pajkka', pjIdx >= 0 ? pjIdx : 0, false, true);
     } else if ((gal === 'joulunavaus2026' && k.tiedosto === 'joulu2026_11.JPG') || (gal === 'ymparisto' && (k.tiedosto === 'joulu2026_11.JPG' || k.tiedosto === 'seurala1.JPG')) || (gal === 'ymparistoIlta' && k.tiedosto === 'ilta7.JPG')) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Seuralasta →';
       vNappi.style.display = 'inline-block';
@@ -2420,12 +2432,12 @@ function alustaVertailuLiukuri() {
   el.dataset.ladattu = '1';
   const parit = [
     { otsikko: '🌉 Sairaalanojan puinen kaarisilta – Päivä vs. Iltaloiste', paiva: 'piirintie11.JPG', ilta: 'ilta9.JPG?v=2' },
-    {
+        {
       otsikko: '🎭 Teatteri Hysteria & Ravintola Verstas – Päivä vs. Iltaloiste',
       paiva: 'piirintie7.JPG',
-      ilta: 'ilta1444.JPG',
+      ilta: 'IMG_1193.jpg',
       paivaTyyli: 'transform:scale(1.06);transform-origin:25% 22%',
-            iltaTyyli: 'transform:scale(1.24);transform-origin:2% 16%'
+      iltaTyyli: 'object-position:left center'
     },
     { otsikko: '🏛️ Vanha vesitorni (1928) – Päivä vs. Iltaloiste', paiva: 'piirintie8.JPG', ilta: 'ilta5.JPG?v=2' }
   ];
@@ -2843,12 +2855,12 @@ function suljeAaniOpas() {
 }
 
   const numeroKarttaKohteet = {
-  1: {
+    1: {
     nimi: 'Seurala',
     lat: 62.769192, lon: 22.833674,
     teksti: 'Piirin portilla sijaitseva historiallinen juhla- ja tapahtumatila.',
     kuva: '1 seurala.jpg', esiKuva: '1 seurala.jpg',
-    gal: 'ymparistoIlta', idx: 2,
+    gal: 'ymparistoIlta', idx: 3,
     audio: 'opas_seurala.m4a',
     galleriaTeksti: '📷 Galleria',
     galleriaToiminto: "avaaSivu('seurala')"
