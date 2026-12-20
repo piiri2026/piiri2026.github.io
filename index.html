@@ -2807,7 +2807,6 @@ function suljeAaniOpas() {
   if (soitin) { soitin.pause(); soitin.removeAttribute('src'); }
   if (laatikko) laatikko.style.display = 'none';
 }
-const numeroKarttaKohteet = {
 
   const numeroKarttaKohteet = {
   1: {
@@ -3034,10 +3033,6 @@ function suljeNumeroKartta() {
   if (m) m.remove();
 }
 
-function suljeNumeroKartta() {
-  const m = document.getElementById('numeroKarttaModal');
-  if (m) m.remove();
-}
 function avaaNumeroKartta() {
   suljeNumeroKartta();
   const onMobiili = window.innerWidth <= 900;
