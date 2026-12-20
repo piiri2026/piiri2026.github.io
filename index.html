@@ -3054,9 +3054,9 @@ function avaaNumeroKarttaInfo(nro, idx) {
     }
   }
 
-  const g1 = k.galleriaToiminto
+    const g1 = k.galleriaToiminto
     ? `<button type="button"` +
-      ` onclick="suljeNumeroKartta();${k.galleriaToiminto}"` +
+      ` onclick="${k.galleriaToiminto.startsWith('avaaLightbox') ? '' : 'suljeNumeroKartta();'}${k.galleriaToiminto}"` +
       ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
       `border:1px solid #94a3b8;border-radius:6px;font-size:11px;` +
       `font-weight:600;cursor:pointer;white-space:nowrap">` +
@@ -3083,7 +3083,7 @@ function avaaNumeroKarttaInfo(nro, idx) {
     `<span style="font-size:13px">${k.teksti}</span>` +
     `<img src="${k.esiKuva}" alt="${k.nimi}"` +
     ` onerror="this.onerror=null;this.src='${k.kuva}'"` +
-    ` onclick="avaaLightbox('${k.gal}',${k.idx},${!k.nuolet},${Boolean(k.nuolet)});` +
+    ` onclick="${k.galleriaToiminto && k.galleriaToiminto.startsWith('avaaLightbox') ? k.galleriaToiminto : `avaaLightbox('${k.gal}',${k.idx},${!k.nuolet},${Boolean(k.nuolet)})`};` +
     `document.getElementById('lbTeksti').textContent+=` +
     `' (rakennus ${nro})'"` +
     ` style="width:100%;height:115px;object-fit:cover;border-radius:6px;` +
@@ -4384,10 +4384,8 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       ? osoiteOsuma[1]
       : (paikkaOsuma ? paikkaOsuma[1].replace(/[?!.,]+$/g, '').trim() : '');
     if (!haettava) return '';
-    const hakuLause = osoiteOsuma
-      ? haettava + ', Seinäjoki, Finland'
-      : haettava + ', Finland';
-    try {
+    const hakuLause = haettava + ', Finland';
+     try {
       const url = 'https://nominatim.openstreetmap.' + 'org/search?format=json&countrycodes=fi&limit=1&q=' + encodeURIComponent(hakuLause);
       const res = await fetch(url);
       const data = await res.json();
