@@ -2889,16 +2889,23 @@ function soitaAaniOpas(nimi, tiedosto, nappi) {
     ehdokkaat.push(tiedosto.replace(/\.m4a$/i, '.mp4'));
   }
   let ehdokasIdx = 0;
-  const yritaSoittaa = () => {
+    const yritaSoittaa = () => {
     if (ehdokasIdx >= ehdokkaat.length) {
       suljeAaniOpas();
       return;
     }
+    let siirrytty = false;
+    const seuraava = () => {
+      if (siirrytty) return;
+      siirrytty = true;
+      yritaSoittaa();
+    };
     soitin.src = ehdokkaat[ehdokasIdx++];
     soitin.onended = suljeAaniOpas;
-    soitin.onerror = yritaSoittaa;
-    soitin.play().catch(yritaSoittaa);
+    soitin.onerror = seuraava;
+    soitin.play().catch(seuraava);
   };
+
   yritaSoittaa();
 
 }
