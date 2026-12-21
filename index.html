@@ -2882,8 +2882,9 @@ function soitaAaniOpas(nimi, tiedosto, nappi) {
   if (sama) return;
   aktiivinenOpasNappi = nappi || null;
   if (aktiivinenOpasNappi) aktiivinenOpasNappi.textContent = '⏹️ Pysäytä';
-    const ehdokkaat = [tiedosto];
+      const ehdokkaat = [tiedosto];
   if (/\.m4a$/i.test(tiedosto)) {
+    ehdokkaat.push(tiedosto + '.m4a');
     ehdokkaat.push(tiedosto.replace(/\.m4a$/i, '.mp3'));
     ehdokkaat.push(tiedosto.replace(/\.m4a$/i, '.mp4'));
   }
