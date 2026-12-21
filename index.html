@@ -444,14 +444,23 @@ img[loading="lazy"]{aspect-ratio:16/9}
         <button type="button" id="tabNappiPalvelut" onclick="vaihdaKarttaTab('palvelut')" style="padding:11px 10px;border-radius:10px;border:1px solid rgba(180,155,130,0.4);background:rgba(255,255,255,0.06);color:#e2e8f0;font-weight:700;font-size:0.9rem;cursor:pointer">
           🧭 Lähipalvelut & etäisyydet
         </button>
-                <button type="button" id="tabNappiIlmakuva"
+                        <button type="button" id="tabNappiIlmakuva"
           onclick="avaaNumeroKartta()"
-          style="grid-column:span 2;padding:11px 10px;border-radius:10px;
+          style="padding:11px 10px;border-radius:10px;
           border:1px solid rgba(180,155,130,0.4);
           background:rgba(255,255,255,0.06);color:#e2e8f0;
           font-weight:700;font-size:0.9rem;cursor:pointer">
           🏛️ Rakennusten numerokartta (1–17)
         </button>
+        <button type="button" id="tabNappiSatelliitti"
+          onclick="avaaYksittainenKuva('piirin alue kartta.png','Piirin alueen ilmakuva ja kadut')"
+          style="padding:11px 10px;border-radius:10px;
+          border:1px solid rgba(180,155,130,0.4);
+          background:rgba(255,255,255,0.06);color:#e2e8f0;
+          font-weight:700;font-size:0.9rem;cursor:pointer">
+          🛰️ Ilmakuva (kadut)
+        </button>
+
       </div>
 
 
@@ -3439,6 +3448,12 @@ const uudetTiedot = [
     salattu: true,
     musaIndeksi: 5,
     toiminto: () => avaaSivu('musa')
+  },
+    {
+    pvm: '2026-12-21',
+    teksti: '🛰️ Uusi karttakuva: Piirin alueen ilmakuva ja kadut',
+    salattu: false,
+    toiminto: () => avaaYksittainenKuva('piirin alue kartta.png', 'Piirin alueen ilmakuva ja kadut')
   },
   {
     pvm: '2026-12-20',
