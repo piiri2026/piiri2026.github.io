@@ -1091,8 +1091,11 @@ kapalikko: [
     { tiedosto: 'joulu2026_4.JPG', teksti: 'Joulurauhan julistusta kuunneltiin tarkasti' },
     { tiedosto: 'joulu2026_5.JPG', teksti: 'Ihmisiä oli kerennyt tulla jo sankoin joukoin' }
   ],
-  nk7: [
-    { tiedosto: '7 tb.jpg', teksti: 'TB-rakennus' }
+    nk7: [
+    { tiedosto: 'joulu2026_3.JPG', teksti: 'Joulurauhan julistus Seinäjoen kaupunginvaltuuston puheenjohtaja Paula Risikon julistamana' },
+    { tiedosto: 'joulu2026_4.JPG', teksti: 'Joulurauhan julistusta kuunneltiin tarkasti' },
+    { tiedosto: 'joulu2026_5.JPG', teksti: 'Ihmisiä oli kerennyt tulla jo sankoin joukoin' },
+    { tiedosto: '7 tb.jpg', teksti: 'TB-rakennus (rakennus 7)' }
   ],
   nk9: [
     { tiedosto: '9 paivakoti.jpg', teksti: 'Päiväkoti' }
@@ -2592,9 +2595,11 @@ function alustaPiiriKartta() {
       lat: 62.770754, lon: 22.826986,
       merkki: '🏡',
       teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille.',
-      kuva: 'ilta6.JPG', gal: 'ymparistoIlta', idx: 1, audio: 'opas_kallio.m4a'
+      kuva: 'ilta6.JPG', gal: 'palvelukoti', idx: 0,
+      audio: 'opas_kallio.m4a',
+      galleriaToiminto: "avaaLightbox('palvelukoti',0,false,true)"
     },
-            {
+    {
       nimi: 'Ravintola Verstas & Teatteri Hysteria',
       lat: 62.77124741406538, lon: 22.829218628963684,
       merkki: '🍽️',
@@ -2607,36 +2612,28 @@ function alustaPiiriKartta() {
       galleriaTeksti2: '🎭 Hysteria',
       galleriaToiminto2: "avaaSivu('nukketeatteri')"
     },
-
-
-
-                {
+    {
       nimi: 'Piirin tori',
       lat: 62.771182, lon: 22.828832,
       merkki: '🎪',
       teksti: 'Piirin alueen tapahtuma- ja kohtaamisaukio.',
       audio: 'opas_tori.m4a'
     },
-    {
+        {
       nimi: 'Tuleva Piirin Paviljonki (kesäkuu 2027)',
       lat: 62.77115, lon: 22.82865,
       merkki: '🏗️',
-      teksti: 'Rakenteilla oleva 1 460 k-m² uudisrakennus (valmistuu kesäkuussa 2027, 1920-luvun Axel Mörne -tyyli). Viisi liiketilaa: mm. Ägräs Distillery, Piirin Eläinklinikka sekä KakkuKeidas ja sisätilojen Maatilatori.',
-      audio: 'opas_paviljonki.m4a'
+      teksti: 'Rakenteilla oleva 1 460 k-m² uudisrakennus (valmistuu kesäkuussa 2027, 1920-luvun Axel Mörne -tyyli). Viisi liiketilaa: mm. Ägräs Distillery, Piirin Eläinklinikka sekä KakkuKeidas ja sisätilojen Maatilatori.'
     },
     {
       nimi: 'TB-talo (Joulurauhan julistus)',
       lat: 62.770808, lon: 22.830325,
       merkki: '🎄',
       teksti: 'TB-rakennus, jossa julistettiin Piirin joulurauha 2026.',
-      kuva: 'joulu2026_3.JPG', gal: 'joulunavaus2026', idx: 2,
-      audio: 'opas_tb.m4a',
-      galleriaToiminto:
-        "avaaSivu('piirintie11');" +
-        "vaihdaPiirintieKansio('joulunavaus2026',true)"
+      kuva: 'joulu2026_3.JPG', gal: 'nk7', idx: 0,
+      galleriaToiminto: "avaaLightbox('nk7',0,false,true)"
     },
-
-        {
+    {
       nimi: 'Törnävän Sairaalamuseo',
       lat: 62.768778, lon: 22.831166,
       merkki: '🏛️',
@@ -2943,17 +2940,17 @@ function suljeAaniOpas() {
     galleriaTeksti: '📷 Galleria',
     galleriaToiminto: "avaaLightbox('nk6',0,false,true)"
   },
-  7: {
-    nimi: 'TB-talo (Joulurauhan julistus)',
+    7: {
+    nimi: 'TB-rakennus (Joulurauhan julistus)',
     lat: 62.770808, lon: 22.830325,
     teksti: 'TB-rakennus, jossa julistettiin Piirin joulurauha 2026.',
     kuva: '7 tb.jpg', esiKuva: '7 tb.jpg',
     gal: 'nk7', idx: 0,
     audio: 'opas_tb.m4a',
     galleriaTeksti: '📷 Galleria',
-    galleriaToiminto:
-      "avaaSivu('piirintie11');vaihdaPiirintieKansio('joulunavaus2026',true)"
+    galleriaToiminto: "avaaLightbox('nk7',0,false,true)"
   },
+
   9: {
     nimi: 'Päiväkoti (rakennus 9)',
     lat: 62.7706, lon: 22.8286,
