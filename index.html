@@ -2882,9 +2882,24 @@ function soitaAaniOpas(nimi, tiedosto, nappi) {
   if (sama) return;
   aktiivinenOpasNappi = nappi || null;
   if (aktiivinenOpasNappi) aktiivinenOpasNappi.textContent = '⏹️ Pysäytä';
-  soitin.src = tiedosto;
-  soitin.onended = suljeAaniOpas;
-  soitin.play().catch(suljeAaniOpas);
+    const ehdokkaat = [tiedosto];
+  if (/\.m4a$/i.test(tiedosto)) {
+    ehdokkaat.push(tiedosto.replace(/\.m4a$/i, '.mp3'));
+    ehdokkaat.push(tiedosto.replace(/\.m4a$/i, '.mp4'));
+  }
+  let ehdokasIdx = 0;
+  const yritaSoittaa = () => {
+    if (ehdokasIdx >= ehdokkaat.length) {
+      suljeAaniOpas();
+      return;
+    }
+    soitin.src = ehdokkaat[ehdokasIdx++];
+    soitin.onended = suljeAaniOpas;
+    soitin.onerror = yritaSoittaa;
+    soitin.play().catch(yritaSoittaa);
+  };
+  yritaSoittaa();
+
 }
 function suljeAaniOpas() {
   const laatikko = document.getElementById('piiri-audio-opas');
