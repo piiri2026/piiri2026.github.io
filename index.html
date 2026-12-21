@@ -2778,7 +2778,7 @@ function alustaPiiriKartta() {
     .slice()
     .sort((a, b) => a.nimi.localeCompare(b.nimi, 'fi'))
     .forEach(k => {
-    const klikkaus = k.yksittainen ? `avaaYksittainenKuva('${k.kuva}','${k.nimi}')` : `avaaLightbox('${k.gal}',${k.idx},true)`;
+    const klikkaus = k.yksittainen ? `avaaYksittainenKuva('${k.kuva}','${k.nimi}')` : `const gi=(galleriat['${k.gal}']||[]).findIndex(x=>x.tiedosto==='${k.kuva}');if(gi>=0){avaaLightbox('${k.gal}',gi,true,false);}else{avaaYksittainenKuva('${k.kuva}','${k.nimi}');}`;
     const esiKuva = k.kuva ? (karttaPikkukuvat[k.kuva] || k.kuva) : '';
     const kuvaHtml = k.kuva
       ? `<img src="${esiKuva}" alt="${k.nimi}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${k.kuva}'" onclick="${klikkaus}" style="width:100%;max-width:210px;height:125px;object-fit:cover;border-radius:6px;margin-top:8px;cursor:pointer;display:block"><span style="font-size:11px;color:#64748b">Klikkaa kuvaa suurentaaksesi</span>`
@@ -3099,7 +3099,8 @@ function avaaNumeroKarttaInfo(nro, idx) {
     `<span style="font-size:13px">${k.teksti}</span>` +
     `<img src="${k.esiKuva}" alt="${k.nimi}"` +
     ` onerror="this.onerror=null;this.src='${k.kuva}'"` +
-    ` onclick="avaaLightbox('${k.gal}',${k.idx},true,false);` +
+        ` onclick="const gi=(galleriat['${k.gal}']||[]).findIndex(x=>x.tiedosto==='${k.kuva}');` +
+    `if(gi>=0){avaaLightbox('${k.gal}',gi,true,false);}else{avaaYksittainenKuva('${k.kuva}','${k.nimi}');}` +
     `document.getElementById('lbTeksti').textContent+=` +
     `' (rakennus ${nro})'"` +
     ` style="width:100%;height:115px;object-fit:cover;border-radius:6px;` +
