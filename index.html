@@ -1408,9 +1408,10 @@ function alustaPiiriKaruselli(el) {
       kaista.appendChild(kopio);
     });
     el.appendChild(kaista);
-    let hiiriPaalla = false;
+        let hiiriPaalla = false;
     let taukoAsti = Date.now() + rIdx * 1500;
     let tarkkaX = 0;
+    let alustettu = false;
     let viimeAika = performance.now();
     const nopeusPxSek = onMobiili ? 42 : 72;
     kaista.addEventListener('mouseenter', () => { hiiriPaalla = true; });
@@ -1423,23 +1424,24 @@ function alustaPiiriKaruselli(el) {
       viimeAika = nyt;
       const lbAuki = document.getElementById('lightboxModal')?.classList.contains('avoin');
       const nakyvissa = el.offsetParent !== null;
+      const puolet = kaista.scrollWidth / 2;
+      if (nakyvissa && puolet > 0 && !alustettu) {
+        tarkkaX = puolet;
+        kaista.scrollLeft = puolet;
+        alustettu = true;
+      }
       if (nakyvissa && !hiiriPaalla && !lbAuki && Date.now() > taukoAsti) {
-        const puolet = kaista.scrollWidth / 2;
         if (puolet > 0) {
           if (Math.abs(kaista.scrollLeft - tarkkaX) > 2) tarkkaX = kaista.scrollLeft;
-          tarkkaX += nopeusPxSek * dt;
-          if (tarkkaX >= puolet) tarkkaX -= puolet;
+          tarkkaX -= nopeusPxSek * dt;
+          if (tarkkaX <= 0) tarkkaX += puolet;
           kaista.scrollLeft = tarkkaX;
         }
-      } else {
+      } else if (alustettu) {
         tarkkaX = kaista.scrollLeft;
       }
       requestAnimationFrame(askel);
     }
-    requestAnimationFrame(askel);
-  });
-}
-
 
 function paivitaMusa() {
   const el = document.getElementById('lista-musa');
