@@ -2892,19 +2892,22 @@ function alustaPiiriKartta() {
         `font-weight:600;cursor:pointer;white-space:nowrap">` +
         `🎧 Esittely</button>`
       : '';
-        const galleriaNappiHtml = k.galleriaToiminto
+            const gMaara = (k.gal && Array.isArray(galleriat[k.gal])) ? ` (${galleriat[k.gal].length})` : '';
+    const gMaara1 = k.galleriaTeksti === '🍽️ Verstas' && Array.isArray(galleriat.verstas) ? ` (${galleriat.verstas.length})` : gMaara;
+    const gMaara2 = k.galleriaTeksti2 === '🎭 Hysteria' && Array.isArray(galleriat.nukketeatteri) ? ` (${galleriat.nukketeatteri.length})` : '';
+    const galleriaNappiHtml = k.galleriaToiminto
       ? `<button type="button" onclick="${k.galleriaToiminto}"` +
         ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
         `border:1px solid #94a3b8;border-radius:6px;font-size:10.5px;` +
         `font-weight:600;cursor:pointer;white-space:nowrap">` +
-        `${k.galleriaTeksti || '📷 Galleria'}</button>`
+        `${(k.galleriaTeksti || '📷 Galleria') + gMaara1}</button>`
       : '';
     const galleriaNappi2Html = k.galleriaToiminto2
       ? `<button type="button" onclick="${k.galleriaToiminto2}"` +
         ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
         `border:1px solid #94a3b8;border-radius:6px;font-size:10.5px;` +
         `font-weight:600;cursor:pointer;white-space:nowrap">` +
-        `${k.galleriaTeksti2 || '📷 Galleria'}</button>`
+        `${(k.galleriaTeksti2 || '📷 Galleria') + gMaara2}</button>`
       : '';
     const lisaNapitRivi =
       (audioNappiHtml || galleriaNappiHtml || galleriaNappi2Html)
@@ -3195,13 +3198,16 @@ function avaaNumeroKarttaInfo(nro, idx) {
     }
   }
 
-      const g1 = k.galleriaToiminto
+  const nkMaara = (k.gal && Array.isArray(galleriat[k.gal])) ? ` (${galleriat[k.gal].length})` : '';
+  const nkMaara1 = k.galleriaTeksti === '🍽️ Verstas' && Array.isArray(galleriat.verstas) ? ` (${galleriat.verstas.length})` : nkMaara;
+  const nkMaara2 = k.galleriaTeksti2 === '🎭 Hysteria' && Array.isArray(galleriat.nukketeatteri) ? ` (${galleriat.nukketeatteri.length})` : '';
+  const g1 = k.galleriaToiminto
     ? `<button type="button"` +
       ` onclick="${/^avaaLightbox/.test(k.galleriaToiminto) ? '' : 'suljeNumeroKartta();'}${k.galleriaToiminto}"` +
       ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
       `border:1px solid #94a3b8;border-radius:6px;font-size:11px;` +
       `font-weight:600;cursor:pointer;white-space:nowrap">` +
-      `${k.galleriaTeksti || '📷 Galleria'}</button>`
+      `${(k.galleriaTeksti || '📷 Galleria') + nkMaara1}</button>`
     : '';
   const g2 = k.galleriaToiminto2
     ? `<button type="button"` +
@@ -3209,8 +3215,9 @@ function avaaNumeroKarttaInfo(nro, idx) {
       ` style="flex:1;padding:5px 4px;background:#334155;color:#f8fafc;` +
       `border:1px solid #94a3b8;border-radius:6px;font-size:11px;` +
       `font-weight:600;cursor:pointer;white-space:nowrap">` +
-      `${k.galleriaTeksti2 || '📷 Galleria'}</button>`
+      `${(k.galleriaTeksti2 || '📷 Galleria') + nkMaara2}</button>`
     : '';
+
   laatikko.innerHTML =
     `<button type="button" aria-label="Sulje"` +
     ` onclick="event.stopPropagation();this.parentElement.style.display='none'"` +
