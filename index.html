@@ -4547,11 +4547,11 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       return null;
     }
     const onEnnuste = /(ennuste|huomenna|ylihuomenna|viikonlop|lähipäiv|tuleva|ensi viik)/i.test(teksti);
-    const paikkaOsuma = teksti.match(/\b([A-ZÅÄÖ][a-zåäö\-]{2,25}(?:ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|in|hun|hyn|hon|hön|aan|ään|een|iin|oon|uun|yyn|n)?)\b/g) || [];
-    const ohitaSanat = ['Tänään', 'Huomenna', 'Ylihuomenna', 'Onko', 'Paljonko', 'Mikä', 'Mitä', 'Millainen', 'Millanen', 'Minkälainen', 'Tuleeko', 'Tuleekohan', 'Sataako', 'Paistaako', 'Seinäjoella', 'Seinäjoen', 'Seinäjoelle', 'Seinäjoki', 'Piirillä', 'Piirin', 'Kyrkösjärvellä', 'Suomessa'];
+        const sanat = teksti.match(/\b([a-zåäöA-ZÅÄÖ\-]{3,28})\b/g) || [];
+    const ohitaSanat = ['sää', 'säät', 'lämpö', 'lämpötila', 'aste', 'asteita', 'astetta', 'pakkas', 'pakkasta', 'lunta', 'lumi', 'räntä', 'räntää', 'sataa', 'sade', 'aurinko', 'paistaa', 'tuuli', 'tuulee', 'liukas', 'liukasta', 'jää', 'jäätä', 'ajokeli', 'ennuste', 'ennusteen', 'tänään', 'huomenna', 'ylihuomenna', 'viikonloppu', 'viikonloppuna', 'lähipäivinä', 'onko', 'paljonko', 'mikä', 'mitä', 'millainen', 'millanen', 'minkälainen', 'tuleeko', 'tuleekohan', 'sataako', 'paistaako', 'seinäjoella', 'seinäjoen', 'seinäjoelle', 'seinäjoki', 'piirillä', 'piirin', 'kyrkösjärvellä', 'suomessa', 'nyt', 'vielä', 'vai', 'tai', 'ja', 'on', 'se', 'missä', 'koska', 'kuinka'];
     let kohdeNimi = 'Seinäjoki';
     let lat = 62.7903, lon = 22.8403;
-    const ehdokas = paikkaOsuma.find(s => !ohitaSanat.includes(s));
+    const ehdokas = sanat.find(s => !ohitaSanat.includes(s.toLowerCase()));
     if (ehdokas) {
       const perusmuoto = ehdokas.replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|han|hän|hun|hyn|hon|hön|aan|ään|een|iin|oon|uun|yyn|n)$/i, '');
       const hakuNimi = perusmuoto.length >= 3 ? perusmuoto : ehdokas;
