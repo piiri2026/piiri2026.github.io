@@ -1413,9 +1413,9 @@ function alustaPiiriKaruselli(el) {
         let hiiriPaalla = false;
     let taukoAsti = Date.now() + rIdx * 1500;
     let tarkkaX = 0;
-    let alustettu = false;
+        let alustettu = false;
     let viimeAika = performance.now();
-    const nopeusPxSek = onMobiili ? 42 : 72;
+    const nopeusPxSek = onMobiili ? 58 : 98;
     kaista.addEventListener('mouseenter', () => { hiiriPaalla = true; });
     kaista.addEventListener('mouseleave', () => { hiiriPaalla = false; tarkkaX = kaista.scrollLeft; });
     kaista.addEventListener('touchstart', () => { taukoAsti = Date.now() + 999999; }, { passive: true });
