@@ -342,9 +342,17 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
 .pb-konfetti{position:fixed;z-index:10060;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:pbKonfettiLento 1.35s cubic-bezier(.16,.84,.44,1) forwards}
 
 img[loading="lazy"]{aspect-ratio:16/9}
-
-
+.p11-rivi-kaista{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;margin-bottom:14px}
+.p11-rivi-kaista::-webkit-scrollbar{display:none}
+@media(max-width:900px){
+  .p11-rivi-kaista{gap:10px;padding-bottom:6px;margin-bottom:8px}
+  .p11-rivi-kaista .kuva-kortti{flex:0 0 72%}
+}
+@media(min-width:901px){
+  .p11-rivi-kaista .kuva-kortti{flex:0 0 calc((100% - 28px)/3)}
+}
 </style>
+
 
 
 </head>
@@ -1374,12 +1382,66 @@ function paivitaRuudukot(vainKansio) {
         } else {
           kuvaSrc = 'pieni_' + puhdasNimi;
         }
-        const kuvaus = x.teksti || 'Valokuva galleriasta';
+                const kuvaus = x.teksti || 'Valokuva galleriasta';
         return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}'"><p>${muotoileKuvaTeksti(x.teksti)}</p></div>`;
       }).join('');
+      if (['piirintie11', 'piirintieIlta', 'ymparisto', 'ymparistoIlta', 'joulunavaus2026'].includes(k)) {
+        alustaPiiriKaruselli(el);
+      }
     }
   });
 }
+function alustaPiiriKaruselli(el) {
+  if (!el || el.dataset.karuselli) return;
+  el.dataset.karuselli = '1';
+  const kortit = Array.from(el.children);
+  const onMobiili = window.innerWidth <= 900;
+  const puolivali = (!onMobiili && kortit.length > 8) ? Math.ceil(kortit.length / 2) : kortit.length;
+  const ryhmat = puolivali < kortit.length ? [kortit.slice(0, puolivali), kortit.slice(puolivali)] : [kortit];
+  el.style.display = 'block';
+  el.innerHTML = '';
+  ryhmat.forEach((ryhma, rIdx) => {
+    const kaista = document.createElement('div');
+    kaista.className = 'p11-rivi-kaista';
+    ryhma.forEach(k => kaista.appendChild(k));
+    ryhma.forEach(k => {
+      const kopio = k.cloneNode(true);
+      kopio.setAttribute('aria-hidden', 'true');
+      kaista.appendChild(kopio);
+    });
+    el.appendChild(kaista);
+    let hiiriPaalla = false;
+    let taukoAsti = Date.now() + rIdx * 1500;
+    let tarkkaX = 0;
+    let viimeAika = performance.now();
+    const nopeusPxSek = onMobiili ? 24 : 34;
+    kaista.addEventListener('mouseenter', () => { hiiriPaalla = true; });
+    kaista.addEventListener('mouseleave', () => { hiiriPaalla = false; tarkkaX = kaista.scrollLeft; });
+    kaista.addEventListener('touchstart', () => { taukoAsti = Date.now() + 999999; }, { passive: true });
+    kaista.addEventListener('touchend', () => { taukoAsti = Date.now() + 1300; }, { passive: true });
+    kaista.addEventListener('wheel', () => { taukoAsti = Date.now() + 1300; }, { passive: true });
+    function askel(nyt) {
+      const dt = Math.min(0.05, (nyt - viimeAika) / 1000);
+      viimeAika = nyt;
+      const lbAuki = document.getElementById('lightboxModal')?.classList.contains('avoin');
+      const nakyvissa = el.offsetParent !== null;
+      if (nakyvissa && !hiiriPaalla && !lbAuki && Date.now() > taukoAsti) {
+        const puolet = kaista.scrollWidth / 2;
+        if (puolet > 0) {
+          if (Math.abs(kaista.scrollLeft - tarkkaX) > 2) tarkkaX = kaista.scrollLeft;
+          tarkkaX += nopeusPxSek * dt;
+          if (tarkkaX >= puolet) tarkkaX -= puolet;
+          kaista.scrollLeft = tarkkaX;
+        }
+      } else {
+        tarkkaX = kaista.scrollLeft;
+      }
+      requestAnimationFrame(askel);
+    }
+    requestAnimationFrame(askel);
+  });
+}
+
 
 function paivitaMusa() {
   const el = document.getElementById('lista-musa');
