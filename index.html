@@ -236,8 +236,7 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
   .sulje:hover{color:#e2c9af;transform:rotate(-45deg)}
 }
 .p11-rivi-kaista .kuva-kortti{position:relative;scroll-snap-align:none}
-.p11-kulmamerkki{position:absolute;top:8px;left:8px;z-index:4;padding:3px 8px;border-radius:6px;background:rgba(15,20,28,.82);border:1px solid rgba(180,155,130,.55);color:#e2c9af;font-size:.72rem;font-weight:700;letter-spacing:.4px;pointer-events:none}
-
+.p11-kulmamerkki{position:absolute;top:8px;right:8px;z-index:4;padding:3px 8px;border-radius:6px;background:rgba(15,20,28,.82);border:1px solid rgba(180,155,130,.55);color:#e2c9af;font-size:.72rem;font-weight:700;letter-spacing:.4px;pointer-events:none}
 
 
 @media(min-width:901px){
@@ -1384,17 +1383,15 @@ function paivitaRuudukot(vainKansio) {
 function alustaPiiriKaruselli(el) {
   if (!el || el.dataset.karuselli) return;
   el.dataset.karuselli = '1';
-  const kortit = Array.from(el.children);
+    const kortit = Array.from(el.children);
   const yhteensa = kortit.length;
   if (yhteensa > 1) {
-    const ekaMerkki = document.createElement('span');
-    ekaMerkki.className = 'p11-kulmamerkki';
-    ekaMerkki.textContent = `1 / ${yhteensa}`;
-    kortit[0].appendChild(ekaMerkki);
-    const vipaMerkki = document.createElement('span');
-    vipaMerkki.className = 'p11-kulmamerkki';
-    vipaMerkki.textContent = `${yhteensa} / ${yhteensa}`;
-    kortit[yhteensa - 1].appendChild(vipaMerkki);
+    kortit.forEach((kortti, idx) => {
+      const merkki = document.createElement('span');
+      merkki.className = 'p11-kulmamerkki';
+      merkki.textContent = `${idx + 1} / ${yhteensa}`;
+      kortti.appendChild(merkki);
+    });
   }
   const onMobiili = window.innerWidth <= 900;
   const puolivali = (!onMobiili && kortit.length > 8) ? Math.ceil(kortit.length / 2) : kortit.length;
