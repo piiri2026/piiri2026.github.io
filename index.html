@@ -1437,11 +1437,16 @@ function alustaPiiriKaruselli(el) {
           if (tarkkaX <= 0) tarkkaX += puolet;
           kaista.scrollLeft = tarkkaX;
         }
-      } else if (alustettu) {
+            } else if (alustettu) {
         tarkkaX = kaista.scrollLeft;
       }
       requestAnimationFrame(askel);
     }
+    requestAnimationFrame(askel);
+  });
+}
+function paivitaMusa() {
+
 
 function paivitaMusa() {
   const el = document.getElementById('lista-musa');
