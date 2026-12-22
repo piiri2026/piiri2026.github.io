@@ -3435,32 +3435,6 @@ aloitaTaustaKierto();
 
 // 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
 const uudetTiedot = [
-  {
-    pvm: '2026-12-21',
-    teksti: '🎵 Uusi biisi lisätty',
-    salattu: true,
-    musaIndeksi: 6,
-    toiminto: () => avaaSivu('musa')
-  },
-  {
-    pvm: '2026-12-21',
-    teksti: '🎵 Uusi biisi lisätty',
-    salattu: true,
-    musaIndeksi: 5,
-    toiminto: () => avaaSivu('musa')
-  },
-      {
-    pvm: '2026-12-22',
-    teksti: '🌦️ Piiri-Botti osaa nyt koko Suomen sään, 5 vrk ennusteen ja kelivaroitukset',
-    salattu: false,
-    toiminto: () => { const b = document.getElementById('piiriBottiNappi'); if (b) b.click(); }
-  },
-  {
-    pvm: '2026-12-21',
-    teksti: '🎧 Lisää äänioppaita Piirin kohteille ja numerokartalle',
-    salattu: false,
-    toiminto: () => avaaSivu('kartat')
-  },
     {
     pvm: '2026-12-21',
     teksti: '🛰️ Uusi karttakuva: Piirin alueen ilmakuva ja kadut',
@@ -3484,30 +3458,29 @@ const uudetTiedot = [
   },
   {
     pvm: '2026-12-15',
-    teksti: '🤖 Uusi toiminto: Piiri-Botti – eteläpohjalainen opas',
+    teksti: '<svg viewBox="0 0 100 100" width="20" height="20" style="vertical-align:-4px;margin-right:4px" aria-hidden="true"><rect x="18" y="19" width="64" height="62" rx="26" fill="#f1f5f9"/><rect x="26" y="31" width="48" height="32" rx="13" fill="#0f172a"/><circle cx="39" cy="46" r="5" fill="#7dd3fc"/><circle cx="61" cy="46" r="5" fill="#7dd3fc"/><path d="M 41 70 Q 50 75 59 70" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/><path d="M 19 25 Q 48 -14 82 14 Q 88 19 90 25 Q 74 22 68 18 Q 48 16 21 25 Z" fill="#dc2626"/><rect x="16" y="19" width="68" height="9" rx="4.5" fill="#f8fafc"/><circle cx="90" cy="25" r="5.5" fill="#f8fafc"/></svg>Uusi toiminto: Piiri-Botti – eteläpohjalainen opas',
     salattu: false,
     toiminto: () => { const b = document.getElementById('piiriBottiNappi'); if (b) b.click(); }
   },
-
+  {
+    pvm: '2026-12-15',
+    teksti: '🎧 Uusi toiminto: Piirin alueen interaktiivinen ääniopas kartalla',
+    salattu: false,
+    toiminto: () => avaaSivu('kartat')
+  },
   {
     pvm: '2026-12-13',
     teksti: '🧠 Uusi osio: Juonnettu Piiri-visa (Alle 18 v & Yli 18 v)',
     salattu: false,
     toiminto: () => { avaaSivu('tekemista'); setTimeout(() => avaaPiiriVisa(), 80); }
   },
-
   {
     pvm: '2026-12-13',
     teksti: '🌓 Uusi toiminto: Päivä vs. Ilta -kuvavertailuliukuri',
     salattu: false,
     toiminto: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('vertailu', true); }
   },
-  {
-    pvm: '2026-12-12',
-    teksti: '🎧 Uusi toiminto: Piirin alueen interaktiivinen ääniopas kartalla',
-    salattu: false,
-    toiminto: () => avaaSivu('kartat')
-  },
+
   {
     pvm: '2026-12-11',
     teksti: '🎵 Uusi kappale: Hyvää joulua teille',
@@ -3619,8 +3592,8 @@ function haeVoimassaOlevatUudet(onSalattu) {
       return !isNaN(ms) && (nytMs - ms) <= rajaMs && (nytMs - ms) >= -86400000;
     });
 
-  const kaikki = onSalattu ? manuaaliset : [...manuaaliset, ...haeAutomaattisetJulkiset()];
-  return kaikki.sort((a, b) => b.pvm.localeCompare(a.pvm)).slice(0, 10);
+    const kaikki = onSalattu ? manuaaliset : [...manuaaliset, ...haeAutomaattisetJulkiset()];
+  return kaikki.filter(u => u.pvm !== '2026-12-11').sort((a, b) => b.pvm.localeCompare(a.pvm)).slice(0, 10);
 }
 
 function paivitaUuttaNapit() {
