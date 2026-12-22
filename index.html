@@ -1393,11 +1393,20 @@ function alustaPiiriKaruselli(el) {
       kortti.appendChild(merkki);
     });
   }
-  const onMobiili = window.innerWidth <= 900;
+    const onMobiili = window.innerWidth <= 900;
   const puolivali = (!onMobiili && kortit.length > 8) ? Math.ceil(kortit.length / 2) : kortit.length;
   const ryhmat = puolivali < kortit.length ? [kortit.slice(0, puolivali), kortit.slice(puolivali)] : [kortit];
   el.style.display = 'block';
   el.innerHTML = '';
+  const infoPalkki = document.createElement('p');
+  infoPalkki.style.cssText = 'margin:0 auto 10px;padding:7px 12px;max-width:680px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(180,155,130,.32);color:#cbd5e1;font-size:.8rem;line-height:1.4';
+  infoPalkki.innerHTML = ryhmat.length > 1
+    ? `🎞️ Kansiossa yhteensä <strong style="color:#e2c9af">${yhteensa} kuvaa</strong> (ylärivi: kuvat 1–${puolivali} · alarivi: kuvat ${puolivali + 1}–${yhteensa}) — vie hiiri päälle pysäyttääksesi tai klikkaa kuvaa isoksi`
+    : (onMobiili
+        ? `🎞️ Kansiossa <strong style="color:#e2c9af">${yhteensa} kuvaa</strong> — pyyhkäise sormella tai napauta kuvaa isoksi`
+        : `🎞️ Kansiossa <strong style="color:#e2c9af">${yhteensa} kuvaa</strong> — vie hiiri päälle pysäyttääksesi tai klikkaa kuvaa isoksi`);
+  el.appendChild(infoPalkki);
+
     ryhmat.forEach((ryhma, rIdx) => {
     const kaista = document.createElement('div');
     kaista.className = 'p11-rivi-kaista';
