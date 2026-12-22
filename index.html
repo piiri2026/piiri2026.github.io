@@ -2113,10 +2113,14 @@ function naytaTekemistaKohde(avain) {
     ${paluuJouluNappi}
     <h3 style="margin:0 0 10px;color:#b49b82;font-size:1.2rem">${k.otsikko}</h3>
     <p style="margin:0 0 12px;color:#e2e8f0;line-height:1.65;font-size:.96rem">${k.teksti}</p>
-    ${kuvaHtml}
+        ${kuvaHtml}
     ${napitHtml}
   `;
   kortti.style.display = 'block';
+  if (avain === 'verstas') {
+    const verstasRuudukko = kortti.querySelector('.kuva-ruudukko');
+    if (verstasRuudukko) alustaPiiriKaruselli(verstasRuudukko);
+  }
   kortti.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
