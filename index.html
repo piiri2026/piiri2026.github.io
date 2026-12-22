@@ -2493,8 +2493,13 @@ function vaihdaPiirintieKansio(id, pakotaAuki) {
       const aikaBtn = document.getElementById('btn-p11-aika-' + aikaAvain);
       if (aikaBtn) aikaBtn.classList.remove('nappi-toinen');
     }
-        if (aktBtn) {
+                    if (aktBtn) {
       setTimeout(() => {
+        if (id === 'vertailu') {
+          const ekaVertailu = document.querySelector('#vertailu-piirintie11 .vertailu-kortti');
+          if (ekaVertailu) ekaVertailu.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
         const sivuEl = document.getElementById('sivu-piirintie11');
         if (sivuEl) {
           const loppuY = Math.max(0, sivuEl.scrollHeight - sivuEl.clientHeight);
