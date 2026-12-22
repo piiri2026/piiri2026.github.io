@@ -1398,16 +1398,18 @@ function alustaPiiriKaruselli(el) {
   const ryhmat = puolivali < kortit.length ? [kortit.slice(0, puolivali), kortit.slice(puolivali)] : [kortit];
   el.style.display = 'block';
   el.innerHTML = '';
-  ryhmat.forEach((ryhma, rIdx) => {
+    ryhmat.forEach((ryhma, rIdx) => {
     const kaista = document.createElement('div');
     kaista.className = 'p11-rivi-kaista';
-    ryhma.forEach(k => kaista.appendChild(k));
-    ryhma.forEach(k => {
+    const kaannetty = [...ryhma].reverse();
+    kaannetty.forEach(k => {
       const kopio = k.cloneNode(true);
       kopio.setAttribute('aria-hidden', 'true');
       kaista.appendChild(kopio);
     });
+    kaannetty.forEach(k => kaista.appendChild(k));
     el.appendChild(kaista);
+
         let hiiriPaalla = false;
     let taukoAsti = Date.now() + rIdx * 1500;
     let tarkkaX = 0;
