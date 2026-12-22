@@ -3435,12 +3435,33 @@ aloitaTaustaKierto();
 
 // 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
 const uudetTiedot = [
-    {
+  {
+    pvm: '2026-12-22',
+    teksti: '🌦️ Piiri-Botti osaa nyt koko Suomen sään, 5 vrk ennusteen ja kelivaroitukset',
+    salattu: false,
+    toiminto: () => { const b = document.getElementById('piiriBottiNappi'); if (b) b.click(); }
+  },
+  {
+    pvm: '2026-12-21',
+    teksti: '🎵 Uusi biisi lisätty',
+    salattu: true,
+    musaIndeksi: 6,
+    toiminto: () => avaaSivu('musa')
+  },
+  {
+    pvm: '2026-12-21',
+    teksti: '🎵 Uusi biisi lisätty',
+    salattu: true,
+    musaIndeksi: 5,
+    toiminto: () => avaaSivu('musa')
+  },
+  {
     pvm: '2026-12-21',
     teksti: '🛰️ Uusi karttakuva: Piirin alueen ilmakuva ja kadut',
     salattu: false,
     toiminto: () => avaaYksittainenKuva('piirin alue kartta.jpg', 'Piirin alueen ilmakuva ja kadut')
   },
+
   {
     pvm: '2026-12-20',
     teksti: '🔥 Uusi toiminto: Top 5 katsotuimmat kuvat',
@@ -3592,8 +3613,8 @@ function haeVoimassaOlevatUudet(onSalattu) {
       return !isNaN(ms) && (nytMs - ms) <= rajaMs && (nytMs - ms) >= -86400000;
     });
 
-    const kaikki = onSalattu ? manuaaliset : [...manuaaliset, ...haeAutomaattisetJulkiset()];
-  return kaikki.filter(u => u.pvm !== '2026-12-11').sort((a, b) => b.pvm.localeCompare(a.pvm)).slice(0, 10);
+  const kaikki = onSalattu ? manuaaliset : [...manuaaliset, ...haeAutomaattisetJulkiset()].filter(u => u.pvm !== '2026-12-11');
+  return kaikki.sort((a, b) => b.pvm.localeCompare(a.pvm)).slice(0, 10);
 }
 
 function paivitaUuttaNapit() {
