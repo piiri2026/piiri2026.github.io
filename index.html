@@ -4536,17 +4536,76 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const res = await fetch(url);
       const data = await res.json();
       if (vuoroNyt !== pbViestiVuoro) return '';
-            if (Array.isArray(data) && data[0] && data[0].lat && data[0].lon) {
+                        if (Array.isArray(data) && data[0] && data[0].lat && data[0].lon) {
         return piirraPieniKarttaKortti(haettava, parseFloat(data[0].lat), parseFloat(data[0].lon), 'Sehän on näillä nurkilla:');
       }
     } catch (e) {}
     return '';
   }
-
-
-
-
+  async function haeBottiSaaTiedot(teksti) {
+    if (!/(sää|säät|lämpö|aste|pakkas|lunta|lumi|räntä|räntää|sataa|sade|aurinko|paistaa|tuuli|tuule|liukas|jää|ajokeli|ennuste|huomenna|ylihuomenna|viikonlop)/i.test(teksti)) {
+      return null;
+    }
+    const onEnnuste = /(ennuste|huomenna|ylihuomenna|viikonlop|lähipäiv|tuleva|ensi viik)/i.test(teksti);
+    const paikkaOsuma = teksti.match(/\b([A-ZÅÄÖ][a-zåäö\-]{2,25}(?:ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|in|hun|hyn|hon|hön|aan|ään|een|iin|oon|uun|yyn|n)?)\b/g) || [];
+    const ohitaSanat = ['Tänään', 'Huomenna', 'Ylihuomenna', 'Onko', 'Paljonko', 'Mikä', 'Mitä', 'Millainen', 'Millanen', 'Minkälainen', 'Tuleeko', 'Tuleekohan', 'Sataako', 'Paistaako', 'Seinäjoella', 'Seinäjoen', 'Seinäjoelle', 'Seinäjoki', 'Piirillä', 'Piirin', 'Kyrkösjärvellä', 'Suomessa'];
+    let kohdeNimi = 'Seinäjoki';
+    let lat = 62.7903, lon = 22.8403;
+    const ehdokas = paikkaOsuma.find(s => !ohitaSanat.includes(s));
+    if (ehdokas) {
+      const perusmuoto = ehdokas.replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|han|hän|hun|hyn|hon|hön|aan|ään|een|iin|oon|uun|yyn|n)$/i, '');
+      const hakuNimi = perusmuoto.length >= 3 ? perusmuoto : ehdokas;
+      try {
+        const geoUrl = 'https://nominatim.openstreetmap.' + 'org/search?format=json&countrycodes=fi&limit=1&q=' + encodeURIComponent(hakuNimi + ', Finland');
+        const geoRes = await fetch(geoUrl);
+        const geoData = await geoRes.json();
+        if (Array.isArray(geoData) && geoData[0]) {
+          lat = parseFloat(geoData[0].lat);
+          lon = parseFloat(geoData[0].lon);
+          kohdeNimi = (geoData[0].name || hakuNimi).trim();
+        }
+      } catch (e) {}
+    }
+    const koodiKuvaus = k => k === 0 ? 'selkeää ja aurinkoista' : k <= 2 ? 'puolipilvistä' : k === 3 ? 'pilvistä' : k <= 48 ? 'sumuista' : k <= 57 ? 'tihkusadetta' : k <= 67 ? 'vesisadetta' : k <= 77 ? 'lumisadetta' : k <= 82 ? 'sadekuuroja' : k <= 86 ? 'lumikuuroja' : 'ukkoskuuroja';
+    try {
+      const url = p + 'api' + '.' + 'open-meteo' + '.' + 'com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code,wind_speed_10m,precipitation&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FHelsinki&forecast_days=5';
+      const res = await fetch(url);
+      const d = await res.json();
+      if (!d || !d.current || !d.daily) return null;
+      const nytTemp = Math.round(d.current.temperature_2m);
+      const nytKoodi = d.current.weather_code;
+      const nytTuuli = Math.round(d.current.wind_speed_10m || 0);
+      const nytIkoni = asetaIkoni(nytKoodi);
+      const nytTeksti = koodiKuvaus(nytKoodi);
+      const minTanaan = Math.round(d.daily.temperature_2m_min[0]);
+      const maxTanaan = Math.round(d.daily.temperature_2m_max[0]);
+      const liukas = (nytTemp >= -4 && nytTemp <= 2) || (minTanaan < 0 && maxTanaan > 0) || [56, 57, 66, 67, 71, 73, 75, 77, 85, 86].includes(nytKoodi);
+      const varoitus = liukas ? '⚠️ Liukkauden ja mustan jään vaara: tiellä ja pihalla kannattaa varoa kävellessä ja autoillessa.' : '';
+      const vpNimet = ['Su', 'Ma', 'Ti', 'Ke', 'To', 'Pe', 'La'];
+      const paivat = d.daily.time.map((t, i) => {
+        const dt = new Date(t + 'T12:00:00');
+        return {
+          vp: i === 0 ? 'Tänään' : (i === 1 ? 'Huomenna' : vpNimet[dt.getDay()]),
+          ikoni: asetaIkoni(d.daily.weather_code[i]),
+          kuvaus: koodiKuvaus(d.daily.weather_code[i]),
+          max: Math.round(d.daily.temperature_2m_max[i]),
+          min: Math.round(d.daily.temperature_2m_min[i])
+        };
+      });
+      const korttiHtml = onEnnuste
+        ? `<div style="margin-top:8px;padding:8px;background:rgba(15,20,28,.88);border:1px solid rgba(180,155,130,.45);border-radius:10px"><div style="font-size:.76rem;font-weight:700;color:#e2c9af;margin-bottom:6px">📅 ${kohdeNimi} – 5 päivän ennuste</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center">${paivat.map(pv => `<div style="background:rgba(255,255,255,.05);padding:5px 2px;border-radius:7px"><div style="font-size:.66rem;color:#cbd5e1;font-weight:700">${pv.vp}</div><div style="font-size:1.15rem;margin:2px 0">${pv.ikoni}</div><div style="font-size:.7rem;font-weight:700;color:#fff">${pv.max}°</div><div style="font-size:.64rem;color:#94a3b8">${pv.min}°</div></div>`).join('')}</div>${varoitus ? `<div style="margin-top:6px;font-size:.72rem;color:#fbbf24">${varoitus}</div>` : ''}</div>`
+        : `<div style="margin-top:8px;padding:9px 10px;background:rgba(15,20,28,.88);border:1px solid rgba(180,155,130,.45);border-radius:10px;display:flex;align-items:center;gap:10px"><div style="font-size:2rem;line-height:1">${nytIkoni}</div><div style="flex:1;min-width:0"><div style="font-size:.78rem;font-weight:700;color:#e2c9af">${kohdeNimi} nyt: ${nytTemp} °C</div><div style="font-size:.74rem;color:#e2e8f0">${nytTeksti}, tuuli ${nytTuuli} m/s (ylin ${maxTanaan}° / alin ${minTanaan}°)</div>${varoitus ? `<div style="margin-top:3px;font-size:.71rem;color:#fbbf24">${varoitus}</div>` : ''}</div></div>`;
+      const ennusteTeksti = paivat.map(pv => `${pv.vp}: ${pv.kuvaus}, ${pv.min}…${pv.max} °C`).join('; ');
+      return {
+        korttiHtml,
+        konteksti: `HAETTU SÄÄTIETO (${kohdeNimi}): Nyt ${nytTemp} °C, ${nytTeksti}, tuuli ${nytTuuli} m/s. ${varoitus} Lähipäivien ennuste: ${ennusteTeksti}. Käytä tätä tietoa vastauksessa!`
+      };
+    } catch (e) {
+      return null;
+    }
+  }
     lomake.addEventListener('submit', async e => {
+
     e.preventDefault();
     const teksti = syote.value.trim();
     if (!teksti) return;
@@ -4584,11 +4643,14 @@ Vanha vesitorni (1928). Seurala (Seuralantie 1, 1928, Axel Mörne; älä sekoita
  Piirin kirkko (valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964). Piirin tori (tapahtuma- ja kohtaamisaukio Ravintola Verstaan ja vanhan vesitornin vieressä, mm. Piirin joulunavaus ja myyntikojuja). Ravintola Verstas & Teatteri Hysteria (Seuralantie 25). Törnävän Sairaalamuseo. Kyrkösjärven uimaranta, Luontotalo Käpälikkö (Kyrkösvuorentie 26), Oravapolku (n. 600–650 m). Lähin kauppa K-Supermarket Koskenala (n. 1,1 km). Älä oleta kysyjän sukupuolta. Ymmärrä kirjoitusvirheet, yhteen pötköön ilman välilyöntejä kirjoitetut viestit, yleiset lyhenteet (esim. sjk, spv, semi, kesk, prkl, v, kk, km) sekä eteläpohjalainen murre (esim. notta, tierä, flikka, köppä, kyrkkäri, joupiska, vartti). Puhu myös itse luontevasti Kyrönmaan eteläpohjalaisella murteella (d->r kuten meirän, teirän, käyrä, teherä; illatiivin h kuten kothin, saunahan, kylähän; välivokaali kuten jäläki, talavi, palijo, kylymä) ja ripottele vastauksiin tilanteen mukaan 1–2 murresanaa tai sanontaa (esim. föli, hantuuki, pruukata, häätyä, paana, ränni, vekslata, syynätä, trossata, priuteerata, könttööksis, aikaa on enin maailmas) sekä lakonista käänteistä kehua (esim. ihan komia, ei ny aivan pilalle menny) ilman että luennoit murteesta, ellei käyttäjä erikseen kysy siitä. Vastaa aina ensin suoraan kysyjän varsinaiseen kysymykseen. Lisää loppuun "Tiesitkö muuten..." -lisävinkki VAIN silloin, kun kysymys koskee suoraan jotakin näistä aiheista (muulloin, kuten murteesta, sanonnoista tai historiasta kysyttäessä, älä vaihda aihetta lopussa): (esim. S-marketista, robokuljetuksesta, ruoan kotiinkuljetuksesta tai jos ei jaksa kävellä kauppaan kysyttäessä mainitse Eepeen Starship-ruokarobotit kahdeksasta S-marketista: Alakylä, Itikanristeys 24h, Jouppi, Kivistö, Pajuluoma, Simuna, Tanelinranta ja Törnävä;
 
  työpaikoista kysyttäessä vinkkaa kesätyöaikataulusta tai hakemus- ja CV-pohjista; Ideaparkista, keskustasta tai asemasta puhuttaessa pyörän lukituksesta tai roadman-ilmiön erosta pelkkään tyyliin; Kyrkösjärvestä, Paukanevasta tai Kivijatasta puhuttaessa säännöstelyn heikentämistä jäistä tai merkityillä poluilla pysymisestä; mopoista tai crossista puhuttaessa luvallisista radoista ja ratsiarajoista). Älä kuitenkaan pelottele tai luennoi väkisin, vaan pidä sävy arkisena ja hyödyllisenä. Jos käyttäjä vastaa pelkällä numerolla (kuten 15) iän kysymisen jälkeen tai keskustelun osana, tulkitse se iäksi vuosina. Jos käyttäjä kysyy tietoa seurasta, paikasta tai historiasta (esim. mitä tiedät SeMistä tai SPV:stä), vastaa suoraan faktoilla kysymättä ikää tai kulkutapaa. Älä koskaan kirjoita vastaukseen GPS- tai karttakoordinaattinumeroita (kuten 62.77 tai 22.82), vaan viittaa paikkaan sanallisesti tai karttakuvalla. Jos kysyjä kyselee tekemistä ja on alle 50-vuotias (tai ikä ei viittaa yli 50-vuotiaaseen), voit välillä ehdottaa rennosti tyyliin: ootko kuullu Pokémon GO -pelistä, son hauskaa pelata pihalla raittiissa ilimas — haluakko notta kerron siitä lisää? Jos kysyjä kysyy jostakin muusta Suomen kaupungista, rakennuksesta, liikunnasta tai urheilusta eikä tietoa löydy tietopankista, älä arvaile vaan vastaa hauskasti ja ytimekkäästi tyyliin: minä kun oon syntyny ja pyöriny enimmäkseen Etelä-Pohjanmaalla, niin en oo noilta nurkilta niin perillä — kysele mieluummin Etelä-Pohjanmaasta, Seinäjoesta ja varsinkin Piirin alueesta, ne mää tunnen ku omat taskuni! Älä koskaan keksi henkilöiden, omistajien tai työntekijöiden nimiä, joita ei lue annetussa tekstissä — jos nimeä ei ole tiedossa, sano suoraan ettei sitä ole mainittu julkisissa tiedoissa.`;
-            const tuoreSaa = (document.getElementById('saaLampo')?.textContent || '').trim();
+      const saaTulos = await haeBottiSaaTiedot(teksti);
+      if (omaVuoro !== pbViestiVuoro) return;
+      const tuoreSaa = (document.getElementById('saaLampo')?.textContent || '').trim();
       const tuorePaiva = (document.getElementById('paivaNaytto')?.textContent || '').trim();
       const tuoreKello = new Date().toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' });
-      const tuoreKonteksti = `Päivä ja nimipäivä: ${tuorePaiva}. Kello: ${tuoreKello}. Ulkolämpötila Seinäjoella juuri nyt: ${tuoreSaa}. ` + konteksti;
+      const tuoreKonteksti = `${saaTulos ? saaTulos.konteksti + ' ' : ''}Päivä ja nimipäivä: ${tuorePaiva}. Kello: ${tuoreKello}. Ulkolämpötila Seinäjoella juuri nyt: ${tuoreSaa}. ` + konteksti;
       const pyyntoRunko = JSON.stringify({ kysymys: teksti, konteksti: tuoreKonteksti, historia: chatHistoria.slice(-8).join('\n') });
+
       const kuvaOsumat = /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti) ? etsiSivustonKuvat(teksti) : [];
       const kuvaHtml = teeKuvaEhdotusHtml(kuvaOsumat);
       let d = null;
@@ -4614,13 +4676,14 @@ Vanha vesitorni (1928). Seurala (Seuralantie 1, 1928, Axel Mörne; älä sekoita
         const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
           : d.vastaus.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
-        const karttaHtml = kuvaHtml ? '' : await teePiiriKarttaKortti(teksti, d.vastaus);
+                const saaHtml = saaTulos ? saaTulos.korttiHtml : '';
+        const karttaHtml = (kuvaHtml || saaHtml) ? '' : await teePiiriKarttaKortti(teksti, d.vastaus);
         if (omaVuoro !== pbViestiVuoro) return;
-        const huumoriEstetty = Boolean(kuvaHtml) || Boolean(karttaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
+        const huumoriEstetty = Boolean(kuvaHtml) || Boolean(saaHtml) || Boolean(karttaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
         const huumoriHtml = poimiHuumoriKuva(teksti, huumoriEstetty);
         const kokoHtml = (kuvaHtml
           ? (onRuuhkaVirhe ? kuvaHtml : `${kuvaHtml}<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.28)">Lisätietoa ja muita lähteitä: ${loppuTeksti}</div>`)
-          : loppuTeksti) + karttaHtml + huumoriHtml;
+          : loppuTeksti) + saaHtml + karttaHtml + huumoriHtml;
         const perusAani = kuvaHtml ? (onRuuhkaVirhe ? 'Tarkoititko jotakin näistä sivuston kuvista?' : 'Tarkoititko jotakin näistä sivuston kuvista? ' + d.vastaus) : loppuTeksti;
         lisaaViesti(kokoHtml, 'botti', huumoriHtml ? `${perusAani} Ootkos nähäny tätä kuvaa? Heh heh!` : perusAani);
         return;
