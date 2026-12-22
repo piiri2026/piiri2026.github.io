@@ -1437,7 +1437,7 @@ function alustaPiiriKaruselli(el) {
           if (tarkkaX <= 0) tarkkaX += puolet;
           kaista.scrollLeft = tarkkaX;
         }
-            } else if (alustettu) {
+      } else if (alustettu) {
         tarkkaX = kaista.scrollLeft;
       }
       requestAnimationFrame(askel);
@@ -1447,8 +1447,6 @@ function alustaPiiriKaruselli(el) {
 }
 function paivitaMusa() {
 
-
-function paivitaMusa() {
   const el = document.getElementById('lista-musa');
   if (!el || !galleriat.musa) return;
   el.innerHTML = galleriat.musa.map((x, idx) => `
