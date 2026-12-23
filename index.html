@@ -470,27 +470,30 @@ img[loading="lazy"]{aspect-ratio:16/9}
             <div id="tabSisaltoKohteet" style="margin-top:12px">
         <div id="piiri-kohdelista" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px"></div>
       </div>
-            <div id="tabSisaltoKierros" style="display:none;margin-top:12px;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(180,155,130,0.4);text-align:left">
+                  <div id="tabSisaltoKierros" style="display:none;margin-top:12px;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(180,155,130,0.4);text-align:left">
         <p style="margin:0 0 10px;color:#cbd5e1;font-size:0.86rem;line-height:1.45">
           <strong>Opastettu rengaskierros (9 pysäkkiä):</strong> Kierros alkaa lähimmältä kohteelta, neuvoo käännös käännökseltä seuraavalle pisteelle, soittaa kohteiden esittelyt sekä palauttaa lopuksi lähtöpisteeseen.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
           <button type="button" id="kierrosAloitaNappi" class="nappi" style="flex:1;padding:10px 12px;font-size:0.84rem" onclick="aloitaPiiriKierros()">▶ Aloita reittiopastus</button>
-          <button type="button" id="kierrosKokoNappi" class="nappi nappi-toinen" style="display:none;padding:10px 12px;font-size:0.82rem" onclick="avaaKierrosKokoRuutu(true)">⛶ Koko näyttö</button>
-          <button type="button" id="kierrosSeuraavaNappi" class="nappi nappi-toinen" style="display:none;padding:10px 12px;font-size:0.82rem" onclick="simuloiSeuraavaPysakki()">⏭️ Seuraava (testi)</button>
+          <button type="button" id="kierrosKokoNappi" class="nappi nappi-toinen" style="padding:10px 12px;font-size:0.82rem" onclick="avaaKierrosKokoRuutu(true)">⛶ Koko näyttö</button>
+          <button type="button" id="kierrosLokiNappi" class="nappi nappi-toinen" style="padding:10px 12px;font-size:0.82rem" onclick="kopioiKierrosLoki()">📋 Testiloki</button>
         </div>
         <div id="kierrosTila" style="display:none;padding:10px 12px;margin-bottom:10px;border-radius:8px;background:rgba(15,20,28,0.88);border:1px solid #b49b82;color:#e2c9af;font-size:0.85rem;line-height:1.45"></div>
         <div id="kierrosPysakkiLista" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
       <div id="kierrosKokoRuutuPalkki">
         <div style="pointer-events:auto;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;background:rgba(15,20,28,0.92);border:1px solid #b49b82;border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,0.65)">
-          <div id="kierrosKokoRuutuTila" style="color:#e2c9af;font-size:0.86rem;line-height:1.4;font-weight:600">🔊 Piirin reittiopastus käynnissä</div>
+          <div style="flex:1;min-width:0">
+            <div id="kierrosKokoRuutuTila" style="color:#e2c9af;font-size:0.86rem;line-height:1.4;font-weight:600">🚶 Piirin kävelykierros (9 pysäkkiä)</div>
+            <div id="kierrosGpsMittari" style="margin-top:4px;color:#7dd3fc;font-size:0.78rem;font-weight:700">Paina keskeltä Aloita reittiopastus</div>
+          </div>
           <button type="button" onclick="avaaKierrosKokoRuutu(false)" aria-label="Pienennä kartta" style="flex-shrink:0;background:rgba(255,255,255,0.1);border:1px solid rgba(180,155,130,0.55);color:#fff;border-radius:8px;padding:5px 10px;font-size:1rem;font-weight:700;cursor:pointer;line-height:1">✕</button>
         </div>
-        <div style="pointer-events:auto;display:flex;gap:8px;background:rgba(15,20,28,0.92);border:1px solid rgba(180,155,130,0.5);border-radius:12px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,0.65)">
-          <button type="button" class="nappi" style="flex:1;padding:10px 12px;font-size:0.84rem" onclick="lopetaPiiriKierros()">⏹️ Lopeta reittiopastus</button>
-          <button type="button" class="nappi nappi-toinen" style="padding:10px 12px;font-size:0.82rem" onclick="simuloiSeuraavaPysakki()">⏭️ Seuraava (testi)</button>
+        <div id="kierrosKeskiNappiWrap" style="margin:auto;pointer-events:auto">
+          <button type="button" class="nappi" style="padding:15px 24px;font-size:1rem;box-shadow:0 10px 30px rgba(0,0,0,0.85);border:2px solid #fff" onclick="aloitaPiiriKierros()">▶ Aloita reittiopastus</button>
         </div>
+        <div style="height:1px"></div>
       </div>
 
 
@@ -3426,16 +3429,17 @@ function avaaKavelyreitti(kohdeNimi, kohdeKoord) {
   }
 }
 const piiriKierrosPysakit = [
-  { nimi: 'Piirintie 11', lat: 62.771398, lon: 22.826077, audio: 'opas_piirintie11.m4a', kuvaKehotus: 'Otappa tästä Piirintie yksitoista -kotikorttelista tai pihapiiristä kuva kännykälläsi!' },
-  { nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986, audio: 'opas_kallio.m4a', kuvaKehotus: 'Otappa muistoksi kuva Palvelukoti Kalliosta ja vehreästä puistomaisemasta!' },
-  { nimi: 'Piirin kirkko', lat: 62.769111, lon: 22.827427, audio: 'opas_kirkko.m4a', kuvaKehotus: 'Otappa tästä tunnelmallisesta Piirin kirkosta hieno kuva kännykälläsi!' },
-  { nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992, audio: 'opas_vesitorni.m4a', kuvaKehotus: 'Otappa tästä vanhasta punatiilisestä vesitornista hieno kuva kännykälläsi!' },
-  { nimi: 'Törnävän Sairaalamuseo', lat: 62.768778, lon: 22.831166, audio: 'opas_sairaalamuseo.m4a', kuvaKehotus: 'Otappa kuva Sairaalamuseon historiallisesta rakennuksesta!' },
-  { nimi: 'Seurala', lat: 62.769192, lon: 22.833674, audio: 'opas_seurala.m4a', kuvaKehotus: 'Otappa tästä Axel Mörnen suunnittelemasta Seuralasta hieno kuva kännykälläsi!' },
-  { nimi: 'TB-talo', lat: 62.770808, lon: 22.830325, audio: 'opas_tb.m4a', kuvaKehotus: 'Otappa kuva TB-rakennuksesta, jonka edustalla julistetaan Piirin joulurauha!' },
-  { nimi: 'Piirin tori & tuleva Paviljonki', lat: 62.771182, lon: 22.828832, audio: 'opas_tori.m4a', kuvaKehotus: 'Otappa kuva Piirin torin aukiosta ja tulevan Paviljongin maisemasta!' },
-  { nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771247, lon: 22.829219, audio: 'opas_verstas.m4a', kuvaKehotus: 'Otappa vielä kuva Ravintola Verstaasta ja Teatteri Hysteriasta!' }
+  { nimi: 'Piirintie 11', lat: 62.771398, lon: 22.826077, sade: 20, audio: 'opas_piirintie11.m4a', kuvaKehotus: 'Otappa tästä Piirintie yksitoista -kotikorttelista tai pihapiiristä kuva kännykälläsi!' },
+  { nimi: 'Palvelukoti Kallio', lat: 62.770754, lon: 22.826986, sade: 20, audio: 'opas_kallio.m4a', kuvaKehotus: 'Otappa muistoksi kuva Palvelukoti Kalliosta ja vehreästä puistomaisemasta!' },
+  { nimi: 'Piirin kirkko', lat: 62.769111, lon: 22.827427, sade: 20, audio: 'opas_kirkko.m4a', kuvaKehotus: 'Otappa tästä tunnelmallisesta Piirin kirkosta hieno kuva kännykälläsi!' },
+  { nimi: 'Vanha vesitorni (1928)', lat: 62.770193, lon: 22.828992, sade: 20, audio: 'opas_vesitorni.m4a', kuvaKehotus: 'Otappa tästä vanhasta punatiilisestä vesitornista hieno kuva kännykälläsi!' },
+  { nimi: 'Törnävän Sairaalamuseo', lat: 62.768778, lon: 22.831166, sade: 20, audio: 'opas_sairaalamuseo.m4a', kuvaKehotus: 'Otappa kuva Sairaalamuseon historiallisesta rakennuksesta!' },
+  { nimi: 'Seurala', lat: 62.769192, lon: 22.833674, sade: 20, audio: 'opas_seurala.m4a', kuvaKehotus: 'Otappa tästä Axel Mörnen suunnittelemasta Seuralasta hieno kuva kännykälläsi!' },
+  { nimi: 'TB-talo', lat: 62.770808, lon: 22.830325, sade: 18, audio: 'opas_tb.m4a', kuvaKehotus: 'Otappa kuva TB-rakennuksesta, jonka edustalla julistetaan Piirin joulurauha!' },
+  { nimi: 'Piirin tori & tuleva Paviljonki', lat: 62.771182, lon: 22.828832, sade: 14, audio: 'opas_tori.m4a', kuvaKehotus: 'Otappa kuva Piirin torin aukiosta ja tulevan Paviljongin maisemasta!' },
+  { nimi: 'Ravintola Verstas & Teatteri Hysteria', lat: 62.771247, lon: 22.829219, sade: 14, audio: 'opas_verstas.m4a', kuvaKehotus: 'Otappa vielä kuva Ravintola Verstaasta ja Teatteri Hysteriasta!' }
 ];
+
 let kierrosAktiivinen = false, kierrosWatchId = null, kierrosWakeLock = null;
 let kierrosJarjestys = [], kierrosVaiheIdx = 0, kierrosSaapunut = false;
 let kierrosAskeleet = [], kierrosAskelIdx = 0, kierrosMinEtaisyys = Infinity;
@@ -3446,15 +3450,36 @@ function kierrosEtisyysM(lat1, lon1, lat2, lon2) {
   const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLon / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
+let kierrosEsittelyKesken = false;
+let kierrosTestiLoki = [];
+function kirjaaKierrosLoki(viesti) {
+  const kello = new Date().toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  kierrosTestiLoki.push(`[${kello}] ${viesti}`);
+  try { localStorage.setItem('piiri_kierros_loki', JSON.stringify(kierrosTestiLoki)); } catch (e) {}
+}
+window.kopioiKierrosLoki = async function() {
+  let rivit = kierrosTestiLoki;
+  if (!rivit.length) {
+    try { rivit = JSON.parse(localStorage.getItem('piiri_kierros_loki') || '[]'); } catch (e) {}
+  }
+  const teksti = rivit.length ? rivit.join('\n') : 'Ei vielä tallennettua kierroslokia.';
+  try {
+    await navigator.clipboard.writeText(teksti);
+    alert('Testiloki kopioitu leikepöydälle!\n\n' + teksti);
+  } catch (e) {
+    prompt('Kopioi testiloki tästä:', teksti);
+  }
+};
 window.avaaKierrosKokoRuutu = function(paalla) {
   const karttaEl = document.getElementById('piiri-oma-kartta');
   const palkkiEl = document.getElementById('kierrosKokoRuutuPalkki');
-  const kokoBtn = document.getElementById('kierrosKokoNappi');
+  const keskiWrap = document.getElementById('kierrosKeskiNappiWrap');
   if (karttaEl) karttaEl.classList.toggle('kierros-kokonaytto', Boolean(paalla));
   if (palkkiEl) palkkiEl.classList.toggle('aktiivinen', Boolean(paalla));
-  if (kokoBtn) kokoBtn.style.display = (!paalla && kierrosAktiivinen) ? 'inline-block' : 'none';
+  if (keskiWrap) keskiWrap.style.display = kierrosAktiivinen ? 'none' : 'block';
   if (piiriKartta) setTimeout(() => piiriKartta.invalidateSize(), 80);
 };
+
 function kierrosPuhu(teksti, valmisCb) {
   const tila = document.getElementById('kierrosTila');
   const kokoTila = document.getElementById('kierrosKokoRuutuTila');
@@ -3524,6 +3549,7 @@ async function haeOsrmEtappi(mista, mihin) {
 }
 async function alustaPiiriKierrosNakyma() {
   if (!piiriKartta || typeof L === 'undefined') return;
+  avaaKierrosKokoRuutu(true);
   if (window.piiriKohteetLayer) piiriKartta.removeLayer(window.piiriKohteetLayer);
   if (window.lahipalvelutLayer) piiriKartta.removeLayer(window.lahipalvelutLayer);
   if (window.piiriKierrosLayer) piiriKartta.removeLayer(window.piiriKierrosLayer);
@@ -3586,12 +3612,15 @@ async function valmisteleSeuraavaEtappi() {
   const ekaOhje = kierrosAskeleet[0] ? suomennaKaannos(kierrosAskeleet[0]) + ` kohti kohdetta ${seur.nimi}.` : `Suuntaa kohti kohdetta ${seur.nimi}.`;
   kierrosPuhu(ekaOhje);
 }
-function kasittelePysakkiSaapuminen() {
+function kasittelePysakkiSaapuminen(etaisyysM, tarkkuusM) {
   if (!kierrosAktiivinen || kierrosSaapunut) return;
   kierrosSaapunut = true;
+  kierrosEsittelyKesken = true;
   const kohde = kierrosJarjestys[kierrosVaiheIdx];
-  if (piiriKartta) piiriKartta.setView([kohde.lat, kohde.lon], 17);
+  kirjaaKierrosLoki(`Saavuttiin: ${kohde.nimi} (etäisyys ${etaisyysM ?? '?'} m, GPS ±${tarkkuusM ?? '?'} m)`);
+  if (piiriKartta) piiriKartta.setView(L.latLng(kohde.lat, kohde.lon), 17);
   if (kierrosVaiheIdx === kierrosJarjestys.length - 1) {
+    kierrosEsittelyKesken = false;
     kierrosPuhu('Olet nyt kiertänyt koko reitin lävitse, eikö ollut ihan hauska reitti!', () => lopetaPiiriKierros());
     return;
   }
@@ -3604,6 +3633,7 @@ function kasittelePysakkiSaapuminen() {
           if (!kierrosAktiivinen) return;
           const seur = kierrosJarjestys[kierrosVaiheIdx + 1];
           kierrosPuhu(`Onko kuva otettuna? Jatketaan matkaa kohti seuraavaa pistettä, eli ${seur.nimi}.`, () => {
+            kierrosEsittelyKesken = false;
             valmisteleSeuraavaEtappi();
           });
         }, 5500);
@@ -3611,11 +3641,12 @@ function kasittelePysakkiSaapuminen() {
       });
     });
   };
-    if (aloitusLisa) kierrosPuhu(aloitusLisa, jatkaKierrosta);
+  if (aloitusLisa) kierrosPuhu(aloitusLisa, jatkaKierrosta);
   else jatkaKierrosta();
 }
-function paivitaKierrosSijainti(lat, lon) {
+function paivitaKierrosSijainti(lat, lon, tarkkuus) {
   if (!kierrosAktiivinen) return;
+  const acc = Math.round(tarkkuus || 0);
   if (piiriKartta && typeof L !== 'undefined') {
     if (!kierrosOmaMarkkeri) {
       kierrosOmaMarkkeri = L.circleMarker(L.latLng(lat, lon), { radius: 9, fillColor: '#3b82f6', color: '#fff', weight: 3, fillOpacity: 1 }).addTo(piiriKartta);
@@ -3626,17 +3657,22 @@ function paivitaKierrosSijainti(lat, lon) {
   }
   const kohde = kierrosJarjestys[kierrosVaiheIdx];
   const seur = kierrosJarjestys[kierrosVaiheIdx + 1];
+  const mittariEl = document.getElementById('kierrosGpsMittari');
   if (!kierrosSaapunut) {
-    if (kierrosEtisyysM(lat, lon, kohde.lat, kohde.lon) <= 26) kasittelePysakkiSaapuminen();
+    const d0 = Math.round(kierrosEtisyysM(lat, lon, kohde.lat, kohde.lon));
+    if (mittariEl) mittariEl.textContent = `📍 Lähtöpiste (${kohde.nimi}): ${d0} m · GPS ±${acc} m`;
+    if (d0 <= (kohde.sade || 20)) kasittelePysakkiSaapuminen(d0, acc);
     return;
   }
   if (!seur) return;
-  const matkaSeur = kierrosEtisyysM(lat, lon, seur.lat, seur.lon);
-  if (matkaSeur <= 26) {
+  const matkaSeur = Math.round(kierrosEtisyysM(lat, lon, seur.lat, seur.lon));
+  if (mittariEl) mittariEl.textContent = `📍 Seuraavaan (${seur.nimi}): ${matkaSeur} m · GPS ±${acc} m`;
+  if (!kierrosEsittelyKesken && matkaSeur <= (seur.sade || 20)) {
     kierrosVaiheIdx++;
-    kasittelePysakkiSaapuminen();
+    kasittelePysakkiSaapuminen(matkaSeur, acc);
     return;
   }
+
   if (matkaSeur < kierrosMinEtaisyys) kierrosMinEtaisyys = matkaSeur;
   if (matkaSeur - kierrosMinEtaisyys > 22 && Date.now() - kierrosViimeVaroitus > 25000) {
     kierrosViimeVaroitus = Date.now();
