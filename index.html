@@ -413,8 +413,8 @@ img[loading="lazy"]{aspect-ratio:16/9}
       <button type="button" class="nappi nappi-toinen" style="padding:10px 14px;font-size:.82rem" onclick="avaaSivu('kartat')">🗺️ Alueen kartta</button>
       <button type="button" class="nappi nappi-toinen" style="padding:10px 14px;font-size:.82rem" onclick="avaaSivu('piirintie11')">📷 Piirin alue -kuvat</button>
     </div>
-    <div style="margin-top:4px">
-      <button type="button" id="pwaAsennaNappi" class="nappi nappi-toinen" onclick="naytaSovellusAsennusOhje()" style="padding:8px 14px;font-size:.78rem">📲 Tallenna sovelluksena puhelimeen</button>
+        <div id="pwaAsennaWrap" style="display:none;margin-top:4px">
+      <button type="button" id="pwaAsennaNappi" class="nappi nappi-toinen" onclick="asennaPwaSuoraan()" style="padding:8px 14px;font-size:.78rem">📲 Tallenna sovelluksena</button>
     </div>
   </div>
  
@@ -3942,29 +3942,23 @@ let pwaAsennusPrompt = null;
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   pwaAsennusPrompt = e;
+  const wrap = document.getElementById('pwaAsennaWrap');
+  if (wrap) wrap.style.display = 'block';
 });
-window.naytaSovellusAsennusOhje = async function() {
-  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-    alert('Piiri on jo tallennettu sovelluksena aloitusnäytöllesi!');
-    return;
-  }
-  if (pwaAsennusPrompt) {
-    pwaAsennusPrompt.prompt();
-    await pwaAsennusPrompt.userChoice;
-    pwaAsennusPrompt = null;
-    return;
-  }
-  const ua = navigator.userAgent || '';
-  const onIphone = /iPhone|iPad|iPod/i.test(ua);
-  const onAndroid = /Android/i.test(ua);
-  if (onIphone) {
-    alert('Tallenna Piiri sovelluksena iPhoneen (Safari):\n\n1. Napauta Safarin alareunasta Jaa-kuvaketta (neliö ja nuoli ylös ⬆️).\n2. Selaa alaspäin ja valitse "Lisää Koti-valikkoon".\n3. Napauta oikeasta yläkulmasta "Lisää".');
-  } else if (onAndroid) {
-    alert('Tallenna Piiri sovelluksena Androidiin (Chrome):\n\n1. Avaa sivu Chrome-selaimessa (jos avasit linkin WhatsAppista tai Facebookista, valitse ensin "Avaa selaimessa").\n2. Napauta oikean yläkulman kolmea pistettä (⋮).\n3. Valitse "Lisää aloitusnäyttöön" tai "Asenna sovellus".');
-  } else {
-    alert('Voit tallentaa Piirin sovellukseksi selaimen osoiterivin oikean reunan asennuskuvakkeesta tai valikosta "Asenna Piiri".');
-  }
+window.addEventListener('appinstalled', () => {
+  pwaAsennusPrompt = null;
+  const wrap = document.getElementById('pwaAsennaWrap');
+  if (wrap) wrap.style.display = 'none';
+});
+window.asennaPwaSuoraan = async function() {
+  if (!pwaAsennusPrompt) return;
+  pwaAsennusPrompt.prompt();
+  await pwaAsennusPrompt.userChoice;
+  pwaAsennusPrompt = null;
+  const wrap = document.getElementById('pwaAsennaWrap');
+  if (wrap) wrap.style.display = 'none';
 };
+
 const nyt = new Date();
 const vp = ['sunnuntai',
 'maanantai','tiistai','keskiviikko','torstai','perjantai','lauantai'][nyt.getDay()];
