@@ -3579,13 +3579,19 @@ function suomennaKaannos(step) {
   return `Kävele noin ${dist} metriä ja ${suunta}`;
 }
 async function haeOsrmEtappi(mista, mihin) {
-  if (Array.isArray(mista.valipisteet) && mista.valipisteet.length) {
+    if (Array.isArray(mista.valipisteet) && mista.valipisteet.length) {
     const pisteet = [[mista.lat, mista.lon], ...mista.valipisteet.map(v => [v.lat, v.lon]), [mihin.lat, mihin.lon]];
-    const askeleet = [
-      { distance: 35, maneuver: { modifier: 'left', location: [mista.valipisteet[0].lon, mista.valipisteet[0].lat] } },
-      { distance: 90, maneuver: { modifier: 'right', location: [mista.valipisteet[2].lon, mista.valipisteet[2].lat] } },
-      { distance: 80, maneuver: { modifier: 'left', location: [mista.valipisteet[4].lon, mista.valipisteet[4].lat] } }
-    ];
+    const vp = mista.valipisteet;
+    const askeleet = vp.length >= 5
+      ? [
+          { distance: 35, maneuver: { modifier: 'left', location: [vp[0].lon, vp[0].lat] } },
+          { distance: 90, maneuver: { modifier: 'right', location: [vp[2].lon, vp[2].lat] } },
+          { distance: 80, maneuver: { modifier: 'left', location: [vp[4].lon, vp[4].lat] } }
+        ]
+      : [
+          { distance: 25, maneuver: { modifier: 'left', location: [vp[0].lon, vp[0].lat] } },
+          { distance: 40, maneuver: { modifier: 'right', location: [vp[vp.length - 1].lon, vp[vp.length - 1].lat] } }
+        ];
     return { pisteet, askeleet };
   }
   try {
