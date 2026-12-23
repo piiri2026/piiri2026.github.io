@@ -3720,13 +3720,14 @@ function paivitaKierrosSijainti(lat, lon, tarkkuus) {
   }
 
   const mittariEl = document.getElementById('kierrosGpsMittari');
-  if (!kierrosSaapunut) {
+    if (!kierrosSaapunut) {
     const kp = kohdePolkuKoord(kohde);
     const d0 = Math.round(kierrosEtisyysM(lat, lon, kp.lat, kp.lon));
     if (mittariEl) mittariEl.textContent = `📍 Lähtöpiste (${kohde.nimi}): ${d0} m · GPS ±${acc} m`;
-    if (d0 <= (kohde.sade || 24)) kasittelePysakkiSaapuminen(d0, acc);
+    if (!kierrosEsittelyKesken && d0 <= (kohde.sade || 24)) kasittelePysakkiSaapuminen(d0, acc);
     return;
   }
+
   if (!seur) return;
   const sp = kohdePolkuKoord(seur);
   const matkaSeur = Math.round(kierrosEtisyysM(lat, lon, sp.lat, sp.lon));
@@ -3787,8 +3788,9 @@ window.aloitaPiiriKierros = async function() {
     alert('Selaimesi tai laitteesi ei tue GPS-paikannusta.');
     return;
   }
-  kierrosAktiivinen = true;
+    kierrosAktiivinen = true;
   window.kierrosAktiivinen = true;
+  kierrosEsittelyKesken = true;
   kierrosKaydyt.clear();
   kierrosTestiLoki = [];
   avaaKierrosKokoRuutu(true);
@@ -3798,6 +3800,7 @@ window.aloitaPiiriKierros = async function() {
   let odottavaAloitus = null;
   kierrosPuhu('Tervetuloa Piirin opastetulle reitille!', () => {
     aloitusPuheValmis = true;
+    kierrosEsittelyKesken = false;
     if (odottavaAloitus) odottavaAloitus();
   });
   if ('wakeLock' in navigator) {
