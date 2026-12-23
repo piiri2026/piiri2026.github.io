@@ -3565,7 +3565,27 @@ async function haeOsrmEtappi(mista, mihin) {
 async function alustaPiiriKierrosNakyma() {
   if (!piiriKartta || typeof L === 'undefined') return;
   avaaKierrosKokoRuutu(true);
+  const mittariEl = document.getElementById('kierrosGpsMittari');
+  if (navigator.geolocation) {
+    if (mittariEl && !kierrosAktiivinen) mittariEl.textContent = '📍 Tarkistetaan GPS-sijaintia...';
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+        if (!kierrosOmaMarkkeri) {
+          kierrosOmaMarkkeri = L.circleMarker(L.latLng(lat, lon), { radius: 9, fillColor: '#3b82f6', color: '#fff', weight: 3, fillOpacity: 1 }).addTo(piiriKartta);
+        } else {
+          kierrosOmaMarkkeri.setLatLng(L.latLng(lat, lon));
+        }
+        if (mittariEl && !kierrosAktiivinen) mittariEl.textContent = `📍 GPS valmiina (±${Math.round(accuracy || 0)} m) · Paina Aloita reittiopastus`;
+      },
+      () => {
+        if (mittariEl && !kierrosAktiivinen) mittariEl.textContent = '⚠️ Sijainti (GPS) ei ole päällä — laita puhelimen GPS päälle';
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  }
   if (window.piiriKohteetLayer) piiriKartta.removeLayer(window.piiriKohteetLayer);
+
   if (window.lahipalvelutLayer) piiriKartta.removeLayer(window.lahipalvelutLayer);
   if (window.piiriKierrosLayer) piiriKartta.removeLayer(window.piiriKierrosLayer);
   window.piiriKierrosLayer = L.layerGroup().addTo(piiriKartta);
@@ -3734,30 +3754,41 @@ window.aloitaPiiriKierros = async function() {
     kierrosSaapunut = false;
     kasittelePysakkiSaapuminen();
   };
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(
-      pos => {
-        const { latitude: lat, longitude: lon } = pos.coords;
-        let lahinIdx = 0, paras = Infinity;
-        piiriKierrosPysakit.forEach((p, i) => {
-          const d = kierrosEtisyysM(lat, lon, p.lat, p.lon);
-          if (d < paras) { paras = d; lahinIdx = i; }
-        });
-        kaynnistaJarjestyksella(lahinIdx);
-        kierrosWatchId = navigator.geolocation.watchPosition(
-          p2 => paivitaKierrosSijainti(p2.coords.latitude, p2.coords.longitude),
-          () => {},
-          { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
-        );
-      },
-      () => kaynnistaJarjestyksella(0),
-      { enableHighAccuracy: true, timeout: 6000 }
-    );
-  } else {
-    kaynnistaJarjestyksella(0);
+    if (!navigator.geolocation) {
+    lopetaPiiriKierros();
+    alert('Selaimesi tai laitteesi ei tue GPS-paikannusta.');
+    return;
   }
+  const mittariEl = document.getElementById('kierrosGpsMittari');
+  if (mittariEl) mittariEl.textContent = '📍 Haetaan GPS-sijaintia...';
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      if (!kierrosAktiivinen) return;
+      const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+      let lahinIdx = 0, paras = Infinity;
+      piiriKierrosPysakit.forEach((p, i) => {
+        const d = kierrosEtisyysM(lat, lon, p.lat, p.lon);
+        if (d < paras) { paras = d; lahinIdx = i; }
+      });
+      kaynnistaJarjestyksella(lahinIdx);
+      paivitaKierrosSijainti(lat, lon, accuracy);
+      kierrosWatchId = navigator.geolocation.watchPosition(
+        p2 => paivitaKierrosSijainti(p2.coords.latitude, p2.coords.longitude, p2.coords.accuracy),
+        () => {
+          if (mittariEl) mittariEl.textContent = '⚠️ GPS-signaali katkesi — tarkista puhelimen sijainti';
+        },
+        { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
+      );
+    },
+    () => {
+      lopetaPiiriKierros();
+      avaaKierrosKokoRuutu(true);
+      if (mittariEl) mittariEl.textContent = '⚠️ Laita puhelimen sijainti (GPS) päälle ja salli paikannus';
+      alert('Reittiopastus tarvitsee GPS-sijainnin. Laita puhelimen sijainti päälle, salli selaimen paikannus ja paina Aloita reittiopastus uudelleen.');
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
 };
-
 
 const nyt = new Date();
 const vp = ['sunnuntai','maanantai','tiistai','keskiviikko','torstai','perjantai','lauantai'][nyt.getDay()];
