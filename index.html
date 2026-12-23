@@ -340,8 +340,8 @@ img[loading="lazy"]{aspect-ratio:16/9}
 @media(min-width:901px){
   .p11-rivi-kaista .kuva-kortti{flex:0 0 calc((100% - 28px)/3)}
 }
-#piiri-oma-kartta.kierros-kokonaytto{position:fixed !important;inset:0 !important;width:100vw !important;height:100dvh !important;max-height:100dvh !important;border-radius:0 !important;border:none !important;z-index:2200 !important;margin:0 !important}
-#kierrosKokoRuutuPalkki{display:none;position:fixed;inset:0;z-index:2210;pointer-events:none;flex-direction:column;justify-content:space-between;padding:12px}
+#piiri-oma-kartta.kierros-kokonaytto{position:fixed !important;inset:0 !important;width:100vw !important;height:100dvh !important;max-height:100dvh !important;border-radius:0 !important;border:none !important;z-index:2600 !important;margin:0 !important}
+#kierrosKokoRuutuPalkki{display:none;position:fixed;inset:0;z-index:2610;pointer-events:none;flex-direction:column;justify-content:space-between;padding:12px}
 #kierrosKokoRuutuPalkki.aktiivinen{display:flex}
 </style>
 
@@ -3470,12 +3470,27 @@ window.kopioiKierrosLoki = async function() {
     prompt('Kopioi testiloki tästä:', teksti);
   }
 };
+let kierrosKarttaAnkkuri = null;
 window.avaaKierrosKokoRuutu = function(paalla) {
   const karttaEl = document.getElementById('piiri-oma-kartta');
   const palkkiEl = document.getElementById('kierrosKokoRuutuPalkki');
   const keskiWrap = document.getElementById('kierrosKeskiNappiWrap');
-  if (karttaEl) karttaEl.classList.toggle('kierros-kokonaytto', Boolean(paalla));
-  if (palkkiEl) palkkiEl.classList.toggle('aktiivinen', Boolean(paalla));
+  if (karttaEl && palkkiEl) {
+    if (paalla) {
+      if (!kierrosKarttaAnkkuri) {
+        kierrosKarttaAnkkuri = document.createElement('div');
+        kierrosKarttaAnkkuri.style.display = 'none';
+        karttaEl.parentNode.insertBefore(kierrosKarttaAnkkuri, karttaEl);
+      }
+      document.body.appendChild(karttaEl);
+      document.body.appendChild(palkkiEl);
+    } else if (kierrosKarttaAnkkuri && kierrosKarttaAnkkuri.parentNode) {
+      kierrosKarttaAnkkuri.parentNode.insertBefore(karttaEl, kierrosKarttaAnkkuri);
+      kierrosKarttaAnkkuri.parentNode.insertBefore(palkkiEl, kierrosKarttaAnkkuri);
+    }
+    karttaEl.classList.toggle('kierros-kokonaytto', Boolean(paalla));
+    palkkiEl.classList.toggle('aktiivinen', Boolean(paalla));
+  }
   if (keskiWrap) keskiWrap.style.display = kierrosAktiivinen ? 'none' : 'block';
   if (piiriKartta) setTimeout(() => piiriKartta.invalidateSize(), 80);
 };
