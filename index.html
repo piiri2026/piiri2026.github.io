@@ -409,13 +409,15 @@ img[loading="lazy"]{aspect-ratio:16/9}
     <h1>Seinäjoen Piiri</h1>
     <p class="alaotsikko-hero">Valokuvia ja karttoja historialliselta Piirin alueelta</p>
     <p class="esittely" style="margin-bottom:20px">Vehreä Piirin kaupunginosa (ent. Törnävän sairaala-alue) Seinäjoella. Tutustu alueen interaktiiviseen karttaan sekä kuviin historiallisista rakennuksista ja Piirintie 11 -kotikorttelista.</p>
-        <div class="etusivu-napit" style="gap:10px;margin-bottom:10px">
+                <div class="etusivu-napit" style="gap:10px;margin-bottom:10px">
       <button type="button" class="nappi nappi-toinen" style="padding:10px 14px;font-size:.82rem" onclick="avaaSivu('kartat')">🗺️ Alueen kartta</button>
       <button type="button" class="nappi nappi-toinen" style="padding:10px 14px;font-size:.82rem" onclick="avaaSivu('piirintie11')">📷 Piirin alue -kuvat</button>
     </div>
+    <div style="margin-top:4px">
+      <button type="button" id="pwaAsennaNappi" class="nappi nappi-toinen" onclick="naytaSovellusAsennusOhje()" style="padding:8px 14px;font-size:.78rem">📲 Tallenna sovelluksena puhelimeen</button>
+    </div>
   </div>
-
-   
+ 
   <section id="sivu-kartat" class="alasivu">
     <div class="alasivu-sisalto">
       <h2>Kartat – Seinäjoen Piirin alue</h2>
@@ -1864,12 +1866,17 @@ let reittiKartta = null;
 let reittiViiva = null;
 let gpsSeurantaId = null;
 let omaSijaintiPiste = null;
-
+let reittiWakeLock = null;
 function lopetaReittiSeuranta() {
+  if (reittiWakeLock) {
+    try { reittiWakeLock.release(); } catch (e) {}
+    reittiWakeLock = null;
+  }
   if (gpsSeurantaId !== null && navigator.geolocation) {
     navigator.geolocation.clearWatch(gpsSeurantaId);
     gpsSeurantaId = null;
   }
+
   if (omaSijaintiPiste && reittiKartta) {
     reittiKartta.removeLayer(omaSijaintiPiste);
     omaSijaintiPiste = null;
@@ -1890,7 +1897,7 @@ function lopetaReittiSeuranta() {
     info.style.color = '#94a3b8';
   }
 }
-function vaihdaReittiSeuranta() {
+async function vaihdaReittiSeuranta() {
   if (gpsSeurantaId !== null) {
     lopetaReittiSeuranta();
     return;
@@ -1898,6 +1905,9 @@ function vaihdaReittiSeuranta() {
   if (!navigator.geolocation) {
     alert('Selaimesi tai laitteesi ei tue GPS-paikannusta.');
     return;
+  }
+  if ('wakeLock' in navigator) {
+    try { reittiWakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
   }
     const modal = document.getElementById('reittiModal');
   if (modal) {
@@ -3426,8 +3436,19 @@ function avaaKavelyreitti(kohdeNimi, kohdeKoord) {
   }
 }
 const piiriKierrosPysakit = [
-  { nro: 1, nimi: 'Piirintie 11', osoite: 'Piirintie 11', lat: 62.771398, lon: 22.826077, sade: 24, audio: 'opas_piirintie11.m4a', kuvaKehotus: 'Otappa tästä Piirintie yksitoista -kotikorttelista tai pihapiiristä kuva kännykälläsi!' },
+  {
+    nro: 1, nimi: 'Piirintie 11', osoite: 'Piirintie 11',
+    lat: 62.771398, lon: 22.826077, sade: 24,
+    audio: 'opas_piirintie11.m4a',
+    kuvaKehotus: 'Otappa tästä Piirintie yksitoista -kotikorttelista tai pihapiiristä kuva kännykälläsi!',
+    valipisteet: [
+      { lat: 62.77114, lon: 22.82608 },
+      { lat: 62.77096, lon: 22.82665 },
+      { lat: 62.77102, lon: 22.82705 }
+    ]
+  },
   { nro: 2, nimi: 'Palvelukoti Kallio', osoite: 'Axel Mörnen katu 2', lat: 62.77105, lon: 22.82715, sade: 26, audio: 'opas_kallio.m4a', kuvaKehotus: 'Otappa muistoksi kuva Palvelukoti Kalliosta ja vehreästä puistomaisemasta!' },
+
   { nro: 3, nimi: 'Piirin tori & tuleva Paviljonki', osoite: 'Piirintie 3', lat: 62.771182, lon: 22.828832, sade: 15, audio: 'opas_tori.m4a', kuvaKehotus: 'Otappa kuva Piirin torin aukiosta ja tulevan Paviljongin maisemasta!' },
   { nro: 4, nimi: 'Ravintola Verstas & Teatteri Hysteria', osoite: 'Seuralantie 25', lat: 62.771247, lon: 22.829219, sade: 15, audio: 'opas_verstas.m4a', kuvaKehotus: 'Otappa kuva Ravintola Verstaasta ja Teatteri Hysteriasta!' },
   { nro: 5, nimi: 'TB-talo', osoite: 'Seuralantie 11', lat: 62.770808, lon: 22.830325, sade: 22, audio: 'opas_tb.m4a', kuvaKehotus: 'Otappa kuva TB-rakennuksesta, jonka edustalla julistetaan Piirin joulurauha!' },
@@ -3915,8 +3936,36 @@ window.aloitaPiiriKierros = async function() {
 
 };
 
+let pwaAsennusPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  pwaAsennusPrompt = e;
+});
+window.naytaSovellusAsennusOhje = async function() {
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+    alert('Piiri on jo tallennettu sovelluksena aloitusnäytöllesi!');
+    return;
+  }
+  if (pwaAsennusPrompt) {
+    pwaAsennusPrompt.prompt();
+    await pwaAsennusPrompt.userChoice;
+    pwaAsennusPrompt = null;
+    return;
+  }
+  const ua = navigator.userAgent || '';
+  const onIphone = /iPhone|iPad|iPod/i.test(ua);
+  const onAndroid = /Android/i.test(ua);
+  if (onIphone) {
+    alert('Tallenna Piiri sovelluksena iPhoneen (Safari):\n\n1. Napauta Safarin alareunasta Jaa-kuvaketta (neliö ja nuoli ylös ⬆️).\n2. Selaa alaspäin ja valitse "Lisää Koti-valikkoon".\n3. Napauta oikeasta yläkulmasta "Lisää".');
+  } else if (onAndroid) {
+    alert('Tallenna Piiri sovelluksena Androidiin (Chrome):\n\n1. Avaa sivu Chrome-selaimessa (jos avasit linkin WhatsAppista tai Facebookista, valitse ensin "Avaa selaimessa").\n2. Napauta oikean yläkulman kolmea pistettä (⋮).\n3. Valitse "Lisää aloitusnäyttöön" tai "Asenna sovellus".');
+  } else {
+    alert('Voit tallentaa Piirin sovellukseksi selaimen osoiterivin oikean reunan asennuskuvakkeesta tai valikosta "Asenna Piiri".');
+  }
+};
 const nyt = new Date();
-const vp = ['sunnuntai','maanantai','tiistai','keskiviikko','torstai','perjantai','lauantai'][nyt.getDay()];
+const vp = ['sunnuntai',
+'maanantai','tiistai','keskiviikko','torstai','perjantai','lauantai'][nyt.getDay()];
 
 const np1 = {
   "1.1.":"Uudenvuodenpäivä","2.1.":"Aapeli","3.1.":"Elmeri, Elmer, Elmo","4.1.":"Ruut","5.1.":"Lea, Leea","6.1.":"Harri","7.1.":"Aukusti, Aku","8.1.":"Hilppa, Titta","9.1.":"Veikko, Veli, Veijo, Veikka","10.1.":"Nyyrikki",
