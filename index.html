@@ -3431,7 +3431,22 @@ const piiriKierrosPysakit = [
   { nro: 3, nimi: 'Piirin tori & tuleva Paviljonki', osoite: 'Piirintie 3', lat: 62.771182, lon: 22.828832, sade: 15, audio: 'opas_tori.m4a', kuvaKehotus: 'Otappa kuva Piirin torin aukiosta ja tulevan Paviljongin maisemasta!' },
   { nro: 4, nimi: 'Ravintola Verstas & Teatteri Hysteria', osoite: 'Seuralantie 25', lat: 62.771247, lon: 22.829219, sade: 15, audio: 'opas_verstas.m4a', kuvaKehotus: 'Otappa kuva Ravintola Verstaasta ja Teatteri Hysteriasta!' },
   { nro: 5, nimi: 'TB-talo', osoite: 'Seuralantie 11', lat: 62.770808, lon: 22.830325, sade: 22, audio: 'opas_tb.m4a', kuvaKehotus: 'Otappa kuva TB-rakennuksesta, jonka edustalla julistetaan Piirin joulurauha!' },
-  { nro: 6, nimi: 'Vanha vesitorni (1928)', osoite: 'Piirintie 7', lat: 62.770193, lon: 22.828992, sade: 28, audio: 'opas_vesitorni.m4a', kuvaKehotus: 'Otappa tästä vanhasta punatiilisestä vesitornista hieno kuva kännykälläsi!' },
+    {
+    nro: 6, nimi: 'Vanha vesitorni (1928)', osoite: 'Piirintie 7',
+    lat: 62.770193, lon: 22.828992, sade: 28,
+    audio: 'opas_vesitorni.m4a',
+    kuvaKehotus: 'Otappa tästä vanhasta punatiilisestä vesitornista hieno kuva kännykälläsi!',
+    valipisteet: [
+      { lat: 62.77045, lon: 22.82925 },
+      { lat: 62.77020, lon: 22.82925 },
+      { lat: 62.77020, lon: 22.83085 },
+      { lat: 62.76978, lon: 22.83085 },
+      { lat: 62.76978, lon: 22.83215 },
+      { lat: 62.76950, lon: 22.83230 },
+      { lat: 62.76950, lon: 22.83285 },
+      { lat: 62.76912, lon: 22.83285 }
+    ]
+  },
   { nro: 7, nimi: 'Seurala', osoite: 'Seuralantie 1', lat: 62.769192, lon: 22.833674, sade: 26, audio: 'opas_seurala.m4a', kuvaKehotus: 'Otappa tästä Axel Mörnen suunnittelemasta Seuralasta hieno kuva kännykälläsi!' },
   { nro: 8, nimi: 'Törnävän Sairaalamuseo', osoite: 'Björkenheimin puistotie 2', lat: 62.768778, lon: 22.831166, sade: 26, audio: 'opas_sairaalamuseo.m4a', kuvaKehotus: 'Otappa kuva Sairaalamuseon historiallisesta rakennuksesta!' },
   { nro: 9, nimi: 'Piirin kirkko', osoite: 'Kappelikatu 1', lat: 62.769111, lon: 22.827427, sade: 26, audio: 'opas_kirkko.m4a', kuvaKehotus: 'Otappa vielä kierroksen päätteeksi kuva tunnelmallisesta Piirin kirkosta!' }
@@ -3555,6 +3570,15 @@ function suomennaKaannos(step) {
   return `Kävele noin ${dist} metriä ja ${suunta}`;
 }
 async function haeOsrmEtappi(mista, mihin) {
+  if (Array.isArray(mista.valipisteet) && mista.valipisteet.length) {
+    const pisteet = [[mista.lat, mista.lon], ...mista.valipisteet.map(v => [v.lat, v.lon]), [mihin.lat, mihin.lon]];
+    const askeleet = [
+      { distance: 35, maneuver: { modifier: 'left', location: [mista.valipisteet[0].lon, mista.valipisteet[0].lat] } },
+      { distance: 90, maneuver: { modifier: 'right', location: [mista.valipisteet[2].lon, mista.valipisteet[2].lat] } },
+      { distance: 80, maneuver: { modifier: 'left', location: [mista.valipisteet[4].lon, mista.valipisteet[4].lat] } }
+    ];
+    return { pisteet, askeleet };
+  }
   try {
     const url = 'https://router.project-osrm.' + `org/route/v1/foot/${mista.lon},${mista.lat};${mihin.lon},${mihin.lat}?overview=full&geometries=geojson&steps=true`;
     const res = await fetch(url);
