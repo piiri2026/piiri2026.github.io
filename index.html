@@ -3673,12 +3673,14 @@ async function alustaPiiriKierrosNakyma() {
         <button type="button" onclick="piiriKartta.setView([${p.lat},${p.lon}],17)" style="background:none;border:1px solid #b49b82;color:#e2c9af;border-radius:6px;padding:3px 7px;font-size:0.74rem;cursor:pointer">📍 Kartalla</button>
       </div>`).join('');
   }
-  const kaikkiPisteet = [];
+    const kaikkiPisteet = [];
   for (let i = 0; i < piiriKierrosPysakit.length; i++) {
     const a = piiriKierrosPysakit[i];
-    const b = piiriKierrosPysakit[(i + 1) % piiriKierrosPysakit.length];
-    const etappi = await haeOsrmEtappi(a, b);
-    kaikkiPisteet.push(...etappi.pisteet);
+    if (i < piiriKierrosPysakit.length - 1) {
+      const b = piiriKierrosPysakit[i + 1];
+      const etappi = await haeOsrmEtappi(a, b);
+      kaikkiPisteet.push(...etappi.pisteet);
+    }
     const ikoni = L.divIcon({
       className: '',
       html: `<div style="width:26px;height:26px;border-radius:50%;background:#b49b82;color:#11161d;border:2px solid #fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.6)">${i + 1}</div>`,
