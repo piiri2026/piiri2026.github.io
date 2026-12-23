@@ -340,8 +340,10 @@ img[loading="lazy"]{aspect-ratio:16/9}
 @media(min-width:901px){
   .p11-rivi-kaista .kuva-kortti{flex:0 0 calc((100% - 28px)/3)}
 }
+#piiri-oma-kartta.kierros-kokonaytto{position:fixed !important;inset:0 !important;width:100vw !important;height:100dvh !important;max-height:100dvh !important;border-radius:0 !important;border:none !important;z-index:2200 !important;margin:0 !important}
+#kierrosKokoRuutuPalkki{display:none;position:fixed;inset:0;z-index:2210;pointer-events:none;flex-direction:column;justify-content:space-between;padding:12px}
+#kierrosKokoRuutuPalkki.aktiivinen{display:flex}
 </style>
-
 
 
 </head>
@@ -468,17 +470,29 @@ img[loading="lazy"]{aspect-ratio:16/9}
             <div id="tabSisaltoKohteet" style="margin-top:12px">
         <div id="piiri-kohdelista" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px"></div>
       </div>
-      <div id="tabSisaltoKierros" style="display:none;margin-top:12px;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(180,155,130,0.4);text-align:left">
+            <div id="tabSisaltoKierros" style="display:none;margin-top:12px;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(180,155,130,0.4);text-align:left">
         <p style="margin:0 0 10px;color:#cbd5e1;font-size:0.86rem;line-height:1.45">
-          <strong>Opastettu rengaskierros (9 pysäkkiä):</strong> Kierros alkaa lähimmältä kohteelta, neuvoo käännös käännökseltä seuraavalle pisteelle, soittaa esittelyn ja kuvauskehotuksen perillä sekä palauttaa lopuksi lähtöpisteeseen.
+          <strong>Opastettu rengaskierros (9 pysäkkiä):</strong> Kierros alkaa lähimmältä kohteelta, neuvoo käännös käännökseltä seuraavalle pisteelle, soittaa kohteiden esittelyt sekä palauttaa lopuksi lähtöpisteeseen.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
           <button type="button" id="kierrosAloitaNappi" class="nappi" style="flex:1;padding:10px 12px;font-size:0.84rem" onclick="aloitaPiiriKierros()">▶ Aloita reittiopastus</button>
+          <button type="button" id="kierrosKokoNappi" class="nappi nappi-toinen" style="display:none;padding:10px 12px;font-size:0.82rem" onclick="avaaKierrosKokoRuutu(true)">⛶ Koko näyttö</button>
           <button type="button" id="kierrosSeuraavaNappi" class="nappi nappi-toinen" style="display:none;padding:10px 12px;font-size:0.82rem" onclick="simuloiSeuraavaPysakki()">⏭️ Seuraava (testi)</button>
         </div>
         <div id="kierrosTila" style="display:none;padding:10px 12px;margin-bottom:10px;border-radius:8px;background:rgba(15,20,28,0.88);border:1px solid #b49b82;color:#e2c9af;font-size:0.85rem;line-height:1.45"></div>
         <div id="kierrosPysakkiLista" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
+      <div id="kierrosKokoRuutuPalkki">
+        <div style="pointer-events:auto;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;background:rgba(15,20,28,0.92);border:1px solid #b49b82;border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,0.65)">
+          <div id="kierrosKokoRuutuTila" style="color:#e2c9af;font-size:0.86rem;line-height:1.4;font-weight:600">🔊 Piirin reittiopastus käynnissä</div>
+          <button type="button" onclick="avaaKierrosKokoRuutu(false)" aria-label="Pienennä kartta" style="flex-shrink:0;background:rgba(255,255,255,0.1);border:1px solid rgba(180,155,130,0.55);color:#fff;border-radius:8px;padding:5px 10px;font-size:1rem;font-weight:700;cursor:pointer;line-height:1">✕</button>
+        </div>
+        <div style="pointer-events:auto;display:flex;gap:8px;background:rgba(15,20,28,0.92);border:1px solid rgba(180,155,130,0.5);border-radius:12px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,0.65)">
+          <button type="button" class="nappi" style="flex:1;padding:10px 12px;font-size:0.84rem" onclick="lopetaPiiriKierros()">⏹️ Lopeta reittiopastus</button>
+          <button type="button" class="nappi nappi-toinen" style="padding:10px 12px;font-size:0.82rem" onclick="simuloiSeuraavaPysakki()">⏭️ Seuraava (testi)</button>
+        </div>
+      </div>
+
 
             <div id="tabSisaltoPalvelut" style="display:none;margin-top:12px;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(255,255,255,0.12);text-align:left">
         <p style="margin:0 0 10px;color:#94a3b8;font-size:0.85rem">Mainitut etäisyydet on mitattu lähtöpisteestä Piirintie 11. Napauttamalla kohdetta Google Maps opastaa lyhimmän kävelyreitin suoraan omasta nykyisestä sijainnistasi:</p>
@@ -3432,9 +3446,20 @@ function kierrosEtisyysM(lat1, lon1, lat2, lon2) {
   const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLon / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
+window.avaaKierrosKokoRuutu = function(paalla) {
+  const karttaEl = document.getElementById('piiri-oma-kartta');
+  const palkkiEl = document.getElementById('kierrosKokoRuutuPalkki');
+  const kokoBtn = document.getElementById('kierrosKokoNappi');
+  if (karttaEl) karttaEl.classList.toggle('kierros-kokonaytto', Boolean(paalla));
+  if (palkkiEl) palkkiEl.classList.toggle('aktiivinen', Boolean(paalla));
+  if (kokoBtn) kokoBtn.style.display = (!paalla && kierrosAktiivinen) ? 'inline-block' : 'none';
+  if (piiriKartta) setTimeout(() => piiriKartta.invalidateSize(), 80);
+};
 function kierrosPuhu(teksti, valmisCb) {
   const tila = document.getElementById('kierrosTila');
+  const kokoTila = document.getElementById('kierrosKokoRuutuTila');
   if (tila) { tila.style.display = 'block'; tila.textContent = '🔊 ' + teksti; }
+  if (kokoTila) kokoTila.textContent = '🔊 ' + teksti;
   if (!('speechSynthesis' in window)) {
     const t = setTimeout(() => { if (valmisCb) valmisCb(); }, 2500);
     kierrosAjastimet.push(t);
@@ -3541,10 +3566,13 @@ function lopetaPiiriKierros() {
   if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
   const soitin = document.getElementById('piiri-audio-soitin');
   if (soitin) { soitin.pause(); soitin.removeAttribute('src'); }
+    avaaKierrosKokoRuutu(false);
   const btn = document.getElementById('kierrosAloitaNappi');
   const testBtn = document.getElementById('kierrosSeuraavaNappi');
+  const kokoBtn = document.getElementById('kierrosKokoNappi');
   if (btn) btn.textContent = '▶ Aloita reittiopastus';
   if (testBtn) testBtn.style.display = 'none';
+  if (kokoBtn) kokoBtn.style.display = 'none';
 }
 async function valmisteleSeuraavaEtappi() {
   const nyk = kierrosJarjestys[kierrosVaiheIdx];
@@ -3639,7 +3667,8 @@ window.aloitaPiiriKierros = async function() {
     lopetaPiiriKierros();
     return;
   }
-  kierrosAktiivinen = true;
+    kierrosAktiivinen = true;
+  avaaKierrosKokoRuutu(true);
   const btn = document.getElementById('kierrosAloitaNappi');
   const testBtn = document.getElementById('kierrosSeuraavaNappi');
   if (btn) btn.textContent = '⏹️ Lopeta reittiopastus';
