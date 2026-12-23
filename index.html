@@ -3447,6 +3447,9 @@ let kierrosJarjestys = [], kierrosVaiheIdx = 0, kierrosSaapunut = false;
 let kierrosAskeleet = [], kierrosAskelIdx = 0, kierrosMinEtaisyys = Infinity;
 let kierrosViimeVaroitus = 0, kierrosOmaMarkkeri = null, kierrosAjastimet = [];
 let kierrosKaydyt = new Set();
+function kohdePolkuKoord(p) {
+  return { lat: p.polkuLat ?? p.lat, lon: p.polkuLon ?? p.lon };
+}
 function kierrosEtisyysM(lat1, lon1, lat2, lon2) {
   const R = 6371000, r = Math.PI / 180;
   const dLat = (lat2 - lat1) * r, dLon = (lon2 - lon1) * r;
