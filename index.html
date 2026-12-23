@@ -3709,10 +3709,16 @@ function paivitaKierrosSijainti(lat, lon, tarkkuus) {
     } else {
       kierrosOmaMarkkeri.setLatLng(L.latLng(lat, lon));
     }
-    piiriKartta.setView(L.latLng(lat, lon), 17);
-  }
+      }
   const kohde = kierrosJarjestys[kierrosVaiheIdx];
   const seur = kierrosJarjestys[kierrosVaiheIdx + 1];
+  const aktKohde = (!kierrosSaapunut ? kohde : seur) || kohde;
+  if (piiriKartta && typeof L !== 'undefined' && aktKohde) {
+    const ap = kohdePolkuKoord(aktKohde);
+    const rajat = L.latLngBounds([L.latLng(lat, lon), L.latLng(ap.lat, ap.lon)]);
+    piiriKartta.fitBounds(rajat, { padding: L.point(55, 85), maxZoom: 18, animate: true });
+  }
+
   const mittariEl = document.getElementById('kierrosGpsMittari');
   if (!kierrosSaapunut) {
     const kp = kohdePolkuKoord(kohde);
