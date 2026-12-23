@@ -3822,37 +3822,48 @@ window.aloitaPiiriKierros = async function() {
     if (aloitusPuheValmis) aloitaNyt();
     else odottavaAloitus = aloitaNyt;
   };
-  const mittariEl = document.getElementById('kierrosGpsMittari');
+    const mittariEl = document.getElementById('kierrosGpsMittari');
   if (mittariEl) mittariEl.textContent = '📍 Haetaan GPS-sijaintia...';
-  navigator.geolocation.getCurrentPosition(
-    pos => {
-      if (!kierrosAktiivinen) return;
-      const { latitude: lat, longitude: lon, accuracy } = pos.coords;
-      let lahinIdx = 0, paras = Infinity;
-      piiriKierrosPysakit.forEach((p, i) => {
-        const kp = kohdePolkuKoord(p);
-        const d = kierrosEtisyysM(lat, lon, kp.lat, kp.lon);
-        if (d < paras) { paras = d; lahinIdx = i; }
-      });
-      kaynnistaJarjestyksella(lahinIdx, lat, lon, accuracy);
-      paivitaKierrosSijainti(lat, lon, accuracy);
-
+  const kasitteleAlkuSijainti = (lat, lon, accuracy) => {
+    if (!kierrosAktiivinen) return;
+    let lahinIdx = 0, paras = Infinity;
+    piiriKierrosPysakit.forEach((p, i) => {
+      const kp = kohdePolkuKoord(p);
+      const d = kierrosEtisyysM(lat, lon, kp.lat, kp.lon);
+      if (d < paras) { paras = d; lahinIdx = i; }
+    });
+    kaynnistaJarjestyksella(lahinIdx, lat, lon, accuracy);
+    paivitaKierrosSijainti(lat, lon, accuracy);
+    if (kierrosWatchId === null) {
       kierrosWatchId = navigator.geolocation.watchPosition(
         p2 => paivitaKierrosSijainti(p2.coords.latitude, p2.coords.longitude, p2.coords.accuracy),
+        () => {},
+        { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
+      );
+    }
+  };
+  if (kierrosOmaMarkkeri) {
+    const ll = kierrosOmaMarkkeri.getLatLng();
+    kasitteleAlkuSijainti(ll.lat, ll.lng, 15);
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos => kasitteleAlkuSijainti(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy),
+    () => {
+      navigator.geolocation.getCurrentPosition(
+        pos2 => kasitteleAlkuSijainti(pos2.coords.latitude, pos2.coords.longitude, pos2.coords.accuracy),
         () => {
-          if (mittariEl) mittariEl.textContent = '⚠️ GPS-signaali katkesi — tarkista puhelimen sijainti';
+          lopetaPiiriKierros();
+          avaaKierrosKokoRuutu(true);
+          if (mittariEl) mittariEl.textContent = '⚠️ Laita puhelimen sijainti (GPS) päälle ja salli paikannus';
+          alert('Reittiopastus tarvitsee GPS-sijainnin. Laita puhelimen sijainti päälle, salli selaimen paikannus ja paina Aloita reittiopastus uudelleen.');
         },
-        { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
+        { enableHighAccuracy: false, maximumAge: 30000, timeout: 6000 }
       );
     },
-    () => {
-      lopetaPiiriKierros();
-      avaaKierrosKokoRuutu(true);
-      if (mittariEl) mittariEl.textContent = '⚠️ Laita puhelimen sijainti (GPS) päälle ja salli paikannus';
-      alert('Reittiopastus tarvitsee GPS-sijainnin. Laita puhelimen sijainti päälle, salli selaimen paikannus ja paina Aloita reittiopastus uudelleen.');
-    },
-    { enableHighAccuracy: true, timeout: 10000 }
+    { enableHighAccuracy: true, maximumAge: 15000, timeout: 4500 }
   );
+
 };
 
 const nyt = new Date();
