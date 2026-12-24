@@ -1176,11 +1176,15 @@ kapalikko: [
   nk13: [
     { tiedosto: '13 tn.jpg', teksti: 'TN-rakennus' }
   ],
-    nk14: [
+      nk14: [
     { tiedosto: '14 tp kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' },
     { tiedosto: '14 tp rakennus.jpg', teksti: 'TP-rakennus' },
     { tiedosto: 'iso_kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' },
     { tiedosto: 'iso_piirin aula.jpg', teksti: 'TP-rakennus – Piirin aula' }
+  ],
+  nk15: [
+    { tiedosto: 'iso_kirkko.jpg', teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964' },
+    { tiedosto: 'piirin kirkko 2.jpg', teksti: 'Piirin kirkko iltavalaistuksessa' }
   ],
   nk16: [
     { tiedosto: '16 piirin_lava.jpg', teksti: 'Piirin lava (rakennus 16)' }
@@ -3208,13 +3212,15 @@ function suljeAaniOpas() {
     galleriaTeksti2: '🎭 Hysteria',
     galleriaToiminto2: "avaaSivu('nukketeatteri')"
   },
-     15: {
+   15: {
     nimi: 'Piirin kirkko',
     lat: 62.769110647060124, lon: 22.827426548638286,
     teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
-    kuva: 'piirin kirkko 2.jpg', esiKuva: 'piirin kirkko 2.jpg',
-    gal: 'ymparistoIlta', idx: 5,
-    audio: 'opas_kirkko.m4a'
+    kuva: 'iso_kirkko.jpg', esiKuva: 'pieni_kirkko.jpg',
+    gal: 'nk15', idx: 0,
+    audio: 'opas_kirkko.m4a',
+    galleriaTeksti: '📷 Galleria',
+    galleriaToiminto: "avaaLightbox('nk15',0,false,true)"
   },
   16: {
     nimi: 'Piirin lava (rakennus 16)',
@@ -3271,8 +3277,18 @@ function avaaNumeroKarttaInfo(nro, idx) {
   const a = numeroKarttaAlueet[idx];
   const laatikko = document.getElementById('numeroKarttaInfo');
   if (!k || !laatikko) return;
-  if (a) {
-    const keskiX = Math.min(86, Math.max(14, a.x + a.w / 2));
+  if (window.innerWidth <= 900) {
+    laatikko.style.position = 'fixed';
+    laatikko.style.left = '50%';
+    laatikko.style.top = '50%';
+    laatikko.style.bottom = 'auto';
+    laatikko.style.transform = 'translate(-50%, -50%)';
+    laatikko.style.width = '280px';
+    laatikko.style.maxWidth = '92vw';
+  } else if (a) {
+    laatikko.style.position = 'absolute';
+    laatikko.style.width = '265px';
+    const keskiX = Math.min(84, Math.max(16, a.x + a.w / 2));
     laatikko.style.left = keskiX + '%';
     if (a.y < 50) {
       laatikko.style.top = (a.y + a.h + 1) + '%';
@@ -3313,11 +3329,10 @@ function avaaNumeroKarttaInfo(nro, idx) {
     ` style="position:absolute;top:2px;right:2px;width:34px;height:34px;` +
     `display:flex;align-items:center;justify-content:center;` +
     `background:rgba(241,245,249,.95);border:none;border-radius:50%;` +
-    `color:#0f172a;font-size:22px;font-weight:700;cursor:pointer;` +
+        `color:#0f172a;font-size:22px;font-weight:700;cursor:pointer;` +
     `line-height:1;touch-action:manipulation">&times;</button>` +
-
-    `<b>${k.nimi.replace(/\s*\([^)]*\d+[^)]*\)/g, '')} (rakennus ${nro})</b><br>` +
-    `<span style="font-size:13px">${k.teksti}</span>` +
+    `<b style="display:block;padding-right:34px;line-height:1.25;margin-bottom:3px">${k.nimi.replace(/\s*\([^)]*\d+[^)]*\)/g, '')} (rakennus ${nro})</b>` +
+    `<span style="display:block;font-size:13px;line-height:1.35">${k.teksti}</span>` +
     `<img src="${k.esiKuva}" alt="${k.nimi}"` +
     ` onerror="this.onerror=null;this.src='${k.kuva}'"` +
         ` onclick="const gi=(galleriat['${k.gal}']||[]).findIndex(x=>x.tiedosto==='${k.kuva}');` +
