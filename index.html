@@ -1126,7 +1126,8 @@ kapalikko: [
   ],
   esteeton: [
     { tiedosto: 'esteeton1_2026-12-11.jpg', teksti: 'Esteetön luontopolku kohti Järvilaavua' }
-  ],
+  ],} else if (gal === 'ymparisto' && k.tiedosto === 'oravapolku_kansi_2026-12-11.jpg') {
+      vNappi.textContent = '🥾 Siirry Patikointi- ja ulkoilureitit -valikkoon →';
     talvireitti: [
     { tiedosto: 'talvireitti1_2026-12-11.jpg', teksti: 'Talvireitti Järvilaavulle lumisessa metsässä' }
   ],
@@ -1311,19 +1312,17 @@ function avaaLightbox(gal, idx, kartalta, salliNuolet) {
       vNappi.textContent = '🏗️ Lisää kuvia ja video Piiri kehittyy -kohteesta →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => avaaSivu('piirikehittyy');
-    } else if (gal === 'ymparisto' && k.tiedosto === 'oravapolku_kansi_2026-12-11.jpg') {
+        } else if (gal === 'ymparisto' && k.tiedosto === 'oravapolku_kansi_2026-12-11.jpg') {
       vNappi.textContent = '🥾 Siirry Patikointi- ja ulkoilureitit -valikkoon →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = false; avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); };
-        } else if (gal === 'ymparistoIlta' && k.tiedosto === 'iso_kapalikko.jpg') {
+    } else if (gal === 'ymparistoIlta' && k.tiedosto === 'iso_kapalikko.jpg') {
       vNappi.textContent = '🏡 Lisää kuvia ja tietoa Luontotalo Käpäliköstä →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = false; avaaSivu('tekemista'); naytaTekemistaKohde('kapalikko'); };
     } else {
-
       vNappi.style.display = 'none';
     }
-  }
 
   document.getElementById('lightboxModal').classList.add('avoin');
 }
