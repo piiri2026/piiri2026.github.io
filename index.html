@@ -985,10 +985,9 @@ const galleriat = {
     { tiedosto: 'verstas5_uusi.jpg', teksti: 'Ravintola Verstas on Seinäjoen kehutuimpia lounaspaikkoja' },
     { tiedosto: 'ilta11.JPG?v=2', teksti: 'Verstaan terassia' },
     { tiedosto: 'ilta12.JPG', teksti: 'Valaistu huvimaja talvi-iltana' },
-    { tiedosto: 'sairaalamuseo1.JPG', teksti: 'Sairaalamuseo sijaitsee Seinäjoen Piirillä' },
-    { tiedosto: 'kapalikko1_2026-12-10.JPG', teksti: 'Luontotalo Käpälikkö sijaitsee Kyrkösjärven uimarannan ja Oravapolun tuntumassa' }
+        { tiedosto: 'sairaalamuseo1.JPG', teksti: 'Sairaalamuseo sijaitsee Seinäjoen Piirillä' },
+    { tiedosto: 'iso_kapalikko.jpg', teksti: 'Luontotalo Käpälikkö sijaitsee Kyrkösjärven uimarannan ja Oravapolun tuntumassa' }
   ],
-
 
       joulunavaus2026: [
     { tiedosto: 'joulu2026_1.JPG', teksti: 'Joulutontut auttamassa Joulupukkia' },
@@ -1107,9 +1106,12 @@ const galleriat = {
     { tiedosto: 'paras6.jpg', teksti: 'Piirillä voit nauttia Verstaan antimista ja Teatteri Hysterian näytelmistä' }
   ],
 kapalikko: [
-    { tiedosto: 'kapalikko1_2026-12-10.JPG', teksti: 'Luontotalo Käpälikkö sijaitsee Kyrkösjärven uimarannan ja Oravapolun tuntumassa' },
-    { tiedosto: 'kapalikko2_2026-12-10.JPG', teksti: 'Sirius-kota (Kyrkösvuorentie 26) varattavissa oleva tunnelmallinen noin 30 hengen kota ' }
+    { tiedosto: 'iso_kapalikko.jpg', teksti: 'Luontotalo Käpälikkö sijaitsee Kyrkösjärven uimarannan ja Oravapolun tuntumassa' },
+    { tiedosto: 'kapalikko2_2026-12-10.JPG', teksti: 'Sirius-kota (Kyrkösvuorentie 26) varattavissa oleva tunnelmallinen noin 30 hengen kota ' },
+    { tiedosto: 'iso_kapalikko1.jpg', teksti: 'Sirius-kota' },
+    { tiedosto: 'iso_kapalikko2.jpg', teksti: 'Käpälikön kivipuisto' }
   ],
+
      oravapolku: [
     { tiedosto: 'oravapolku_kansi_2026-12-11.jpg', teksti: 'Lastenreitti Oravapolku – opaste ja reitin tunnelmaa' },
     { tiedosto: 'oravapolku1_2026-12-11.JPG', teksti: 'Tästä alkaa Nyyrikki-oravan suuri seikkailu' },
@@ -1312,7 +1314,7 @@ function avaaLightbox(gal, idx, kartalta, salliNuolet) {
       vNappi.textContent = '🥾 Siirry Patikointi- ja ulkoilureitit -valikkoon →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = false; avaaSivu('tekemista'); naytaTekemistaKohde('patikointi'); };
-    } else if (gal === 'ymparistoIlta' && k.tiedosto === 'kapalikko1_2026-12-10.JPG') {
+        } else if (gal === 'ymparistoIlta' && k.tiedosto === 'iso_kapalikko.jpg') {
       vNappi.textContent = '🏡 Lisää kuvia ja tietoa Luontotalo Käpäliköstä →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = false; avaaSivu('tekemista'); naytaTekemistaKohde('kapalikko'); };
@@ -1399,16 +1401,18 @@ function paivitaRuudukot(vainKansio) {
       el.innerHTML = galleriat[k].map((x, i) => {
       const puhdasNimi = x.tiedosto.replace(/\?.*$/, '');
         let kuvaSrc;
-                if (puhdasNimi === 'sairaalamuseo15.JPG') {
+        if (puhdasNimi === 'sairaalamuseo15.JPG') {
           kuvaSrc = 'peini_sairaalamuseo15.JPG';
+        } else if (/^iso_kapalikko/i.test(puhdasNimi)) {
+          kuvaSrc = puhdasNimi.replace(/^iso_/i, 'pieni_');
         } else if (k === 'tekoaly' || ilmanPienta.includes(puhdasNimi)) {
           kuvaSrc = x.tiedosto;
         } else if (vanhatPienet.includes(puhdasNimi)) {
-
           kuvaSrc = 'pieni_' + puhdasNimi.replace(/\.JPG$/i, '.jpg');
         } else {
           kuvaSrc = 'pieni_' + puhdasNimi;
         }
+
                 const kuvaus = x.teksti || 'Valokuva galleriasta';
         return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}'"><p>${muotoileKuvaTeksti(x.teksti)}</p></div>`;
       }).join('');
@@ -2121,13 +2125,12 @@ function naytaTekemistaKohde(avain) {
       `).join('') + `</div>`;
   } else if (k.galleria && galleriat[k.galleria]) {
     kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
-      galleriat[k.galleria].map((item, i) => `
+            galleriat[k.galleria].map((item, i) => `
         <figure class="kuva-kortti" onclick="avaaLightbox('${k.galleria}',${i})">
-          <img src="${item.tiedosto === 'piirintie7.JPG' ? 'piirintie7.JPG' : item.tiedosto === 'sairaalamuseo15.JPG' ? 'peini_sairaalamuseo15.JPG' : 'pieni_' + item.tiedosto}" alt="${item.teksti}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">
+          <img src="${item.tiedosto === 'piirintie7.JPG' ? 'piirintie7.JPG' : item.tiedosto === 'sairaalamuseo15.JPG' ? 'peini_sairaalamuseo15.JPG' : /^iso_kapalikko/i.test(item.tiedosto) ? item.tiedosto.replace(/^iso_/i, 'pieni_') : 'pieni_' + item.tiedosto}" alt="${item.teksti}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${item.tiedosto}'">
           <figcaption style="padding:10px;font-size:.9rem;color:#e2e8f0;text-align:center">${muotoileKuvaTeksti(item.teksti)}</figcaption>
         </figure>
       `).join('') + `</div>`;
-  }
 
  else if (k.kuva) {
     kuvaHtml = `<img src="${k.kuva}" alt="${k.otsikko}" style="width:100%;max-height:320px;object-fit:cover;border-radius:10px;margin:14px 0 6px"><p style="font-size:.82rem;color:#94a3b8;margin:0 0 14px">${k.kuvateksti || ''}</p>`;
@@ -2816,12 +2819,12 @@ function alustaPiiriKartta() {
       teksti: 'Kyrkösjärven uimaranta, leikkialue ja ulkoilureitit.',
       kuva: 'kyrkos_uimaranta_2026-12-11.jpg', yksittainen: true, audio: 'opas_uimaranta.m4a'
     },
-    {
+        {
       nimi: 'Luontotalo Käpälikkö',
       lat: 62.769327, lon: 22.814370,
       merkki: '🌲',
       teksti: 'Esteetön luontotalo, infopiste ja reittien lähtöpaikka.',
-      kuva: 'kapalikko1_2026-12-10.JPG', gal: 'kapalikko', idx: 0,
+      kuva: 'iso_kapalikko.jpg', gal: 'kapalikko', idx: 0,
       audio: 'opas_kapalikko.m4a',
       galleriaToiminto:
         "avaaSivu('tekemista');naytaTekemistaKohde('kapalikko')"
@@ -2876,11 +2879,11 @@ function alustaPiiriKartta() {
       teksti: 'Uimaranta, leikkipaikka ja ulkoilureitit (kävelymatka n. 0,9 km).',
       kuva: 'kyrkos_ranta.jpg'
     },
-    {
+        {
       nimi: 'Luontotalo Käpälikkö',
       lat: 62.769711, lon: 22.813703,
       teksti: 'Esteetön luontotalo, infopiste ja reittien lähtöpaikka, Kyrkösvuorentie 26 (kävelymatka n. 0,9 km).',
-      kuva: 'kapalikko1_2026-12-10.JPG'
+      kuva: 'iso_kapalikko.jpg'
     }
   ];
   window.piiriKohteetLayer = L.layerGroup().addTo(piiriKartta);
@@ -2915,9 +2918,10 @@ function alustaPiiriKartta() {
     'sairaalamuseo1.JPG': 'pieni_sairaalamuseo1.JPG',
     'verstas1.JPG': 'pieni_verstas1.JPG',
     'm-talo.JPG': 'pieni_m-talo.JPG',
-    'kapalikko1_2026-12-10.JPG': 'pieni_kapalikko1_2026-12-10.JPG',
+    'iso_kapalikko.jpg': 'pieni_kapalikko.jpg',
     'kyrkos_uimaranta_2026-12-11.jpg': 'pieni_kyrkos_uimaranta_2026-12-11.jpg'
   };
+
     kohteet
     .slice()
     .sort((a, b) => a.nimi.localeCompare(b.nimi, 'fi'))
