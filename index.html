@@ -2946,8 +2946,10 @@ function alustaPiiriKartta() {
         `font-weight:600;cursor:pointer;white-space:nowrap">` +
         `🎧 Esittely</button>`
       : '';
-            const gMaara = (k.gal && Array.isArray(galleriat[k.gal])) ? ` (${galleriat[k.gal].length})` : '';
-    const gMaara1 = k.galleriaTeksti === '🍽️ Verstas' && Array.isArray(galleriat.verstas) ? ` (${galleriat.verstas.length})` : gMaara;
+                        const gMaara = (k.gal && Array.isArray(galleriat[k.gal])) ? ` (${galleriat[k.gal].length})` : '';
+    const gMaara1 = k.galleriaTeksti === '🍽️ Verstas' && Array.isArray(galleriat.verstas)
+      ? ` (${galleriat.verstas.length})`
+      : (k.galleriaToiminto === "avaaSivu('seurala')" && Array.isArray(galleriat.seurala) ? ` (${galleriat.seurala.length})` : gMaara);
     const gMaara2 = k.galleriaTeksti2 === '🎭 Hysteria' && Array.isArray(galleriat.nukketeatteri) ? ` (${galleriat.nukketeatteri.length})` : '';
     const galleriaNappiHtml = k.galleriaToiminto
       ? `<button type="button" onclick="${k.galleriaToiminto}"` +
@@ -3252,8 +3254,10 @@ function avaaNumeroKarttaInfo(nro, idx) {
     }
   }
 
-  const nkMaara = (k.gal && Array.isArray(galleriat[k.gal])) ? ` (${galleriat[k.gal].length})` : '';
-  const nkMaara1 = k.galleriaTeksti === '🍽️ Verstas' && Array.isArray(galleriat.verstas) ? ` (${galleriat.verstas.length})` : nkMaara;
+    const nkMaara = (k.gal && Array.isArray(galleriat[k.gal])) ? ` (${galleriat[k.gal].length})` : '';
+  const nkMaara1 = k.galleriaTeksti === '🍽️ Verstas' && Array.isArray(galleriat.verstas)
+    ? ` (${galleriat.verstas.length})`
+    : (k.galleriaToiminto === "avaaSivu('seurala')" && Array.isArray(galleriat.seurala) ? ` (${galleriat.seurala.length})` : nkMaara);
   const nkMaara2 = k.galleriaTeksti2 === '🎭 Hysteria' && Array.isArray(galleriat.nukketeatteri) ? ` (${galleriat.nukketeatteri.length})` : '';
   const g1 = k.galleriaToiminto
     ? `<button type="button"` +
