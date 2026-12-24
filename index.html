@@ -970,7 +970,15 @@ const galleriat = {
     { tiedosto: 'seurala1.JPG', teksti: 'Seurala on vuonna 1928 valmistunut, arkkitehti Axel Mörnen suunnittelema historiallinen puurakennus Seinäjoella entisen Törnävän piirimielisairaalan alueella' },
     { tiedosto: 'nukketeatteri1.JPG', teksti: 'Teatteri Hysteria – Kettumetsän joulutarinan (Jenna Varismäki) alkamisen odottelu tuntui lapsista pitkältä' },
     { tiedosto: 'piirikehittyy1.JPG', teksti: 'Iina Åman avasi puheenvuorollaan Piiri kehittyy -keskustelutilaisuuden' },
-    { tiedosto: 'oravapolku_kansi_2026-12-11.jpg', teksti: 'Lastenreitti Oravapolku – opaste ja reitin tunnelmaa' }
+    { tiedosto: 'oravapolku_kansi_2026-12-11.jpg', teksti: 'Lastenreitti Oravapolku – opaste ja reitin tunnelmaa' },
+    { tiedosto: 'iso_hallintola.jpg', teksti: 'Hallintola (rakennus 2)' },
+    { tiedosto: 'iso_palvelukoti.jpg', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' },
+    { tiedosto: 'iso_kirkko.jpg', teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964' },
+    { tiedosto: 'iso_hostel.jpg', teksti: 'Hostel Bjorkenheim (TB-rakennus)' },
+    { tiedosto: 'iso_elainklinikka.jpg', teksti: 'TM-rakennus – Piirin Eläinklinikka' },
+    { tiedosto: 'iso_kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' },
+    { tiedosto: 'iso_piirin aula.jpg', teksti: 'TP-rakennus – Piirin aula' },
+    { tiedosto: 'iso_kyltti.jpg', teksti: 'Piirin alueen opastekyltti' }
   ],
 
   ymparistoIlta: [
@@ -1137,7 +1145,8 @@ kapalikko: [
     talvireitti: [
     { tiedosto: 'talvireitti1_2026-12-11.jpg', teksti: 'Talvireitti Järvilaavulle lumisessa metsässä' }
   ],
-    nk2: [
+        nk2: [
+    { tiedosto: 'iso_hallintola.jpg', teksti: 'Hallintola (rakennus 2)' },
     { tiedosto: '2 hallintola.jpg', teksti: 'Hallintola' }
   ],
   nk5: [
@@ -1153,23 +1162,26 @@ kapalikko: [
     { tiedosto: 'joulu2026_3.JPG', teksti: 'Joulurauhan julistus Seinäjoen kaupunginvaltuuston puheenjohtaja Paula Risikon julistamana' },
     { tiedosto: 'joulu2026_4.JPG', teksti: 'Joulurauhan julistusta kuunneltiin tarkasti' },
     { tiedosto: 'joulu2026_5.JPG', teksti: 'Ihmisiä oli kerennyt tulla jo sankoin joukoin' },
-    { tiedosto: '7 tb.jpg', teksti: 'TB-rakennus (rakennus 7)' }
+    { tiedosto: '7 tb.jpg', teksti: 'TB-rakennus (rakennus 7)' },
+    { tiedosto: 'iso_hostel.jpg', teksti: 'Hostel Bjorkenheim (TB-rakennus)' }
   ],
   nk9: [
     { tiedosto: '9 paivakoti.jpg', teksti: 'Päiväkoti' }
   ],
   nk12: [
     { tiedosto: '12 tm elainklinikka.jpg', teksti: 'TM-rakennus – Eläinklinikka' },
-    { tiedosto: '12 tm kiinteisto.jpg', teksti: 'TM-rakennus – kiinteistö' }
+    { tiedosto: '12 tm kiinteisto.jpg', teksti: 'TM-rakennus – kiinteistö' },
+    { tiedosto: 'iso_elainklinikka.jpg', teksti: 'TM-rakennus – Piirin Eläinklinikka' }
   ],
   nk13: [
     { tiedosto: '13 tn.jpg', teksti: 'TN-rakennus' }
   ],
   nk14: [
     { tiedosto: '14 tp kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' },
-    { tiedosto: '14 tp rakennus.jpg', teksti: 'TP-rakennus' }
+    { tiedosto: '14 tp rakennus.jpg', teksti: 'TP-rakennus' },
+    { tiedosto: 'iso_kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' },
+    { tiedosto: 'iso_piirin aula.jpg', teksti: 'TP-rakennus – Piirin aula' }
   ],
-
     vesitorni: [
     { tiedosto: 'piirintie8.JPG', teksti: 'Piirin vanha vesitorni, rakennettu noin 1928' },
     { tiedosto: 'ilta5.JPG?v=2', teksti: 'Vesitornin valaistus' },
@@ -1180,9 +1192,10 @@ kapalikko: [
     { tiedosto: 'joulu2026_10.JPG', teksti: 'Pajkassa oli myös lapsille tekemistä' },
     { tiedosto: '6 ta.jpg', teksti: 'TA-rakennus ja Pajkka' }
   ],
-  palvelukoti: [
+    palvelukoti: [
     { tiedosto: 'ilta6.JPG', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' },
-    { tiedosto: 'palvelukoti2.jpg', teksti: 'Palvelukoti Kallio iltavalaistuksessa' }
+    { tiedosto: 'palvelukoti2.jpg', teksti: 'Palvelukoti Kallio iltavalaistuksessa' },
+    { tiedosto: 'iso_palvelukoti.jpg', teksti: 'Palvelukoti Kallio tarjoaa ympärivuorokautista palveluasumista ikäihmisille' }
   ]
 };
 
@@ -1290,19 +1303,19 @@ function avaaLightbox(gal, idx, kartalta, salliNuolet) {
       vNappi.textContent = '🏛️ Lisää kuvia ja tietoa Sairaalamuseosta →';
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => { tultuJoulunavauksesta = (gal === 'joulunavaus2026'); avaaSivu('tekemista'); naytaTekemistaKohde('sairaalamuseo'); };
-                } else if (gal !== 'vesitorni' && ['piirintie8.JPG', 'ilta5.JPG?v=2', 'vesitorni alkuilta.jpg'].includes(k.tiedosto)) {
+                                } else if (gal !== 'vesitorni' && ['piirintie8.JPG', 'ilta5.JPG?v=2', 'vesitorni alkuilta.jpg'].includes(k.tiedosto)) {
       const vtIdx = galleriat.vesitorni.findIndex(x => x.tiedosto === k.tiedosto);
-      vNappi.textContent = '🗼 Selaa kaikkia vesitornikuvia (3) →';
+      vNappi.textContent = `🗼 Selaa kaikkia vesitornikuvia (${galleriat.vesitorni.length}) →`;
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => avaaLightbox('vesitorni', vtIdx >= 0 ? vtIdx : 0, false, true);
         } else if (gal !== 'pajkka' && ['joulu2026_9.JPG', 'joulu2026_10.JPG', '6 ta.jpg'].includes(k.tiedosto)) {
       const pjIdx = galleriat.pajkka.findIndex(x => x.tiedosto === k.tiedosto);
-      vNappi.textContent = '🛋️ Selaa kaikkia Pajkka-kuvia (3) →';
+      vNappi.textContent = `🛋️ Selaa kaikkia Pajkka-kuvia (${galleriat.pajkka.length}) →`;
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => avaaLightbox('pajkka', pjIdx >= 0 ? pjIdx : 0, false, true);
-    } else if (gal !== 'palvelukoti' && ['ilta6.JPG', 'palvelukoti2.jpg'].includes(k.tiedosto)) {
+        } else if (gal !== 'palvelukoti' && ['ilta6.JPG', 'palvelukoti2.jpg', 'iso_palvelukoti.jpg'].includes(k.tiedosto)) {
       const pkIdx = galleriat.palvelukoti.findIndex(x => x.tiedosto === k.tiedosto);
-      vNappi.textContent = '🏡 Selaa kaikkia Palvelukoti-kuvia (2) →';
+      vNappi.textContent = `🏡 Selaa kaikkia Palvelukoti-kuvia (${galleriat.palvelukoti.length}) →`;
       vNappi.style.display = 'inline-block';
       lbKohdeToiminto = () => avaaLightbox('palvelukoti', pkIdx >= 0 ? pkIdx : 0, false, true);
 
@@ -1378,7 +1391,9 @@ const kuvaOtsikkoSanat = [
   'Joulupukki', 'Joulutontut', 'nukketeatteriesitys', 'Paviljonki-rakennusta', 'Paviljonkiin',
   'Rakennustyömaita', 'Rakennus K. Karhun', 'Suihkulähde', 'Nosturit', 'Iina Åman',
   'Sami Asumus', 'Myyntikojuja', 'Vaakunoita', 'Korviksia', 'Kahvia ja nisua',
-  'Puukäsityötä', 'Makuuhoitoa', 'Eristyshuone', 'Tietotekniikka', 'kaukolämpöä', 'Vili-kissa'
+    'Puukäsityötä', 'Makuuhoitoa', 'Eristyshuone', 'Tietotekniikka', 'kaukolämpöä', 'Vili-kissa',
+  'Pääoven', 'Heinälato', 'Oravanpolun', 'Hallintola', 'Hostel Bjorkenheim',
+  'Piirin Eläinklinikka', 'Piirin aula', 'TM-rakennus', 'TP-rakennus', 'TB-rakennus', 'Käpälikön kivipuisto'
 ];
 function muotoileKuvaTeksti(teksti) {
   if (!teksti) return '';
@@ -2123,14 +2138,18 @@ function naytaTekemistaKohde(avain) {
 
   const kortti = document.getElementById('tekemista-kortti');
     let kuvaHtml = '';
-  if (k.reittiKuvat && k.reittiKuvat.length) {
+    if (k.reittiKuvat && k.reittiKuvat.length) {
     kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
-      k.reittiKuvat.map(item => `
+      k.reittiKuvat.map(item => {
+        const maara = Array.isArray(galleriat[item.reitti]) && galleriat[item.reitti].length > 1 ? ` (${galleriat[item.reitti].length})` : '';
+        const otsikko = item.teksti.replace(/\s*\(\d+\)\s*$/, '') + maara;
+        return `
         <figure class="kuva-kortti" onclick="avaaReittiInfo('${item.reitti}')">
-          <img src="${item.kuva}" alt="${item.teksti}" loading="lazy" style="width:100%;height:150px;object-fit:contain;background:#0b0f14" onerror="this.onerror=null;this.src='${item.isoKuva}'">
-          <figcaption style="padding:10px;font-size:.88rem;color:#e2e8f0;text-align:center">${muotoileKuvaTeksti(item.teksti)}</figcaption>
+          <img src="${item.kuva}" alt="${otsikko}" loading="lazy" style="width:100%;height:150px;object-fit:contain;background:#0b0f14" onerror="this.onerror=null;this.src='${item.isoKuva}'">
+          <figcaption style="padding:10px;font-size:.88rem;color:#e2e8f0;text-align:center">${muotoileKuvaTeksti(otsikko)}</figcaption>
         </figure>
-      `).join('') + `</div>`;
+      `;
+      }).join('') + `</div>`;
   } else if (k.galleria && galleriat[k.galleria]) {
     kuvaHtml = `<div class="kuva-ruudukko" style="margin:14px 0">` +
             galleriat[k.galleria].map((item, i) => `
@@ -3086,13 +3105,15 @@ function suljeAaniOpas() {
     galleriaTeksti: '📷 Galleria',
     galleriaToiminto: "avaaSivu('seurala')"
   },
-    2: {
+   2: {
     nimi: 'Hallintola (rakennus 2)',
     lat: 62.769372, lon: 22.831556,
     teksti: 'Historiallinen Hallintola-rakennus Piirin alueella.',
-    kuva: '2 hallintola.jpg', esiKuva: '2 hallintola.jpg',
+    kuva: 'iso_hallintola.jpg', esiKuva: 'pieni_hallintola.jpg',
     gal: 'nk2', idx: 0,
-    audio: 'opas_hallintola.m4a'
+    audio: 'opas_hallintola.m4a',
+    galleriaTeksti: '📷 Galleria',
+    galleriaToiminto: "avaaLightbox('nk2',0,false,true)"
   },
   3: {
     nimi: 'Törnävän Sairaalamuseo',
@@ -3104,7 +3125,7 @@ function suljeAaniOpas() {
     galleriaTeksti: '📷 Galleria',
     galleriaToiminto: "avaaSivu('tekemista');naytaTekemistaKohde('sairaalamuseo')"
   },
-      5: {
+  5: {
     nimi: 'Steiner-koulu (Kauppalantalo)',
     lat: 62.7709, lon: 22.8328,
     teksti: 'Kauppalantalo: Steiner-koulu ja Steiner-päiväkoti Pajulintu.',
