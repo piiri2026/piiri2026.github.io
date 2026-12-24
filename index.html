@@ -1176,11 +1176,14 @@ kapalikko: [
   nk13: [
     { tiedosto: '13 tn.jpg', teksti: 'TN-rakennus' }
   ],
-  nk14: [
+    nk14: [
     { tiedosto: '14 tp kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' },
     { tiedosto: '14 tp rakennus.jpg', teksti: 'TP-rakennus' },
     { tiedosto: 'iso_kehystamo.jpg', teksti: 'TP-rakennus – kehystämö' },
     { tiedosto: 'iso_piirin aula.jpg', teksti: 'TP-rakennus – Piirin aula' }
+  ],
+  nk16: [
+    { tiedosto: '16 piirin_lava.jpg', teksti: 'Piirin lava (rakennus 16)' }
   ],
     vesitorni: [
     { tiedosto: 'piirintie8.JPG', teksti: 'Piirin vanha vesitorni, rakennettu noin 1928' },
@@ -3205,7 +3208,7 @@ function suljeAaniOpas() {
     galleriaTeksti2: '🎭 Hysteria',
     galleriaToiminto2: "avaaSivu('nukketeatteri')"
   },
-   15: {
+     15: {
     nimi: 'Piirin kirkko',
     lat: 62.769110647060124, lon: 22.827426548638286,
     teksti: 'Piirin kirkko: valmistunut 1950 siunauskappeliksi, vihitty kirkoksi 1964.',
@@ -3213,7 +3216,13 @@ function suljeAaniOpas() {
     gal: 'ymparistoIlta', idx: 5,
     audio: 'opas_kirkko.m4a'
   },
-
+  16: {
+    nimi: 'Piirin lava (rakennus 16)',
+    lat: 62.76965, lon: 22.83185,
+    teksti: 'Piirin puistoalueen kesälava ja tapahtumapaikka.',
+    kuva: '16 piirin_lava.jpg', esiKuva: 'pieni_16 piirin_lava.jpg',
+    gal: 'nk16', idx: 0
+  },
   17: {
     nimi: 'Piirintie 11',
     lat: 62.771398, lon: 22.826077,
@@ -3242,7 +3251,7 @@ const numeroKarttaAlueet = [
   { nro: 13, x: 37.2, y: 10.6, w: 2.4, h: 3.4, pyorea: true },
   { nro: 14, x: 55.3, y: 5.0, w: 2.4, h: 3.4, pyorea: true },
   { nro: 15, x: 30.3, y: 3.4, w: 2.4, h: 3.4, pyorea: true },
-  // { nro: 16, x: 73.1, y: 40.3, w: 2.4, h: 3.4, pyorea: true },
+  { nro: 16, x: 73.1, y: 40.3, w: 2.4, h: 3.4, pyorea: true },
   { nro: 17, x: 86.8, y: 3.4, w: 2.4, h: 3.4, pyorea: true }
 ];
 
