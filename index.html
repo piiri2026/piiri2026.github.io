@@ -5126,7 +5126,10 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     } catch (e) {}
     return '';
   }
-  async function haeBottiSaaTiedot(teksti) {
+    async function haeBottiSaaTiedot(teksti) {
+    if (/(kaasuti|suuti|gasgas|enduro|ktm|husqvarna|neula|mäntä|sylinteri|2t-öljy)/i.test(teksti)) {
+      return null;
+    }
     if (!/(sää|säät|lämpö|aste|pakkas|lunta|lumi|räntä|räntää|sataa|sade|aurinko|paistaa|tuuli|tuule|liukas|jää|ajokeli|ennuste|huomenna|ylihuomenna|viikonlop)/i.test(teksti)) {
       return null;
     }
