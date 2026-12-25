@@ -5193,24 +5193,32 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       lon = window.viimeSaaPaikka.lon;
     }
     const ehdokas = (onSeinajoki || (onJatkoViittaus && window.viimeSaaPaikka)) ? null : sanat.find(s => !ohitaSanat.includes(s.toLowerCase()));
-    if (ehdokas) {
-      const poikkeusKunnat = [
-        [/^parais/i, 'Parainen'], [/^helsing/i, 'Helsinki'], [/^tampere/i, 'Tampere'],
-        [/^turu/i, 'Turku'], [/^oulu/i, 'Oulu'], [/^jyväskyl/i, 'Jyväskylä'],
-        [/^vaasa/i, 'Vaasa'], [/^lapua/i, 'Lapua'], [/^ilmajo/i, 'Ilmajoki'],
-        [/^kurik/i, 'Kurikka'], [/^kauhava/i, 'Kauhava'], [/^alavud|^alavus/i, 'Alavus'],
-        [/^ähtär/i, 'Ähtäri'], [/^kuopio/i, 'Kuopio'], [/^lahe|^laht/i, 'Lahti'],
-        [/^pori/i, 'Pori'], [/^rovaniem/i, 'Rovaniemi'], [/^kokkol/i, 'Kokkola']
-      ];
-      const osumaPoikkeus = poikkeusKunnat.find(([rx]) => rx.test(ehdokas));
-      let hakuNimi = osumaPoikkeus ? osumaPoikkeus[1] : ehdokas
-        .replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|han|hän|hun|hyn|hon|hön|aan|ään|een|iin|oon|uun|yyn|n)$/i, '')
-        .replace(/nieme$/i, 'niemi')
-        .replace(/järve$/i, 'järvi')
-        .replace(/joe$/i, 'joki')
-        .replace(/koske$/i, 'koski')
-        .replace(/lahe$/i, 'lahti');
-      if (hakuNimi.length < 3) hakuNimi = ehdokas;
+        if (ehdokas) {
+      if (!window.kunnatSanakirja) {
+        try {
+          const kRes = await fetch('./kunnat.json');
+          if (kRes.ok) window.kunnatSanakirja = await kRes.json();
+        } catch (e) {}
+      }
+      const pieniEhdokas = ehdokas.toLowerCase();
+      let hakuNimi = '';
+      if (window.kunnatSanakirja) {
+        const osumaAvain = Object.keys(window.kunnatSanakirja)
+          .sort((a, b) => b.length - a.length)
+          .find(avain => pieniEhdokas.startsWith(avain));
+        if (osumaAvain) hakuNimi = window.kunnatSanakirja[osumaAvain];
+      }
+      if (!hakuNimi) {
+        hakuNimi = ehdokas
+          .replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|han|hän|hun|hyn|hon|hön|aan|ään|een|iin|oon|uun|yyn|n)$/i, '')
+          .replace(/nieme$/i, 'niemi')
+          .replace(/järve$/i, 'järvi')
+          .replace(/joe$/i, 'joki')
+          .replace(/koske$/i, 'koski')
+          .replace(/lahe$/i, 'lahti');
+        if (hakuNimi.length < 3) hakuNimi = ehdokas;
+      }
+
       try {
         const geoUrl = 'https://nominatim.openstreetmap.' + 'org/search?format=json&countrycodes=fi&limit=5&q=' + encodeURIComponent(hakuNimi + ', Finland');
         const geoRes = await fetch(geoUrl);
