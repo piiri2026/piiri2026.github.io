@@ -5045,11 +5045,13 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       aktiivinenBottiAihe = 'gasgas';
     } else if (/(ktm|kotari|husqvarna|husse|beta|peetta|tm\s*en|temmi)/i.test(q)) {
       aktiivinenBottiAihe = 'muu_pyora';
-    } else if (/(seurala|verstas|hysteria|vesitorni|sairaalamuseo|piirintie|kirkko|tori|paviljonki|käpälikkö|oravapolku|kyrkösjärv|sää|ennuste|vitsi|nimipäiv|koskenala|provinssi|seinäjo)/i.test(q)) {
+        } else if (/(seurala|verstas|hysteria|vesitorni|sairaalamuseo|piirintie|kirkko|tori|paviljonki|käpälikkö|oravapolku|kyrkösjärv|sää|ennuste|vitsi|nimipäiv|koskenala|provinssi|seinäjo)/i.test(q)) {
       aktiivinenBottiAihe = '';
     }
     return aktiivinenBottiAihe;
   }
+  const seinajokiMuistiOhje = 'PAIKKAMUISTI: Oletuskaupunkina on koko keskustelun ajan Seinäjoki (mukaan lukien kantakaupunki sekä liitosalueet Nurmo, Ylistaro ja Peräseinäjoki), ellei käyttäjä erikseen mainitse muuta kuntaa. Jos kysymyksestä on epäselvää tarkoitetaanko kantakaupunkia vai esimerkiksi Nurmoa, Ylistaroa, Peräseinäjokea tai naapurikuntaa (kuten Ilmajoki/Lapua), kysy lyhyesti murteella tarkennusta ennen kuin arvailet.';
+
   function teeGasgasKortitHtml(lista, otsikko) {
     const napit = lista.map(g => {
       gasgasNahdyt.add(g.tiedosto);
@@ -5373,7 +5375,7 @@ Vanha vesitorni (1928). Seurala (Seuralantie 1, 1928, Axel Mörne; älä sekoita
         : (aktiivinenBottiAihe === 'muu_pyora'
             ? 'KESKUSTELUN NYKYINEN AIHE: Enduro-/moottoripyöräkeskustelu. Jatka tästä aiheesta kunnes käyttäjä vaihtaa aihetta. '
             : '');
-      const tuoreKonteksti = `${aiheMuistiOhje}${saaTulos ? saaTulos.konteksti + ' ' : ''}Päivä ja nimipäivä: ${tuorePaiva}. Kello: ${tuoreKello}. ${omaSaaTeksti}` + konteksti;
+            const tuoreKonteksti = `${seinajokiMuistiOhje} ${aiheMuistiOhje}${saaTulos ? saaTulos.konteksti + ' ' : ''}Päivä ja nimipäivä: ${tuorePaiva}. Kello: ${tuoreKello}. ${omaSaaTeksti}` + konteksti;
       const pyyntoRunko = JSON.stringify({ kysymys: teksti, konteksti: tuoreKonteksti, historia: chatHistoria.slice(-10).join('\n') });
 
       const kuvaOsumat = /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti) ? etsiSivustonKuvat(teksti) : [];
