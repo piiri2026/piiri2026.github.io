@@ -5171,67 +5171,72 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     } catch (e) {}
     return '';
   }
-    async function haeBottiSaaTiedot(teksti) {
-    if (/(kaasuti|suuti|gasgas|enduro|ktm|husqvarna|neula|mäntä|sylinteri|2t-öljy)/i.test(teksti)) {
+      async function haeBottiSaaTiedot(teksti) {
+    if (/(kaasuti|suuti|gasgas|gas\s*gas|gassu|enduro|enska|ktm|kotari|husqvarna|husse|neula|mäntä|sylinteri|2t-öljy|osake|osakke|kurssi|pörssi|lätkä|jääkiek)/i.test(teksti)) {
       return null;
     }
-    if (!/(sää|säät|lämpö|aste|pakkas|lunta|lumi|räntä|räntää|sataa|sade|aurinko|paistaa|tuuli|tuule|liukas|jää|ajokeli|ennuste|huomenna|ylihuomenna|viikonlop)/i.test(teksti)) {
+    if (!/(sää|säät|lämpö|aste|pakkas|lunta|lumi|räntä|räntää|sataa|sade|aurinko|paistaa|tuuli|tuule|liukas|jää|ajokeli|ennuste|keli|kelit|keliä)/i.test(teksti)) {
       return null;
     }
     const onEnnuste = /(ennuste|huomenna|ylihuomenna|viikonlop|lähipäiv|tuleva|ensi viik)/i.test(teksti);
-                    const sanat = (teksti.match(/\b([a-zåäöA-ZÅÄÖ\-]{3,28})\b/g) || []).reverse();
-        const ohitaSanat = ['sää', 'säät', 'säätä', 'säästä', 'lämpö', 'lämpötila', 'aste', 'asteita', 'astetta', 'pakkas', 'pakkasta', 'lunta', 'lumi', 'räntä', 'räntää', 'sataa', 'sade', 'aurinko', 'paistaa', 'tuuli', 'tuulee', 'liukas', 'liukasta', 'jää', 'jäätä', 'ajokeli', 'ennuste', 'ennusteen', 'tänään', 'huomenna', 'ylihuomenna', 'viikonloppu', 'viikonloppuna', 'lähipäivinä', 'onko', 'paljonko', 'mikä', 'mitä', 'millainen', 'millanen', 'minkälainen', 'hyvä', 'hyvää', 'huono', 'huonoa', 'kiva', 'kaunis', 'kylmä', 'lämmin', 'tuleeko', 'tuleekohan', 'sataako', 'paistaako', 'seinäjoella', 'seinäjoen', 'seinäjoelle', 'seinäjoki', 'piirillä', 'piirin', 'kyrkösjärvellä', 'suomessa', 'nyt', 'vielä', 'vai', 'tai', 'ja', 'on', 'se', 'missä', 'koska', 'kuinka', 'entä', 'entäs', 'miltä', 'näyttää', 'siellä', 'sielä', 'täällä', 'täälä', 'tuolla', 'tuala', 'sinne', 'tänne', 'keli', 'keliä', 'olosuhde', 'olosuhteet'];
-            let kohdeNimi = 'Seinäjoki';
+    const sanat = (teksti.match(/\b([a-zåäöA-ZÅÄÖ\-]{3,28})\b/g) || []).reverse();
+    const ohitaSanat = ['sää', 'säät', 'säätä', 'säästä', 'lämpö', 'lämpötila', 'aste', 'asteita', 'astetta', 'pakkas', 'pakkasta', 'lunta', 'lumi', 'räntä', 'räntää', 'sataa', 'sade', 'aurinko', 'paistaa', 'tuuli', 'tuulee', 'liukas', 'liukasta', 'jää', 'jäätä', 'ajokeli', 'ennuste', 'ennusteen', 'tänään', 'huomenna', 'ylihuomenna', 'viikonloppu', 'viikonloppuna', 'lähipäivinä', 'onko', 'paljonko', 'mikä', 'mitä', 'millainen', 'millanen', 'minkälainen', 'hyvä', 'hyvää', 'huono', 'huonoa', 'kiva', 'kaunis', 'kylmä', 'lämmin', 'tuleeko', 'tuleekohan', 'sataako', 'paistaako', 'seinäjoella', 'seinäjoen', 'seinäjoelle', 'seinäjoki', 'piirillä', 'piirin', 'kyrkösjärvellä', 'suomessa', 'nyt', 'vielä', 'vai', 'tai', 'ja', 'on', 'se', 'missä', 'koska', 'kuinka', 'entä', 'entäs', 'miltä', 'näyttää', 'siellä', 'sielä', 'täällä', 'täälä', 'tuolla', 'tuala', 'sinne', 'tänne', 'keli', 'keliä', 'olosuhde', 'olosuhteet'];
+    if (!window.kunnatSanakirja) {
+      try {
+        const kRes = await fetch('./kunnat.json');
+        if (kRes.ok) window.kunnatSanakirja = await kRes.json();
+      } catch (e) {}
+    }
+    let kohdeNimi = 'Seinäjoki';
     let lat = 62.7903, lon = 22.8403;
     const onSeinajoki = /(seinäjo|piirillä|piirin|kyrkösjärv)/i.test(teksti);
     if (onSeinajoki) window.viimeSaaPaikka = null;
-    const ehdokas = onSeinajoki ? null : sanat.find(s => !ohitaSanat.includes(s.toLowerCase()));
+    let loydettyKunta = '';
+    if (!onSeinajoki && window.kunnatSanakirja) {
+      const avaimet = Object.keys(window.kunnatSanakirja).sort((a, b) => b.length - a.length);
+      for (const s of sanat) {
+        const ps = s.toLowerCase();
+        if (ohitaSanat.includes(ps)) continue;
+        const osuma = avaimet.find(av => ps.startsWith(av));
+        if (osuma) {
+          loydettyKunta = window.kunnatSanakirja[osuma];
+          break;
+        }
+      }
+    }
+    const ehdokas = onSeinajoki ? null : (loydettyKunta || sanat.find(s => !ohitaSanat.includes(s.toLowerCase())));
     if (!onSeinajoki && !ehdokas && window.viimeSaaPaikka) {
       kohdeNimi = window.viimeSaaPaikka.nimi;
       lat = window.viimeSaaPaikka.lat;
       lon = window.viimeSaaPaikka.lon;
     }
     if (ehdokas) {
-      if (!window.kunnatSanakirja) {
-        try {
-          const kRes = await fetch('./kunnat.json');
-          if (kRes.ok) window.kunnatSanakirja = await kRes.json();
-        } catch (e) {}
-      }
-      const pieniEhdokas = ehdokas.toLowerCase();
-      let hakuNimi = '';
-      if (window.kunnatSanakirja) {
-        const osumaAvain = Object.keys(window.kunnatSanakirja)
-          .sort((a, b) => b.length - a.length)
-          .find(avain => pieniEhdokas.startsWith(avain));
-        if (osumaAvain) hakuNimi = window.kunnatSanakirja[osumaAvain];
-      }
-      if (!hakuNimi) {
-        hakuNimi = ehdokas
-          .replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|han|hän|hun|hyn|hon|hön|aan|ään|een|iin|oon|uun|yyn|n)$/i, '')
-          .replace(/nieme$/i, 'niemi')
-          .replace(/järve$/i, 'järvi')
-          .replace(/joe$/i, 'joki')
-          .replace(/koske$/i, 'koski')
-          .replace(/lahe$/i, 'lahti');
-        if (hakuNimi.length < 3) hakuNimi = ehdokas;
-      }
+      const hakuNimi = loydettyKunta || ehdokas
+        .replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|han|hän|hun|hyn|hon|hön|aan|ään|een|iin|oon|uun|yyn|n)$/i, '')
+        .replace(/nieme$/i, 'niemi')
+        .replace(/järve$/i, 'järvi')
+        .replace(/joe$/i, 'joki')
+        .replace(/koske$/i, 'koski')
+        .replace(/lahe$/i, 'lahti');
       try {
         const geoUrl = 'https://nominatim.openstreetmap.' + 'org/search?format=json&countrycodes=fi&limit=5&q=' + encodeURIComponent(hakuNimi + ', Finland');
         const geoRes = await fetch(geoUrl);
         const geoData = await geoRes.json();
         const kunta = Array.isArray(geoData)
-          ? (geoData.find(g => ['boundary', 'place'].includes(g.class) && !/aeroway|railway|highway|amenity/.test(g.class)) || geoData[0])
+          ? geoData.find(g => ['boundary', 'place'].includes(g.class) && !/aeroway|railway|highway|amenity/.test(g.class))
           : null;
-                if (kunta) {
+        if (kunta) {
           lat = parseFloat(kunta.lat);
           lon = parseFloat(kunta.lon);
           kohdeNimi = (kunta.name || hakuNimi).trim();
+          window.viimeSaaPaikka = { nimi: kohdeNimi, lat, lon };
+        } else if (!loydettyKunta && window.viimeSaaPaikka) {
+          kohdeNimi = window.viimeSaaPaikka.nimi;
+          lat = window.viimeSaaPaikka.lat;
+          lon = window.viimeSaaPaikka.lon;
         }
-        window.viimeSaaPaikka = { nimi: kohdeNimi, lat, lon };
       } catch (e) {}
     }
-
 
     const koodiKuvaus = k => k === 0 ? 'selkeää ja aurinkoista' : k <= 2 ? 'puolipilvistä' : k === 3 ? 'pilvistä' : k <= 48 ? 'sumuista' : k <= 57 ? 'tihkusadetta' : k <= 67 ? 'vesisadetta' : k <= 77 ? 'lumisadetta' : k <= 82 ? 'sadekuuroja' : k <= 86 ? 'lumikuuroja' : 'ukkoskuuroja';
         try {
