@@ -4008,6 +4008,12 @@ aloitaTaustaKierto();
 // 1. KÄSIN HALLITTAVA LISTA (salatut uutuudet ja kokonaan uudet valikot)
 const uudetTiedot = [
   {
+    pvm: '2026-12-25',
+    teksti: '🗺️ Kartat uudistettu: kaikki kohteet numeroitu nastoihin ja lähipalvelut päivitetty',
+    salattu: false,
+    toiminto: () => avaaSivu('kartat')
+  },
+  {
     pvm: '2026-12-24',
     teksti: '🎄 Uusia joulukuvia Muksut-galleriassa (8 kpl)',
     salattu: true,
@@ -4062,12 +4068,6 @@ const uudetTiedot = [
     toiminto: () => { const b = document.getElementById('piiriBottiNappi'); if (b) b.click(); }
   },
   {
-    pvm: '2026-12-15',
-    teksti: '🎧 Uusi toiminto: Piirin alueen interaktiivinen ääniopas kartalla',
-    salattu: false,
-    toiminto: () => avaaSivu('kartat')
-  },
-  {
     pvm: '2026-12-13',
     teksti: '🧠 Uusi osio: Juonnettu Piiri-visa (Alle 18 v & Yli 18 v)',
     salattu: false,
@@ -4079,7 +4079,6 @@ const uudetTiedot = [
     salattu: false,
     toiminto: () => { avaaSivu('piirintie11'); vaihdaPiirintieKansio('vertailu', true); }
   },
-
   {
     pvm: '2026-12-11',
     teksti: '🎵 Uusi kappale: Hyvää joulua teille',
