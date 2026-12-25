@@ -5180,7 +5180,7 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     }
     const onEnnuste = /(ennuste|huomenna|ylihuomenna|viikonlop|lähipäiv|tuleva|ensi viik)/i.test(teksti);
                     const sanat = (teksti.match(/\b([a-zåäöA-ZÅÄÖ\-]{3,28})\b/g) || []).reverse();
-    const ohitaSanat = ['sää', 'säät', 'säätä', 'säästä', 'lämpö', 'lämpötila', 'aste', 'asteita', 'astetta', 'pakkas', 'pakkasta', 'lunta', 'lumi', 'räntä', 'räntää', 'sataa', 'sade', 'aurinko', 'paistaa', 'tuuli', 'tuulee', 'liukas', 'liukasta', 'jää', 'jäätä', 'ajokeli', 'ennuste', 'ennusteen', 'tänään', 'huomenna', 'ylihuomenna', 'viikonloppu', 'viikonloppuna', 'lähipäivinä', 'onko', 'paljonko', 'mikä', 'mitä', 'millainen', 'millanen', 'minkälainen', 'hyvä', 'hyvää', 'huono', 'huonoa', 'kiva', 'kaunis', 'kylmä', 'lämmin', 'tuleeko', 'tuleekohan', 'sataako', 'paistaako', 'seinäjoella', 'seinäjoen', 'seinäjoelle', 'seinäjoki', 'piirillä', 'piirin', 'kyrkösjärvellä', 'suomessa', 'nyt', 'vielä', 'vai', 'tai', 'ja', 'on', 'se', 'missä', 'koska', 'kuinka', 'entä', 'entäs', 'miltä', 'näyttää', 'siellä', 'täällä', 'keli', 'keliä', 'olosuhde', 'olosuhteet'];
+        const ohitaSanat = ['sää', 'säät', 'säätä', 'säästä', 'lämpö', 'lämpötila', 'aste', 'asteita', 'astetta', 'pakkas', 'pakkasta', 'lunta', 'lumi', 'räntä', 'räntää', 'sataa', 'sade', 'aurinko', 'paistaa', 'tuuli', 'tuulee', 'liukas', 'liukasta', 'jää', 'jäätä', 'ajokeli', 'ennuste', 'ennusteen', 'tänään', 'huomenna', 'ylihuomenna', 'viikonloppu', 'viikonloppuna', 'lähipäivinä', 'onko', 'paljonko', 'mikä', 'mitä', 'millainen', 'millanen', 'minkälainen', 'hyvä', 'hyvää', 'huono', 'huonoa', 'kiva', 'kaunis', 'kylmä', 'lämmin', 'tuleeko', 'tuleekohan', 'sataako', 'paistaako', 'seinäjoella', 'seinäjoen', 'seinäjoelle', 'seinäjoki', 'piirillä', 'piirin', 'kyrkösjärvellä', 'suomessa', 'nyt', 'vielä', 'vai', 'tai', 'ja', 'on', 'se', 'missä', 'koska', 'kuinka', 'entä', 'entäs', 'miltä', 'näyttää', 'siellä', 'sielä', 'täällä', 'täälä', 'tuolla', 'tuala', 'sinne', 'tänne', 'keli', 'keliä', 'olosuhde', 'olosuhteet'];
             let kohdeNimi = 'Seinäjoki';
     let lat = 62.7903, lon = 22.8403;
     const onSeinajoki = /(seinäjo|piirillä|piirin|kyrkösjärv)/i.test(teksti);
@@ -5223,12 +5223,12 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
         const kunta = Array.isArray(geoData)
           ? (geoData.find(g => ['boundary', 'place'].includes(g.class) && !/aeroway|railway|highway|amenity/.test(g.class)) || geoData[0])
           : null;
-        if (kunta) {
+                if (kunta) {
           lat = parseFloat(kunta.lat);
           lon = parseFloat(kunta.lon);
           kohdeNimi = (kunta.name || hakuNimi).trim();
-          window.viimeSaaPaikka = { nimi: kohdeNimi, lat, lon };
         }
+        window.viimeSaaPaikka = { nimi: kohdeNimi, lat, lon };
       } catch (e) {}
     }
 
