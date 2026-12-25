@@ -6,8 +6,7 @@
 <title>Seinäjoen Piiri & Kyrkösjärvi – Valokuvia, kartat ja reitit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <meta name="google-site-verification" content="JBMT5L6hNFE4xIOPgS5WIb88w_Ohgie5TWHw8W2ShVU" />
 <meta name="description" content="Valokuvia ja karttoja Seinäjoen Piirin alueelta (Piirintie 11, vanha vesitorni, Seurala, Sairaalamuseo) sekä Kyrkösjärven luontopolut, esteetön luontopolku ja ulkoilureitit.">
@@ -350,9 +349,10 @@ img[loading="lazy"]{aspect-ratio:16/9}
 
 <body>
 <div id="etusivuTausta" aria-hidden="true">
-  <div id="taustaKerrosA" class="tausta-kerros aktiivinen" style="background-image:url('taustakuva1.jpg')"></div>
+  <div id="taustaKerrosA" class="tausta-kerros aktiivinen"></div>
   <div id="taustaKerrosB" class="tausta-kerros"></div>
 </div>
+
 <header class="ylapalkki" id="ylaPalkki">
 
     <button type="button" class="koti-nappi" onclick="palaaEtusivulle()" title="Palaa etusivulle">
@@ -538,7 +538,8 @@ img[loading="lazy"]{aspect-ratio:16/9}
 
             <div id="tabSisaltoIlmakuva" style="display:none;margin-top:12px;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(255,255,255,0.12);text-align:center">
         <p style="margin:0 0 10px;color:#cbd5e1;font-size:0.88rem;text-align:left">Alueen historiallisten rakennusten ja toimijoiden numerointi (1–17). Klikkaa kuvaa suurentaaksesi:</p>
-        <img src="piiri_ilmakuvakartta.jpg" alt="Piirin alueen ilmakuva ja rakennusten numerokartta 1–17" onclick="avaaNumeroKartta()" style="width:100%;border-radius:10px;cursor:pointer;border:1px solid rgba(180,155,130,0.4)">
+                <img src="piiri_ilmakuvakartta.jpg" alt="Piirin alueen ilmakuva ja rakennusten numerokartta 1–17" loading="lazy" onclick="avaaNumeroKartta()" style="width:100%;border-radius:10px;cursor:pointer;border:1px solid rgba(180,155,130,0.4)">
+
         <p style="margin:8px 0 0;color:#94a3b8;font-size:0.78rem">Kuva: Seinäjoen Piirin opaskartta · Napauta kuvaa ja klikkaa numeroita 1, 3, 7, 11, 15 tai 17</p>
       </div>
 
@@ -798,7 +799,7 @@ img[loading="lazy"]{aspect-ratio:16/9}
     <div class="modal" id="lightboxModal" style="z-index:2500" onclick="if(event.target===this)this.classList.remove('avoin')">
   <button class="sulje" aria-label="Sulje" onclick="document.getElementById('lightboxModal').classList.remove('avoin')">&times;</button>
   <button class="lb-nuoli" aria-label="Edellinen kuva" style="left:10px" onclick="vaihdaKuva(-1)">❮</button>
-    <div class="lb-sisalto"><img id="lbKuva" alt="Suurennettu valokuva"><p class="lb-teksti" id="lbTeksti"></p><p class="lb-laskuri" id="lbLaskuri"></p><button type="button" id="lbVerstasNappi" class="nappi" style="display:none;margin:12px 6px 0;padding:8px 16px;font-size:.82rem;white-space:normal;line-height:1.3;max-width:90vw" onclick="siirryVerstaalle()">🍽️ Lisää tietoa Verstaasta? →</button><button type="button" id="lbHysteriaNappi" class="nappi nappi-toinen" style="display:none;margin:12px 6px 0;padding:8px 16px;font-size:.82rem;white-space:normal;line-height:1.3;max-width:90vw" onclick="document.getElementById('lightboxModal').classList.remove('avoin');avaaSivu('nukketeatteri')">🎭 Teatteri Hysteria →</button></div>
+        <div class="lb-sisalto"><img id="lbKuva" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Suurennettu valokuva"><p class="lb-teksti" id="lbTeksti"></p><p class="lb-laskuri" id="lbLaskuri"></p><button type="button" id="lbVerstasNappi" class="nappi" style="display:none;margin:12px 6px 0;padding:8px 16px;font-size:.82rem;white-space:normal;line-height:1.3;max-width:90vw" onclick="siirryVerstaalle()">🍽️ Lisää tietoa Verstaasta? →</button><button type="button" id="lbHysteriaNappi" class="nappi nappi-toinen" style="display:none;margin:12px 6px 0;padding:8px 16px;font-size:.82rem;white-space:normal;line-height:1.3;max-width:90vw" onclick="document.getElementById('lightboxModal').classList.remove('avoin');avaaSivu('nukketeatteri')">🎭 Teatteri Hysteria →</button></div>
 
   <button class="lb-nuoli" aria-label="Seuraava kuva" style="right:10px" onclick="vaihdaKuva(1)">❯</button>
 </div>
