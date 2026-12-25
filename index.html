@@ -2715,8 +2715,24 @@ function alustaPiiriKartta() {
     dragging: !onMobiili,
     tap: !onMobiili,
     touchZoom: true,
-    zoomControl: true
-  }).setView([62.7704, 22.8255], 15);
+        zoomControl: true
+  }).setView([62.7702, 22.8298], 15);
+  window.keskitaPiiriKarttaNakyma = function(onPalvelut) {
+    if (!piiriKartta) return;
+    const taso = onPalvelut ? window.lahipalvelutLayer : window.piiriKohteetLayer;
+    const pisteet = [];
+    if (taso && typeof taso.eachLayer === 'function') {
+      taso.eachLayer(l => { if (l.getLatLng) pisteet.push(l.getLatLng()); });
+    }
+    if (pisteet.length) {
+      piiriKartta.fitBounds(L.latLngBounds(pisteet), {
+        padding: onPalvelut ? L.point(28, 28) : L.point(26, 26),
+        maxZoom: onPalvelut ? 13 : 15
+      });
+    } else {
+      piiriKartta.setView(onPalvelut ? [62.7718, 22.8320] : [62.7702, 22.8298], onPalvelut ? 13 : 15);
+    }
+  };
   if (onMobiili) {
     el.addEventListener('touchstart', e => {
       if (e.touches.length >= 2) piiriKartta.dragging.enable();
@@ -2726,13 +2742,12 @@ function alustaPiiriKartta() {
       piiriKartta.dragging.disable();
     }, { passive: true });
   }
-
   L.tileLayer('https://{s}.tile.openstreetmap.' + 'org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap'
   }).addTo(piiriKartta);
   piiriKartta.on('popupclose', () => {
     const onPalvelut = document.getElementById('tabSisaltoPalvelut')?.style.display === 'block';
-    piiriKartta.setView(onPalvelut ? [62.7705, 22.8315] : [62.7704, 22.8255], onPalvelut ? 13 : 15);
+    window.keskitaPiiriKarttaNakyma(onPalvelut);
   });
 
                   const kohteet = [
@@ -2878,11 +2893,11 @@ function alustaPiiriKartta() {
         piiriKartta.setView([p.lat, p.lon], 15, { animate: true });
         marker.openPopup();
       };
-      palveluListaEl.appendChild(btn);
+            palveluListaEl.appendChild(btn);
     }
   });
+  if (window.keskitaPiiriKarttaNakyma) window.keskitaPiiriKarttaNakyma(false);
 }
-
 
 let aktiivinenOpasNappi = null;
 function soitaAaniOpas(nimi, tiedosto, nappi) {
@@ -3292,13 +3307,13 @@ function vaihdaKarttaTab(tab) {
   if (piiriKartta && window.piiriKierrosLayer && tab !== 'kierros') {
     piiriKartta.removeLayer(window.piiriKierrosLayer);
   }
-  if (tab === 'kohteet') {
+    if (tab === 'kohteet') {
     if (kSis) kSis.style.display = 'block';
     if (kBtn) { kBtn.style.background = '#b49b82'; kBtn.style.color = '#fff'; }
     if (piiriKartta && window.piiriKohteetLayer && window.lahipalvelutLayer) {
       piiriKartta.removeLayer(window.lahipalvelutLayer);
       piiriKartta.addLayer(window.piiriKohteetLayer);
-      piiriKartta.setView([62.7704, 22.8255], 15);
+      if (window.keskitaPiiriKarttaNakyma) window.keskitaPiiriKarttaNakyma(false);
     }
   } else if (tab === 'palvelut') {
     if (pSis) pSis.style.display = 'block';
@@ -3306,7 +3321,7 @@ function vaihdaKarttaTab(tab) {
     if (piiriKartta && window.piiriKohteetLayer && window.lahipalvelutLayer) {
       piiriKartta.removeLayer(window.piiriKohteetLayer);
       piiriKartta.addLayer(window.lahipalvelutLayer);
-      piiriKartta.setView([62.7705, 22.8315], 13);
+      if (window.keskitaPiiriKarttaNakyma) window.keskitaPiiriKarttaNakyma(true);
     }
   } else if (tab === 'kierros') {
     if (rSis) rSis.style.display = 'block';
