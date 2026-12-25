@@ -4389,10 +4389,11 @@ document.getElementById('lomake').addEventListener('submit', async function(e) {
 });
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    regs.forEach(r => r.unregister());
   });
 }
+
 
 document.querySelectorAll('header nav > a, header nav > button, header nav > div > button, header .ota-yhteytta, [id^="btn-p11-"], [id^="btn-tek-"]').forEach(el => {
   if (el.querySelector('.viiva-teksti')) return;
