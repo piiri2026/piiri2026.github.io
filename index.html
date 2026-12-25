@@ -5069,10 +5069,42 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
       const naytettavat = jaljella.length ? jaljella : gasgasKuvat;
       return teeGasgasKortitHtml(naytettavat, jaljella.length ? 'Täs on loput kuvat tästä laitteesta:' : 'Täs on kaikki kuvat tästä laitteesta:');
     }
-    if (!jaljella.length) return '';
+        if (!jaljella.length) return '';
     const valittu = jaljella.find(g => g.sanat.some(s => q.includes(s))) || jaljella[0];
     return teeGasgasKortitHtml([valittu], 'Täs on kuva tuosta laitteesta:');
   }
+  const mopoPoliisiKuvat = [
+    'images (2).jpg',
+    'Näyttökuva 2026-12-25 205531.jpg',
+    'Näyttökuva 2026-12-25 205449.jpg',
+    'Näyttökuva 2026-12-25 205354.jpg'
+  ];
+  let mopoPoliisiNahdyt = new Set();
+  function teePelkatKuvatHtml(lista) {
+    const napit = lista.map(tiedosto => {
+      mopoPoliisiNahdyt.add(tiedosto);
+      return `<button type="button" onclick="avaaYksittainenKuva('${tiedosto}','')" style="display:block;width:100%;margin-top:6px;padding:0;background:transparent;border:1px solid rgba(180,155,130,.45);border-radius:8px;overflow:hidden;cursor:pointer"><img src="${tiedosto}" alt="" style="width:100%;max-height:175px;object-fit:cover;display:block"></button>`;
+    }).join('');
+    return `<div style="margin-top:6px">${napit}</div>`;
+  }
+  function poimiMopoPoliisiKuva(teksti) {
+    const q = teksti.toLowerCase();
+    const osuuAihe = /(crossi|krossi|kevari|mopo|piikki|teho|virity|viritet|kuri|kurist|täysteho|\btt\b|tehari|paisari|poliisi|maija|sinivuok|ratsia|sakko)/i.test(q);
+    if (osuuAihe) {
+      if (aktiivinenBottiAihe !== 'mopo_poliisi') mopoPoliisiNahdyt.clear();
+      aktiivinenBottiAihe = 'mopo_poliisi';
+    }
+    if (aktiivinenBottiAihe !== 'mopo_poliisi') return '';
+    const pyytaaLisaa = /(muita|lisää|toinen|toisia|kaikki|vielä|kuva|kuvia|kuvaa|näytä)/i.test(q);
+    const jaljella = mopoPoliisiKuvat.filter(f => !mopoPoliisiNahdyt.has(f));
+    if (pyytaaLisaa) {
+      const naytettavat = jaljella.length ? jaljella : mopoPoliisiKuvat;
+      return teePelkatKuvatHtml(naytettavat);
+    }
+    if (!jaljella.length) return '';
+    return teePelkatKuvatHtml([jaljella[0]]);
+  }
+
 
             let pbViestiVuoro = 0;
    lomake.addEventListener('submit', () => {
@@ -5432,16 +5464,17 @@ Vanha vesitorni (1928). Seurala (Seuralantie 1, 1928, Axel Mörne; älä sekoita
                 const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
           : d.vastaus.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
-                        const onMoottoripyoraAihe = Boolean(aktiivinenBottiAihe) || /(kaasuti|suuti|gasgas|gas\s*gas|gassu|enduro|enska|ktm|kotari|husqvarna|husse|beta|neula|mäntä|sylinteri|2t-öljy|piikki|tehari|paisari|änär|kevari)/i.test(teksti);
+                                const mopoPoliisiHtml = poimiMopoPoliisiKuva(teksti);
+        const onMoottoripyoraAihe = Boolean(aktiivinenBottiAihe) || /(kaasuti|suuti|gasgas|gas\s*gas|gassu|enduro|enska|ktm|kotari|husqvarna|husse|beta|neula|mäntä|sylinteri|2t-öljy|piikki|tehari|paisari|änär|kevari|crossi|mopo|virity|poliisi|ratsia)/i.test(teksti);
         const saaHtml = (saaTulos && !onMoottoripyoraAihe) ? saaTulos.korttiHtml : '';
         const gasgasHtml = poimiGasgasKuva(teksti);
-        const karttaHtml = (kuvaHtml || saaHtml || gasgasHtml) ? '' : await teePiiriKarttaKortti(teksti, d.vastaus);
+        const karttaHtml = (kuvaHtml || saaHtml || gasgasHtml || mopoPoliisiHtml) ? '' : await teePiiriKarttaKortti(teksti, d.vastaus);
         if (omaVuoro !== pbViestiVuoro) return;
-        const huumoriEstetty = Boolean(kuvaHtml) || Boolean(saaHtml) || Boolean(gasgasHtml) || Boolean(karttaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
+        const huumoriEstetty = Boolean(kuvaHtml) || Boolean(saaHtml) || Boolean(gasgasHtml) || Boolean(mopoPoliisiHtml) || Boolean(karttaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
         const huumoriHtml = poimiHuumoriKuva(teksti, huumoriEstetty);
         const kokoHtml = (kuvaHtml
           ? (onRuuhkaVirhe ? kuvaHtml : `${kuvaHtml}<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.28)">Lisätietoa ja muita lähteitä: ${loppuTeksti}</div>`)
-          : loppuTeksti) + gasgasHtml + saaHtml + karttaHtml + huumoriHtml;
+          : loppuTeksti) + gasgasHtml + mopoPoliisiHtml + saaHtml + karttaHtml + huumoriHtml;
         const perusAani = kuvaHtml ? (onRuuhkaVirhe ? 'Tarkoititko jotakin näistä sivuston kuvista?' : 'Tarkoititko jotakin näistä sivuston kuvista? ' + d.vastaus) : loppuTeksti;
         lisaaViesti(kokoHtml, 'botti', huumoriHtml ? `${perusAani} Ootkos nähäny tätä kuvaa? Heh heh!` : perusAani);
         return;
