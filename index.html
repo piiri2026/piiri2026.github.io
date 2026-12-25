@@ -5181,12 +5181,29 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
     const onEnnuste = /(ennuste|huomenna|ylihuomenna|viikonlop|lähipäiv|tuleva|ensi viik)/i.test(teksti);
                     const sanat = (teksti.match(/\b([a-zåäöA-ZÅÄÖ\-]{3,28})\b/g) || []).reverse();
     const ohitaSanat = ['sää', 'säät', 'säätä', 'säästä', 'lämpö', 'lämpötila', 'aste', 'asteita', 'astetta', 'pakkas', 'pakkasta', 'lunta', 'lumi', 'räntä', 'räntää', 'sataa', 'sade', 'aurinko', 'paistaa', 'tuuli', 'tuulee', 'liukas', 'liukasta', 'jää', 'jäätä', 'ajokeli', 'ennuste', 'ennusteen', 'tänään', 'huomenna', 'ylihuomenna', 'viikonloppu', 'viikonloppuna', 'lähipäivinä', 'onko', 'paljonko', 'mikä', 'mitä', 'millainen', 'millanen', 'minkälainen', 'hyvä', 'hyvää', 'huono', 'huonoa', 'kiva', 'kaunis', 'kylmä', 'lämmin', 'tuleeko', 'tuleekohan', 'sataako', 'paistaako', 'seinäjoella', 'seinäjoen', 'seinäjoelle', 'seinäjoki', 'piirillä', 'piirin', 'kyrkösjärvellä', 'suomessa', 'nyt', 'vielä', 'vai', 'tai', 'ja', 'on', 'se', 'missä', 'koska', 'kuinka', 'entä', 'entäs', 'miltä', 'näyttää', 'siellä', 'täällä', 'keli', 'keliä', 'olosuhde', 'olosuhteet'];
-    let kohdeNimi = 'Seinäjoki';
+        let kohdeNimi = 'Seinäjoki';
     let lat = 62.7903, lon = 22.8403;
     const onSeinajoki = /(seinäjo|piirillä|piirin|kyrkösjärv)/i.test(teksti);
-    const ehdokas = onSeinajoki ? null : sanat.find(s => !ohitaSanat.includes(s.toLowerCase()));
+    const onJatkoViittaus = /\b(siellä|sielä|tuolla|tuala|sinne)\b/i.test(teksti);
+    if (onSeinajoki) {
+      window.viimeSaaPaikka = null;
+    } else if (onJatkoViittaus && window.viimeSaaPaikka) {
+      kohdeNimi = window.viimeSaaPaikka.nimi;
+      lat = window.viimeSaaPaikka.lat;
+      lon = window.viimeSaaPaikka.lon;
+    }
+    const ehdokas = (onSeinajoki || (onJatkoViittaus && window.viimeSaaPaikka)) ? null : sanat.find(s => !ohitaSanat.includes(s.toLowerCase()));
     if (ehdokas) {
-      let hakuNimi = ehdokas
+      const poikkeusKunnat = [
+        [/^parais/i, 'Parainen'], [/^helsing/i, 'Helsinki'], [/^tampere/i, 'Tampere'],
+        [/^turu/i, 'Turku'], [/^oulu/i, 'Oulu'], [/^jyväskyl/i, 'Jyväskylä'],
+        [/^vaasa/i, 'Vaasa'], [/^lapua/i, 'Lapua'], [/^ilmajo/i, 'Ilmajoki'],
+        [/^kurik/i, 'Kurikka'], [/^kauhava/i, 'Kauhava'], [/^alavud|^alavus/i, 'Alavus'],
+        [/^ähtär/i, 'Ähtäri'], [/^kuopio/i, 'Kuopio'], [/^lahe|^laht/i, 'Lahti'],
+        [/^pori/i, 'Pori'], [/^rovaniem/i, 'Rovaniemi'], [/^kokkol/i, 'Kokkola']
+      ];
+      const osumaPoikkeus = poikkeusKunnat.find(([rx]) => rx.test(ehdokas));
+      let hakuNimi = osumaPoikkeus ? osumaPoikkeus[1] : ehdokas
         .replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|han|hän|hun|hyn|hon|hön|aan|ään|een|iin|oon|uun|yyn|n)$/i, '')
         .replace(/nieme$/i, 'niemi')
         .replace(/järve$/i, 'järvi')
@@ -5205,9 +5222,11 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
           lat = parseFloat(kunta.lat);
           lon = parseFloat(kunta.lon);
           kohdeNimi = (kunta.name || hakuNimi).trim();
+          window.viimeSaaPaikka = { nimi: kohdeNimi, lat, lon };
         }
       } catch (e) {}
     }
+
     const koodiKuvaus = k => k === 0 ? 'selkeää ja aurinkoista' : k <= 2 ? 'puolipilvistä' : k === 3 ? 'pilvistä' : k <= 48 ? 'sumuista' : k <= 57 ? 'tihkusadetta' : k <= 67 ? 'vesisadetta' : k <= 77 ? 'lumisadetta' : k <= 82 ? 'sadekuuroja' : k <= 86 ? 'lumikuuroja' : 'ukkoskuuroja';
         try {
       const url = p + 'api' + '.' + 'open-meteo' + '.' + 'com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation&hourly=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability,precipitation&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FHelsinki&forecast_days=5';
