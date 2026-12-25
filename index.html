@@ -5031,22 +5031,46 @@ document.querySelectorAll('header nav > a, header nav > button, header nav > div
         const turva = osuma.teksti.replace(/'/g, "\\'");
     return `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(180,155,130,.35);font-size:.78rem">Ootkos nähäny tätä kuvaa? Heh!<button type="button" onclick="avaaYksittainenKuva('${osuma.tiedosto}','${turva}')" style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.74rem"><img src="${osuma.tiedosto}" alt="${turva}" style="width:68px;height:50px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${osuma.teksti}</span></button></div>`;
   }
-  const gasgasKuvat = [
+    const gasgasKuvat = [
     { sanat: ['125', 'piikki', 'käsisuoj', 'punainen'], tiedosto: '28806.jpg', teksti: 'GASGAS EC 125 (punainen/valkoinen, käsisuojat)' },
     { sanat: ['125', 'piikki', 'pukki', 'huolto', '334'], tiedosto: 'images (1).jpg', teksti: 'GASGAS EC 125 (nro 334 huoltopukilla)' },
     { sanat: ['300', '250', 'musta', 'enska', 'enduro'], tiedosto: 'GAS-GAS-EC-125-11972_1.jpg', teksti: 'GASGAS EC 300 (musta/valkoinen)' }
   ];
-  let gasgasKuvaVuoro = 0;
+  let gasgasNahdyt = new Set();
+  let aktiivinenBottiAihe = '';
+  function paivitaBottiAihe(teksti) {
+    const q = teksti.toLowerCase();
+    if (/(gasgas|gas gas|gassu|ec\s*125|ec\s*250|ec\s*300)/i.test(q)) {
+      if (aktiivinenBottiAihe !== 'gasgas') gasgasNahdyt.clear();
+      aktiivinenBottiAihe = 'gasgas';
+    } else if (/(ktm|kotari|husqvarna|husse|beta|peetta|tm\s*en|temmi)/i.test(q)) {
+      aktiivinenBottiAihe = 'muu_pyora';
+    } else if (/(seurala|verstas|hysteria|vesitorni|sairaalamuseo|piirintie|kirkko|tori|paviljonki|käpälikkö|oravapolku|kyrkösjärv|sää|ennuste|vitsi|nimipäiv|koskenala|provinssi|seinäjo)/i.test(q)) {
+      aktiivinenBottiAihe = '';
+    }
+    return aktiivinenBottiAihe;
+  }
+  function teeGasgasKortitHtml(lista, otsikko) {
+    const napit = lista.map(g => {
+      gasgasNahdyt.add(g.tiedosto);
+      const turva = g.teksti.replace(/'/g, "\\'");
+      return `<button type="button" onclick="avaaYksittainenKuva('${g.tiedosto}','${turva}')" style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.74rem"><img src="${g.tiedosto}" alt="${turva}" style="width:74px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${g.teksti}</span></button>`;
+    }).join('');
+    return `<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.35);font-size:.76rem">${otsikko}${napit}</div>`;
+  }
   function poimiGasgasKuva(teksti) {
     const q = teksti.toLowerCase();
-    if (!/(gasgas|gas gas|gassu|ec\s*125|ec\s*250|ec\s*300)/i.test(q)) return '';
-    let valittu = gasgasKuvat.find(g => g.sanat.some(s => q.includes(s)));
-    if (!valittu) {
-      valittu = gasgasKuvat[gasgasKuvaVuoro % gasgasKuvat.length];
-      gasgasKuvaVuoro++;
+    const aihe = paivitaBottiAihe(teksti);
+    if (aihe !== 'gasgas') return '';
+    const pyytaaLisaa = /(muita|lisää|toinen|toisia|kaikki|vielä|kuva|kuvia|kuvaa|näytä)/i.test(q);
+    const jaljella = gasgasKuvat.filter(g => !gasgasNahdyt.has(g.tiedosto));
+    if (pyytaaLisaa) {
+      const naytettavat = jaljella.length ? jaljella : gasgasKuvat;
+      return teeGasgasKortitHtml(naytettavat, jaljella.length ? 'Täs on loput kuvat tästä laitteesta:' : 'Täs on kaikki kuvat tästä laitteesta:');
     }
-    const turva = valittu.teksti.replace(/'/g, "\\'");
-    return `<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(180,155,130,.35);font-size:.76rem">Täs on kuva tuosta laitteesta:<button type="button" onclick="avaaYksittainenKuva('${valittu.tiedosto}','${turva}')" style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;text-align:left;padding:5px;background:rgba(15,20,28,.85);border:1px solid rgba(180,155,130,.45);border-radius:8px;color:#f1f5f9;cursor:pointer;font-size:.74rem"><img src="${valittu.tiedosto}" alt="${turva}" style="width:74px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0"><span>${valittu.teksti}</span></button></div>`;
+    if (!jaljella.length) return '';
+    const valittu = jaljella.find(g => g.sanat.some(s => q.includes(s))) || jaljella[0];
+    return teeGasgasKortitHtml([valittu], 'Täs on kuva tuosta laitteesta:');
   }
 
             let pbViestiVuoro = 0;
@@ -5343,9 +5367,14 @@ Vanha vesitorni (1928). Seurala (Seuralantie 1, 1928, Axel Mörne; älä sekoita
       const omaSaaTeksti = saaTulos
         ? 'SÄÄOHJE: Käyttäjä kysyy säätä. Vastaa tarkasti yllä olevan HAETTU SÄÄTIETO -kohdan luvuilla, tuulella ja tuntikohtaisella sade-ennusteella (kerro kellonaika, jos vesi-, räntä- tai lumisadetta on luvassa, sekä liukkausvaroitus jos annettu). Jos kyseessä on muu paikkakunta kuin Seinäjoki, pidä se pääasiana ja mainitse Seinäjoki korkeintaan yhdellä lyhyellä vertailulauseella annetun vertailutiedon pohjalta. '
         : `Ulkolämpötila Seinäjoella juuri nyt: ${tuoreSaa}. `;
-      const tuoreKonteksti = `${saaTulos ? saaTulos.konteksti + ' ' : ''}Päivä ja nimipäivä: ${tuorePaiva}. Kello: ${tuoreKello}. ${omaSaaTeksti}` + konteksti;
-      const pyyntoRunko = JSON.stringify({ kysymys: teksti, konteksti: tuoreKonteksti, historia: chatHistoria.slice(-8).join('\n') });
-
+            paivitaBottiAihe(teksti);
+      const aiheMuistiOhje = aktiivinenBottiAihe === 'gasgas'
+        ? 'KESKUSTELUN NYKYINEN AIHE: GASGAS EC -enduropyörä. Pidä tämä aihe muistissa (myös sanoilla "tämä", "siitä", "paljonko se maksaa", "entä huolto") kunnes käyttäjä kysyy selvästi eri aiheesta. Jos käyttäjä pyytää kuvia tästä pyörästä, vastaa myöntävästi (kuvakortit liitetään automaattisesti vastauksesi alle) äläkä koskaan sano ettei sinulla ole kuvia. '
+        : (aktiivinenBottiAihe === 'muu_pyora'
+            ? 'KESKUSTELUN NYKYINEN AIHE: Enduro-/moottoripyöräkeskustelu. Jatka tästä aiheesta kunnes käyttäjä vaihtaa aihetta. '
+            : '');
+      const tuoreKonteksti = `${aiheMuistiOhje}${saaTulos ? saaTulos.konteksti + ' ' : ''}Päivä ja nimipäivä: ${tuorePaiva}. Kello: ${tuoreKello}. ${omaSaaTeksti}` + konteksti;
+      const pyyntoRunko = JSON.stringify({ kysymys: teksti, konteksti: tuoreKonteksti, historia: chatHistoria.slice(-10).join('\n') });
 
       const kuvaOsumat = /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti) ? etsiSivustonKuvat(teksti) : [];
       const kuvaHtml = teeKuvaEhdotusHtml(kuvaOsumat);
@@ -5372,7 +5401,7 @@ Vanha vesitorni (1928). Seurala (Seuralantie 1, 1928, Axel Mörne; älä sekoita
                 const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
           : d.vastaus.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
-                const onMoottoripyoraAihe = /(kaasuti|suuti|gasgas|gas\s*gas|gassu|enduro|enska|ktm|kotari|husqvarna|husse|beta|neula|mäntä|sylinteri|2t-öljy|piikki|tehari|paisari|änär|kevari)/i.test(teksti);
+                        const onMoottoripyoraAihe = Boolean(aktiivinenBottiAihe) || /(kaasuti|suuti|gasgas|gas\s*gas|gassu|enduro|enska|ktm|kotari|husqvarna|husse|beta|neula|mäntä|sylinteri|2t-öljy|piikki|tehari|paisari|änär|kevari)/i.test(teksti);
         const saaHtml = (saaTulos && !onMoottoripyoraAihe) ? saaTulos.korttiHtml : '';
         const gasgasHtml = poimiGasgasKuva(teksti);
         const karttaHtml = (kuvaHtml || saaHtml || gasgasHtml) ? '' : await teePiiriKarttaKortti(teksti, d.vastaus);
