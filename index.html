@@ -5350,10 +5350,11 @@ Vanha vesitorni (1928). Seurala (Seuralantie 1, 1928, Axel Mörne; älä sekoita
           chatHistoria.push('Käyttäjä: ' + teksti);
           chatHistoria.push('Botti: ' + d.vastaus);
         }
-        const loppuTeksti = onRuuhkaVirhe
+                const loppuTeksti = onRuuhkaVirhe
           ? 'Lisätietopalvelussa on juuri nyt hetkellinen ruuhka, kokeile hetken päästä uudelleen.'
           : d.vastaus.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
-                const saaHtml = saaTulos ? saaTulos.korttiHtml : '';
+        const onMoottoripyoraAihe = /(kaasuti|suuti|gasgas|enduro|ktm|husqvarna|neula|mäntä|sylinteri|2t-öljy)/i.test(teksti);
+        const saaHtml = (saaTulos && !onMoottoripyoraAihe) ? saaTulos.korttiHtml : '';
         const karttaHtml = (kuvaHtml || saaHtml) ? '' : await teePiiriKarttaKortti(teksti, d.vastaus);
         if (omaVuoro !== pbViestiVuoro) return;
         const huumoriEstetty = Boolean(kuvaHtml) || Boolean(saaHtml) || Boolean(karttaHtml) || /(kuva|näytä|etsi|löydän|löytyy|miltä näyttää)/i.test(teksti);
