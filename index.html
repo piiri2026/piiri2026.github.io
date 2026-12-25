@@ -116,11 +116,10 @@ textarea{min-height:95px;resize:vertical}
   .alasivu-hero{max-height:210px;margin-bottom:14px}
   .alasivu h2{font-size:1.5rem;margin-bottom:6px}
   .kartta-mobiili-piilo{display:none}
-  #piiri-oma-kartta{height:240px !important;margin-top:6px}
-  #piiri-oma-kartta .leaflet-popup-content{margin:8px 10px !important;line-height:1.25 !important}
-  #piiri-oma-kartta .leaflet-popup-content img{height:82px !important;object-fit:contain !important;background:#0f172a;margin-top:4px !important}
-  #piiri-oma-kartta .leaflet-popup-content button{margin-top:5px !important;padding:5px 6px !important;font-size:11px !important}
-  #piiri-oma-kartta .leaflet-control-zoom{display:none !important}
+  #piiri-oma-kartta{height:305px !important;margin-top:6px}
+  #piiri-oma-kartta .leaflet-popup-content{margin:8px 10px !important;line-height:1.25 !important;max-height:245px !important;overflow-y:auto !important}
+  #piiri-oma-kartta .leaflet-popup-content img{height:64px !important;object-fit:contain !important;background:#0f172a;margin-top:4px !important}
+  #piiri-oma-kartta .leaflet-popup-content button{margin-top:4px !important;padding:5px 6px !important;font-size:11px !important}
   #reittiModal > div{padding:14px !important}
   #reittiModalOtsikko{font-size:1rem !important;margin-bottom:6px !important}
   #reittiModalTeksti{font-size:.82rem !important;line-height:1.4 !important;margin-bottom:8px !important}
@@ -2711,13 +2710,22 @@ function alustaPiiriKartta() {
   const el = document.getElementById('piiri-oma-kartta');
   if (!el) return;
 
-  const onMobiili = window.innerWidth <= 900;
+    const onMobiili = window.innerWidth <= 900;
   piiriKartta = L.map('piiri-oma-kartta', {
     dragging: !onMobiili,
     tap: !onMobiili,
-    zoomControl: !onMobiili
+    touchZoom: true,
+    zoomControl: true
   }).setView([62.7704, 22.8255], 15);
-
+  if (onMobiili) {
+    el.addEventListener('touchstart', e => {
+      if (e.touches.length >= 2) piiriKartta.dragging.enable();
+      else piiriKartta.dragging.disable();
+    }, { passive: true });
+    el.addEventListener('touchend', () => {
+      piiriKartta.dragging.disable();
+    }, { passive: true });
+  }
 
   L.tileLayer('https://{s}.tile.openstreetmap.' + 'org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap'
