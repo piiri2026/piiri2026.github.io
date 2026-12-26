@@ -577,25 +577,25 @@ img[loading="lazy"]{aspect-ratio:16/9}
     <div class="alasivu-sisalto">
       <h2>Tekoälykuvia</h2>
       <p class="alasivu-kuvaus">Tekoälyn tekemiä tuotoksia, cinemagraph-videoita ja visuaalisia kokeiluja Piirin alueen tunnelmista.</p>
-      <div class="kuva-ruudukko" id="ruudukko-cinemagraph" style="margin-bottom:16px">
-        <div class="kuva-kortti" style="cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_vesitorni.mp4','Cinemagraph – Vesitorni')">
-          <video autoplay loop muted playsinline preload="metadata" onerror="this.parentElement.style.display='none'" style="width:100%;height:250px;object-fit:cover;display:block;background:#0b0f14" src="cinemagraph_vesitorni.mp4"></video>
+            <div class="kuva-ruudukko" id="ruudukko-cinemagraph" style="margin-bottom:16px">
+        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_vesitorni.mp4','Cinemagraph – Vesitorni')">
+          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_vesitorni.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Vesitorni</strong>Oksat huojuvat tuulessa ja tähdet tuikkivat iltataivaalla <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
-        <div class="kuva-kortti" style="cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_verstas.mp4','Cinemagraph – Verstaan terassi')">
-          <video autoplay loop muted playsinline preload="metadata" onerror="this.parentElement.style.display='none'" style="width:100%;height:250px;object-fit:cover;display:block;background:#0b0f14" src="cinemagraph_verstas.mp4"></video>
+        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_verstas.mp4','Cinemagraph – Verstaan terassi')">
+          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_verstas.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Verstaan terassi</strong>Valosarjat keinuu tuulessa ja varjot elävät terassin pinnalla <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
-        <div class="kuva-kortti" style="cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_kyltti.mp4','Cinemagraph – Opastekyltti')">
-          <video autoplay loop muted playsinline preload="metadata" onerror="this.parentElement.style.display='none'" style="width:100%;height:250px;object-fit:cover;display:block;background:#0b0f14" src="cinemagraph_kyltti.mp4"></video>
+        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_kyltti.mp4','Cinemagraph – Opastekyltti')">
+          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_kyltti.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Opastekyltti</strong>Kylttilaatat heiluvat kevyesti tuulen mukana <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
-        <div class="kuva-kortti" style="cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_oravapolku.mp4','Cinemagraph – Oravanpolku')">
-          <video autoplay loop muted playsinline preload="metadata" onerror="this.parentElement.style.display='none'" style="width:100%;height:250px;object-fit:cover;display:block;background:#0b0f14" src="cinemagraph_oravapolku.mp4"></video>
+        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_oravapolku.mp4','Cinemagraph – Oravanpolku')">
+          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_oravapolku.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Oravanpolku</strong>Talvipäivän lumisade ja oksien liike polun lähtöpisteellä <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
-        <div class="kuva-kortti" style="cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_seurala.mp4','Cinemagraph – Seurala')">
-          <video autoplay loop muted playsinline preload="metadata" onerror="this.parentElement.style.display='none'" style="width:100%;height:250px;object-fit:cover;display:block;background:#0b0f14" src="cinemagraph_seurala.mp4"></video>
+        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_seurala.mp4','Cinemagraph – Seurala')">
+          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_seurala.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Seurala</strong>Historiallisen juhlarakennuksen ikkunavalot ja iltausva <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
       </div>
@@ -1259,25 +1259,55 @@ function avaaYksittainenKuva(tiedosto, teksti) {
   document.getElementById('lightboxModal').classList.add('avoin');
   if (typeof kirjaaKuvaAvaus === 'function') kirjaaKuvaAvaus(tiedosto, '');
 }
+let videoLista = [];
+let videoIndeksi = 0;
+function naytaModaaliVideo() {
+  const m = document.getElementById('piiri-video-modaali');
+  if (!m || !videoLista.length) return;
+  const item = videoLista[videoIndeksi];
+  const v = m.querySelector('video');
+  v.src = item.src;
+  v.play().catch(() => {});
+  m.querySelector('.pv-otsikko').textContent = item.otsikko || '';
+  m.querySelector('.pv-laskuri').textContent = videoLista.length > 1 ? `${videoIndeksi + 1} / ${videoLista.length}` : '';
+  m.querySelectorAll('.pv-nuoli').forEach(n => n.style.display = videoLista.length > 1 ? 'flex' : 'none');
+}
 function avaaYksittainenVideo(src, otsikko) {
+  const kortit = Array.from(document.querySelectorAll('#ruudukko-cinemagraph .kuva-kortti')).filter(k => k.style.display !== 'none');
+  videoLista = kortit.map(k => ({
+    src: k.querySelector('video').getAttribute('src'),
+    otsikko: k.querySelector('.kuva-otsikko')?.textContent || ''
+  }));
+  videoIndeksi = Math.max(0, videoLista.findIndex(x => x.src === src));
+  if (!videoLista.length) videoLista = [{ src, otsikko }];
   let m = document.getElementById('piiri-video-modaali');
   if (!m) {
     m = document.createElement('div');
     m.id = 'piiri-video-modaali';
-    m.style.cssText = 'position:fixed;inset:0;z-index:200000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;cursor:pointer';
-    m.innerHTML = `<button type="button" aria-label="Sulje" style="position:absolute;top:14px;right:16px;z-index:2;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:1.3rem;width:40px;height:40px;border-radius:50%;cursor:pointer">&times;</button><video autoplay loop muted playsinline disablePictureInPicture style="max-width:95vw;max-height:82vh;border-radius:8px;pointer-events:none"></video><div style="color:#f1f5f9;margin-top:12px;font-size:.95rem;text-align:center"></div>`;
-    m.onclick = () => {
-      m.querySelector('video').pause();
-      m.style.display = 'none';
+    m.style.cssText = 'position:fixed;inset:0;z-index:200000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px';
+    m.innerHTML = `<button type="button" class="pv-sulje" aria-label="Sulje" style="position:absolute;top:14px;right:16px;z-index:2;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:1.3rem;width:40px;height:40px;border-radius:50%;cursor:pointer">&times;</button><button type="button" class="pv-nuoli pv-ed" aria-label="Edellinen" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:2;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:1.6rem;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;cursor:pointer">&#8249;</button><button type="button" class="pv-nuoli pv-seur" aria-label="Seuraava" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:2;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:1.6rem;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;cursor:pointer">&#8250;</button><video autoplay loop muted playsinline disablePictureInPicture style="max-width:88vw;max-height:80vh;border-radius:8px;pointer-events:none"></video><div class="pv-otsikko" style="color:#f1f5f9;margin-top:12px;font-size:.95rem;text-align:center"></div><div class="pv-laskuri" style="color:#94a3b8;margin-top:4px;font-size:.82rem"></div>`;
+    m.querySelector('.pv-ed').onclick = e => {
+      e.stopPropagation();
+      videoIndeksi = (videoIndeksi - 1 + videoLista.length) % videoLista.length;
+      naytaModaaliVideo();
+    };
+    m.querySelector('.pv-seur').onclick = e => {
+      e.stopPropagation();
+      videoIndeksi = (videoIndeksi + 1) % videoLista.length;
+      naytaModaaliVideo();
+    };
+    m.onclick = e => {
+      if (e.target === m || e.target.classList.contains('pv-sulje')) {
+        m.querySelector('video').pause();
+        m.style.display = 'none';
+      }
     };
     document.body.appendChild(m);
   }
-  const v = m.querySelector('video');
-  v.src = src;
-  v.play().catch(() => {});
-  m.querySelector('div').textContent = otsikko || '';
+  naytaModaaliVideo();
   m.style.display = 'flex';
 }
+
 
 let lbKohdeToiminto = null;
 let tultuJoulunavauksesta = false;
