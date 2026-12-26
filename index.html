@@ -577,34 +577,46 @@ img[loading="lazy"]{aspect-ratio:16/9}
     <div class="alasivu-sisalto">
       <h2>Tekoälykuvia</h2>
       <p class="alasivu-kuvaus">Tekoälyn tekemiä tuotoksia, cinemagraph-videoita ja visuaalisia kokeiluja Piirin alueen tunnelmista.</p>
-            <div class="kuva-ruudukko" id="ruudukko-cinemagraph" style="margin-bottom:16px">
-        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_vesitorni.mp4','Cinemagraph – Vesitorni')">
+                        <div class="kuva-ruudukko" id="ruudukko-tekoaly"></div>
+      <template id="cinemagraph-pohja">
+        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_vesitorni.mp4','Cinemagraph – Vesitorni')">
           <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_vesitorni.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Vesitorni</strong>Oksat huojuvat tuulessa ja tähdet tuikkivat iltataivaalla <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
-        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_verstas.mp4','Cinemagraph – Verstaan terassi')">
+        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_verstas.mp4','Cinemagraph – Verstaan terassi')">
           <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_verstas.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Verstaan terassi</strong>Valosarjat keinuu tuulessa ja varjot elävät terassin pinnalla <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
-        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_kyltti.mp4','Cinemagraph – Opastekyltti')">
+        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_kyltti.mp4','Cinemagraph – Opastekyltti')">
           <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_kyltti.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Opastekyltti</strong>Kylttilaatat heiluvat kevyesti tuulen mukana <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
-        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_oravapolku.mp4','Cinemagraph – Oravanpolku')">
+        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_oravapolku.mp4','Cinemagraph – Oravanpolku')">
           <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_oravapolku.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Oravanpolku</strong>Talvipäivän lumisade ja oksien liike polun lähtöpisteellä <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
-        <div class="kuva-kortti" style="display:none;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_seurala.mp4','Cinemagraph – Seurala')">
+        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_seurala.mp4','Cinemagraph – Seurala')">
           <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_seurala.mp4"></video>
           <p><strong class="kuva-otsikko">Cinemagraph – Seurala</strong>Historiallisen juhlarakennuksen ikkunavalot ja iltausva <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
-      </div>
-      <div class="kuva-ruudukko" id="ruudukko-tekoaly"></div>
+      </template>
+      <script>
+        (function() {
+          const r = document.getElementById('ruudukko-tekoaly');
+          const p = document.getElementById('cinemagraph-pohja');
+          if (!r || !p) return;
+          const lisaa = () => {
+            if (!r.querySelector('.cinemagraph-kortti')) {
+              r.prepend(p.content.cloneNode(true));
+            }
+          };
+          lisaa();
+          new MutationObserver(lisaa).observe(r, { childList: true });
+        })();
+      </script>
       <button type="button" class="nappi" onclick="palaaEtusivulle()">← Takaisin etusivulle</button>
     </div>
   </section>
-
-
 
   <section id="sivu-tekemista" class="alasivu">
     <img src="tekemista_paa.jpg" alt="Kyrkösjärven maisema, näkötorni, uimaranta ja frisbeegolf" class="alasivu-hero-kokonainen" loading="lazy">
@@ -1273,7 +1285,7 @@ function naytaModaaliVideo() {
   m.querySelectorAll('.pv-nuoli').forEach(n => n.style.display = videoLista.length > 1 ? 'flex' : 'none');
 }
 function avaaYksittainenVideo(src, otsikko) {
-  const kortit = Array.from(document.querySelectorAll('#ruudukko-cinemagraph .kuva-kortti')).filter(k => k.style.display !== 'none');
+    const kortit = Array.from(document.querySelectorAll('.cinemagraph-kortti')).filter(k => k.style.display !== 'none');
   videoLista = kortit.map(k => ({
     src: k.querySelector('video').getAttribute('src'),
     otsikko: k.querySelector('.kuva-otsikko')?.textContent || ''
