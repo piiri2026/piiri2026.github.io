@@ -81,7 +81,7 @@ h1{font-size:3.4rem;letter-spacing:3px;margin-bottom:14px;text-shadow:0 4px 20px
 .kuva-ruudukko{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
 .kuva-kortti{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .15s ease,border-color .15s ease}
 .kuva-kortti:hover,.kuva-kortti:focus{transform:translateY(-2px);border-color:#b49b82;outline:2px solid #b49b82}
-.kuva-kortti img{width:100%;height:190px;object-fit:cover;display:block}
+.kuva-kortti img,.kuva-kortti video{width:100%;height:190px;object-fit:cover;display:block}
 .kuva-kortti p{padding:10px;font-size:.9rem;color:#e2e8f0}
 
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);z-index:100;align-items:center;justify-content:center;padding:20px}
@@ -148,7 +148,7 @@ textarea{min-height:95px;resize:vertical}
   .etusivu-napit{flex-wrap:nowrap;gap:8px}
   .etusivu-napit .nappi{flex:1;padding:10px 8px;font-size:.8rem}
     .kuva-ruudukko{grid-template-columns:repeat(2,1fr);gap:10px}
-  .kuva-kortti img{height:120px}
+    .kuva-kortti img,.kuva-kortti video{height:120px}
   .kuva-kortti p{padding:7px;font-size:.8rem;line-height:1.3}
     .lb-nuoli{display:none !important}
   .rivi{flex-direction:column;gap:0}
@@ -241,9 +241,9 @@ h1,.alasivu-otsikko{font-family:'Playfair Display',Georgia,serif;letter-spacing:
   .alasivu-sisalto:has(.kuva-ruudukko){max-width:1180px}
   .kuva-ruudukko{grid-template-columns:repeat(3,1fr);gap:14px}
   .kuva-kortti{border:none;border-radius:0;box-shadow:none;background:none}
-  .kuva-kortti img{height:250px;transition:transform .85s ease}
+    .kuva-kortti img,.kuva-kortti video{height:250px;transition:transform .85s ease}
   .kuva-kortti:hover{transform:none;box-shadow:none}
-  .kuva-kortti:hover img{transform:scale(1.3)}
+  .kuva-kortti:hover img,.kuva-kortti:hover video{transform:scale(1.3)}
   .kuva-kortti p,.kuva-kortti figcaption{inset:auto 0 0 0;display:block;text-align:center;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;font-size:.8rem;line-height:1.35;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(10,14,20,.88))}
   .kuva-otsikko{display:block;font-weight:800;font-size:1rem;color:#fff;margin-bottom:2px;letter-spacing:.01em}
 }
@@ -577,58 +577,8 @@ img[loading="lazy"]{aspect-ratio:16/9}
     <div class="alasivu-sisalto">
       <h2>Tekoälykuvia</h2>
       <p class="alasivu-kuvaus">Tekoälyn tekemiä tuotoksia, cinemagraph-videoita ja visuaalisia kokeiluja Piirin alueen tunnelmista.</p>
-                        <div class="kuva-ruudukko" id="ruudukko-tekoaly"></div>
-      <template id="cinemagraph-pohja">
-        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_vesitorni.mp4','Cinemagraph – Vesitorni')">
-          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_vesitorni.mp4"></video>
-          <p><strong class="kuva-otsikko">Cinemagraph – Vesitorni</strong>Oksat huojuvat tuulessa ja tähdet tuikkivat iltataivaalla <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
-        </div>
-        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_verstas.mp4','Cinemagraph – Verstaan terassi')">
-          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_verstas.mp4"></video>
-          <p><strong class="kuva-otsikko">Cinemagraph – Verstaan terassi</strong>Valosarjat keinuu tuulessa ja varjot elävät terassin pinnalla <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
-        </div>
-        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_kyltti.mp4','Cinemagraph – Opastekyltti')">
-          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_kyltti.mp4"></video>
-          <p><strong class="kuva-otsikko">Cinemagraph – Opastekyltti</strong>Kylttilaatat heiluvat kevyesti tuulen mukana <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
-        </div>
-        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_oravapolku.mp4','Cinemagraph – Oravanpolku')">
-          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_oravapolku.mp4"></video>
-          <p><strong class="kuva-otsikko">Cinemagraph – Oravanpolku</strong>Talvipäivän lumisade ja oksien liike polun lähtöpisteellä <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
-        </div>
-        <div class="kuva-kortti cinemagraph-kortti" style="display:none;order:-1;cursor:pointer" onclick="avaaYksittainenVideo('cinemagraph_seurala.mp4','Cinemagraph – Seurala')">
-          <video autoplay loop muted playsinline preload="metadata" onloadeddata="this.parentElement.style.display=''" onerror="this.parentElement.remove()" style="width:100%;height:250px;object-fit:cover;display:block;background:#000" src="cinemagraph_seurala.mp4"></video>
-          <p><strong class="kuva-otsikko">Cinemagraph – Seurala</strong>Historiallisen juhlarakennuksen ikkunavalot ja iltausva <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
-        </div>
-      </template>
-            <script>
-        (function() {
-          const r = document.getElementById('ruudukko-tekoaly');
-          const p = document.getElementById('cinemagraph-pohja');
-          if (!r || !p) return;
-          const nakyvyysTarkkailija = ('IntersectionObserver' in window)
-            ? new IntersectionObserver(entries => {
-                entries.forEach(en => {
-                  const v = en.target;
-                  if (en.isIntersecting) {
-                    v.play().catch(() => {});
-                  } else {
-                    v.pause();
-                  }
-                });
-              }, { rootMargin: '80px 0px' })
-            : null;
-          const lisaa = () => {
-            if (!r.querySelector('.cinemagraph-kortti')) {
-              r.prepend(p.content.cloneNode(true));
-              r.querySelectorAll('.cinemagraph-kortti video').forEach(v => {
-                if (nakyvyysTarkkailija) nakyvyysTarkkailija.observe(v);
-              });
-            }
-          };
-          lisaa();
-          new MutationObserver(lisaa).observe(r, { childList: true });
-        })();
-      </script>
+                              <div class="kuva-ruudukko" id="ruudukko-tekoaly"></div>
+
       <button type="button" class="nappi" onclick="palaaEtusivulle()">← Takaisin etusivulle</button>
     </div>
   </section>
@@ -1164,7 +1114,12 @@ const galleriat = {
 
 
 
-    tekoaly: [
+        tekoaly: [
+    { tiedosto: 'cinemagraph_vesitorni.mp4', teksti: 'Vesitornin valaistus – oksat huojuvat tuulessa ja tähdet tuikkivat iltataivaalla' },
+    { tiedosto: 'cinemagraph_verstas.mp4', teksti: 'Verstaan terassi – valosarjat keinuu tuulessa ja varjot elävät terassin pinnalla' },
+    { tiedosto: 'cinemagraph_kyltti.mp4', teksti: 'Piirin opastekyltti – kylttilaatat heiluvat kevyesti tuulen mukana' },
+    { tiedosto: 'cinemagraph_oravapolku.mp4', teksti: 'Oravanpolun lähtöpiste – talvipäivän lumisade ja oksien liike' },
+    { tiedosto: 'cinemagraph_seurala.mp4', teksti: 'Seurala – historiallisen juhlarakennuksen ikkunavalot ja iltausva' },
     { tiedosto: 'paras1.jpg', teksti: 'Vanha vesitorni sodan keskellä' },
     { tiedosto: 'paras2.jpg', teksti: 'Uudenvuoden juhlintaa Piirintie 11 -taloyhtiössä' },
     { tiedosto: 'paras3.jpg', teksti: 'Piirin joulunavaus ja parhaimmat joululaulut' },
@@ -1172,6 +1127,7 @@ const galleriat = {
     { tiedosto: 'paras5.jpg', teksti: 'Kunnon talvipakkanen – lämpökeskus tuottaa kaukolämpöä' },
     { tiedosto: 'paras6.jpg', teksti: 'Piirillä voit nauttia Verstaan antimista ja Teatteri Hysterian näytelmistä' }
   ],
+
 kapalikko: [
     { tiedosto: 'iso_kapalikko.jpg', teksti: 'Luontotalo Käpälikkö sijaitsee Kyrkösjärven uimarannan ja Oravapolun tuntumassa' },
     { tiedosto: 'kapalikko2_2026-12-10.JPG', teksti: 'Sirius-kota (Kyrkösvuorentie 26) varattavissa oleva tunnelmallinen noin 30 hengen kota ' },
