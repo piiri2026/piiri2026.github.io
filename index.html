@@ -921,9 +921,20 @@ async function tarkistaSalasana() {
       galleriat.muksut = galleriat.muksut.concat(osa3);
     }
 
-        const osaViliUusi = JSON.parse(await puraAES(SALATTU_VILI_UUSI, syote));
+                const osaViliUusi = JSON.parse(await puraAES(SALATTU_VILI_UUSI, syote));
     if (Array.isArray(osaViliUusi) && Array.isArray(galleriat.vili)) {
       galleriat.vili = galleriat.vili.concat(osaViliUusi);
+    }
+    if (Array.isArray(galleriat.vili)) {
+      const kissaVideot = [
+        { etsi: 'silmiin katsomista', tiedosto: 'kissa_silmat.mp4', teksti: 'Harjoittelen silmiin katsomista' },
+        { etsi: 'ensi nuuhkaisut', tiedosto: 'kissa_nuuhku.mp4', teksti: 'Oman kodin ensi nuuhkaisut' },
+        { etsi: 'vaikeaksi avata', tiedosto: 'kissa_kalenteri.mp4', teksti: 'Perhana kun nää luukut on tehty vaikeaksi avata' }
+      ];
+      kissaVideot.forEach(kv => {
+        const idx = galleriat.vili.findIndex(x => (x.teksti || '').toLowerCase().includes(kv.etsi));
+        if (idx >= 0) galleriat.vili.splice(idx + 1, 0, { tiedosto: kv.tiedosto, teksti: kv.teksti });
+      });
     }
         try {
       const osaMuksutUusi = JSON.parse(await puraAES(SALATTU_MUKSUT_UUSI, syote));
@@ -1365,13 +1376,34 @@ function avaaLightbox(gal, idx, kartalta, salliNuolet) {
     n.style.display = naytaNuolet ? '' : 'none';
   });
 
-  const lista = galleriat[gal];
+    const lista = galleriat[gal];
   const k = lista[idx];
   const lbImg = document.getElementById('lbKuva');
-  delete lbImg.dataset.kokeiltu;
-  lbImg.onerror = () => kokeilePaate(lbImg);
-  lbImg.src = k.tiedosto;
-  lbImg.alt = k.teksti || 'Valokuva Seinäjoen Piirin alueelta';
+  let lbVid = document.getElementById('lbVideo');
+  if (!lbVid) {
+    lbVid = document.createElement('video');
+    lbVid.id = 'lbVideo';
+    lbVid.autoplay = true;
+    lbVid.loop = true;
+    lbVid.muted = true;
+    lbVid.playsInline = true;
+    lbVid.style.cssText = 'display:none;max-width:94vw;max-height:89vh;border-radius:10px;object-fit:contain;margin:0 auto';
+    lbImg.parentNode.insertBefore(lbVid, lbImg);
+  }
+  if (/\.mp4$/i.test(k.tiedosto)) {
+    lbImg.style.display = 'none';
+    lbVid.style.display = 'block';
+    lbVid.src = k.tiedosto;
+    lbVid.play().catch(() => {});
+  } else {
+    lbVid.pause();
+    lbVid.style.display = 'none';
+    lbImg.style.display = '';
+    delete lbImg.dataset.kokeiltu;
+    lbImg.onerror = () => kokeilePaate(lbImg);
+    lbImg.src = k.tiedosto;
+    lbImg.alt = k.teksti || 'Valokuva Seinäjoen Piirin alueelta';
+  }
   if (typeof kirjaaKuvaAvaus === 'function') kirjaaKuvaAvaus(k.tiedosto, gal);
   document.getElementById('lbTeksti').textContent = k.teksti || '';
   document.getElementById('lbLaskuri').textContent = kartalta ? '' : `${idx + 1} / ${lista.length}`;
@@ -1539,7 +1571,10 @@ function paivitaRuudukot(vainKansio) {
           kuvaSrc = 'pieni_' + puhdasNimi;
         }
 
-                const kuvaus = x.teksti || 'Valokuva galleriasta';
+                                const kuvaus = x.teksti || 'Valokuva galleriasta';
+        if (/\.mp4$/i.test(puhdasNimi)) {
+          return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><video autoplay loop muted playsinline preload="metadata" style="width:100%;height:190px;object-fit:cover;display:block;background:#000" src="${x.tiedosto}"></video><p>${muotoileKuvaTeksti(x.teksti)}</p></div>`;
+        }
         return `<div class="kuva-kortti" role="button" tabindex="0" aria-label="Avaa kuva: ${kuvaus}" onclick="avaaLightbox('${k}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();avaaLightbox('${k}',${i})}"><img src="${kuvaSrc}" alt="${kuvaus}" loading="lazy" onerror="this.onerror=function(){kokeilePaate(this)};this.src='${x.tiedosto}'"><p>${muotoileKuvaTeksti(x.teksti)}</p></div>`;
       }).join('');
       if (['piirintie11', 'piirintieIlta', 'ymparisto', 'ymparistoIlta', 'joulunavaus2026'].includes(k)) {
