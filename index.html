@@ -600,14 +600,29 @@ img[loading="lazy"]{aspect-ratio:16/9}
           <p><strong class="kuva-otsikko">Cinemagraph – Seurala</strong>Historiallisen juhlarakennuksen ikkunavalot ja iltausva <span style="opacity:.75;font-size:.8em">(🔍 Suurenna)</span></p>
         </div>
       </template>
-      <script>
+            <script>
         (function() {
           const r = document.getElementById('ruudukko-tekoaly');
           const p = document.getElementById('cinemagraph-pohja');
           if (!r || !p) return;
+          const nakyvyysTarkkailija = ('IntersectionObserver' in window)
+            ? new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                  const v = en.target;
+                  if (en.isIntersecting) {
+                    v.play().catch(() => {});
+                  } else {
+                    v.pause();
+                  }
+                });
+              }, { rootMargin: '80px 0px' })
+            : null;
           const lisaa = () => {
             if (!r.querySelector('.cinemagraph-kortti')) {
               r.prepend(p.content.cloneNode(true));
+              r.querySelectorAll('.cinemagraph-kortti video').forEach(v => {
+                if (nakyvyysTarkkailija) nakyvyysTarkkailija.observe(v);
+              });
             }
           };
           lisaa();
